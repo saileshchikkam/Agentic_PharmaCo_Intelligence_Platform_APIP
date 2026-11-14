@@ -45,6 +45,7 @@ export function readPreviewRoute(): PreviewRoute {
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
   if (path === '/account/profile') return { screen: 'profile' };
   if(path==='/internal/completed-adr')return {screen:'developer-archive'};
+  if(path==='/specialist/reviews/demo')return {screen:'specialist',view:'reviews',id:'demo'};
   const review=/^\/specialist\/reviews\/([0-9a-f-]{36})$/i.exec(path);
   if(review)return {screen:'specialist',view:'reviews',id:review[1]};
   if (path === '/developer-reference') return { screen: 'developer-reference' };

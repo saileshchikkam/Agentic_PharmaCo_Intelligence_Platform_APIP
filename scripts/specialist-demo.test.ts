@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {localDemoEnabled} from '../src/features/specialist/demoAccess';
+test('demo requires explicit opt-in and loopback origin',()=>{for(const host of ['127.0.0.1','localhost','[::1]']){assert.equal(localDemoEnabled('1',host),true);assert.equal(localDemoEnabled(undefined,host),false);}for(const host of ['apip.example','127.0.0.1.example','0.0.0.0'])assert.equal(localDemoEnabled('1',host),false);});

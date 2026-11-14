@@ -1,3 +1,5 @@
+import {DemoReviewWorkspace} from './DemoReviewWorkspace';
+import {specialistDemoEnabled} from './demoAccess';
 import {SharingInbox} from './SharingWorkspace';
 import {ProfessionalReview} from './ProfessionalReview';
 import {CaseWorkspace} from '../adr/cases/CaseWorkspace';
@@ -101,6 +103,7 @@ function IdentityWorkspace({owner,email,admin,id,view}:{owner:string;email:strin
   void mutate(`/admin/specialist-applications/${application.id}/decisions`,{expectedVersion:application.version,
    command:{action,reason,evidenceReference:evidence,policyVersion:'private-fictional-3b-v1'}});
  };
+ if(!admin&&view==='reviews'&&id==='demo'&&loaded&&caps)return specialistDemoEnabled()&&['SUBMITTED','PENDING_VERIFICATION','APPROVED'].includes(application?.state??'')?<DemoReviewWorkspace key={owner}/>:<p role="status">The fictional local demo is unavailable for this account or environment. Live review authorization is unchanged.</p>;
  if(!admin&&view==='reviews'&&loaded&&caps?.specialistWorkspace)return id?<ProfessionalReview key={owner+id} owner={owner} id={id}/>:<ReviewWorkspace key={owner} owner={owner}/>;
  if(!admin)return <SpecialistExperience owner={owner} view={view} application={application} profile={profile} caps={caps} loaded={loaded} error={error} busy={busy} dirty={dirty} onRetry={()=>void refresh()} onChange={(key,value)=>{setProfile(old=>({...old,[key]:value}));setDirty(true);}} onSave={()=>{void mutate(application?`/specialist/applications/${application.id}/commands`:'/specialist/applications',application?{expectedVersion:application.version,command:{type:'save_draft',profile}}:{profile});}} onSubmit={()=>{if(application)void mutate(`/specialist/applications/${application.id}/commands`,{expectedVersion:application.version,command:{type:'submit'}});}}/>;
  return <section className="specialist-workspace" aria-labelledby="specialist-title">

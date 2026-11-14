@@ -93,3 +93,9 @@
 .review-mobile-switch{display:none;}
 .specialist-nav{flex-wrap:wrap;}
 @media(max-width:900px){.review-mobile-switch{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px;}.review-show-assessment>aside,.review-show-report>section{display:none;}}
+.demo-report-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start;margin-block:24px;}
+.demo-review .specialist-profile{margin-block:24px;min-width:0;overflow-wrap:anywhere;}
+.demo-review dl>div{margin-block:12px;}.demo-review dt{font-weight:500;}.demo-review dd{margin:4px 0;}
+.demo-message-thread{list-style:none;padding:12px;max-height:420px;overflow-y:auto;display:grid;gap:12px;border:1px solid var(--md-sys-color-outline-variant);border-radius:16px;}
+.demo-message{padding:12px;border-radius:12px;background:var(--md-sys-color-surface-container);}.demo-message time{display:block;font-size:12px;}.demo-message-specialist{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);}
+@media(max-width:900px){.demo-report-grid{grid-template-columns:minmax(0,1fr);}}
