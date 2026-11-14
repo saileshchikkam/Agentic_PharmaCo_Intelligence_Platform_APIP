@@ -365,9 +365,10 @@ export function PatientSharing({
 
 export function SharingInbox({ owner }: { owner: string }) {
   const { invalidateSession } = useAccount();
-  const [activeTab, setActiveTab] = useState<'queue' | 'assigned'>('queue');
+  const [activeTab, setActiveTab] = useState<'queue' | 'assigned' | 'completed'>('queue');
   const [queue, setQueue] = useState<any[]>([]);
   const [items, setItems] = useState<any[]>([]);
+  const [reviewUnavailable,setReviewUnavailable]=useState(false);
   const [selected, setSelected] = useState<any>(null);
   const [error, setError] = useState('');
   const [pdf, setPdf] = useState('');
@@ -378,6 +379,9 @@ export function SharingInbox({ owner }: { owner: string }) {
   const [accessDenied, setAccessDenied] = useState(false);
   const [busy, setBusy] = useState(false);
   const latest = useRef(0);
+  const assigned = items.filter(r => r.status !== 'Professionally finalized');
+  const completed = items.filter(r => r.status === 'Professionally finalized');
+  const visibleItems = activeTab === 'completed' ? completed : assigned;
 
   function handleInboxError(e: unknown) {
     const code = (e as { code?: string }).code;
@@ -402,7 +406,7 @@ export function SharingInbox({ owner }: { owner: string }) {
       const res = await sharingRequest(owner, '/inbox', undefined, undefined, signal);
       const data = await res.json();
       let summaries:any[]=[];
-      try{summaries=(await(await reviewRequest(owner,'review/assignments',undefined,undefined,signal)).json()).assignments??[];}catch(e){if((e as {status?:number}).status===403)throw e;}
+      try{summaries=(await(await reviewRequest(owner,'review/assignments',undefined,undefined,signal)).json()).assignments??[];if(!signal?.aborted)setReviewUnavailable(false);}catch(e){if([401,403].includes((e as {status?:number}).status??0))throw e;if(!signal?.aborted)setReviewUnavailable(true);}
       if(!signal?.aborted)setItems((data.requests??[]).map((r:any)=>({...r,...summaries.find((s:any)=>s.id===r.id)})));
     } catch (e) {
       if (!signal?.aborted) handleInboxError(e);
@@ -554,7 +558,7 @@ export function SharingInbox({ owner }: { owner: string }) {
 
       <div
         className="specialist-nav"
-        role="tablist"
+        role="group"
         aria-label="Review workspace sections"
         style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}
       >
@@ -562,16 +566,18 @@ export function SharingInbox({ owner }: { owner: string }) {
           variant={activeTab === 'queue' ? 'filled' : 'outlined'}
           onClick={() => setActiveTab('queue')}
         >
-          Available Review Queue ({queue.length})
+          Available Reviews ({loadingQueue ? '…' : queue.length})
         </M3Button>
         <M3Button
           variant={activeTab === 'assigned' ? 'filled' : 'outlined'}
           onClick={() => setActiveTab('assigned')}
         >
-          My Assigned Reviews ({items.length})
+          My Assigned Reviews ({loading ? '…' : assigned.length})
         </M3Button>
+        <M3Button disabled={reviewUnavailable} variant={activeTab === 'completed' ? 'filled' : 'outlined'} onClick={() => setActiveTab('completed')}>Completed Reviews ({loading || reviewUnavailable ? '…' : completed.length})</M3Button>
       </div>
 
+      {reviewUnavailable && <p role="status">Professional assessment services are unavailable. Completed-review counts cannot be verified; refresh assignments to retry.</p>}
       {activeTab === 'queue' ? (
         <div aria-label="Available Patient Review Queue">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -613,17 +619,17 @@ export function SharingInbox({ owner }: { owner: string }) {
                   Saved revision {q.revision} · Consented {new Date(q.createdAt).toLocaleDateString()}
                 </p>
                 <p>
-                  <strong>Reported reaction:</strong> {q.safeMetadata.reactionSnippet}
+                  <strong>Reaction recorded:</strong> {q.safeMetadata?.reactionSnippet === 'Confirmed reaction reported' ? 'Yes' : 'See authorized report after claim'}
                 </p>
                 <p>
-                  <strong>Suspect medicine:</strong> {q.safeMetadata.suspectMedicineClass}
+                  <strong>Medicine entries:</strong> {/^\d+ suspect medicines? recorded$/.test(q.safeMetadata?.suspectMedicineClass ?? '') ? q.safeMetadata.suspectMedicineClass : 'Structural count unavailable'}
                 </p>
                 <p className="specialist-card-detail" style={{ fontSize: '0.875rem', opacity: 0.8 }}>
                   Full patient identification and contact details remain private until a review is claimed.
                 </p>
                 <div className="specialist-actions" style={{ marginTop: '12px' }}>
                   <M3Button disabled={busy} onClick={() => void claimCase(q.id)}>
-                    Claim case for review
+                    Claim for Review
                   </M3Button>
                 </div>
               </article>
@@ -632,34 +638,34 @@ export function SharingInbox({ owner }: { owner: string }) {
         </div>
       ) : (
         <div aria-label="My Assigned Reviews">
-          <h2>My Assigned Reviews</h2>
+          <h2>{activeTab === 'completed' ? 'Completed Reviews' : 'My Assigned Reviews'}</h2><M3Button variant="text" disabled={busy} onClick={() => {setLoading(true); void loadAssigned();}}>Refresh assignments</M3Button>
           {loading ? (
             <p role="status">Loading authorized assignments…</p>
-          ) : !items.length && !error ? (
-            <p>No active assignments. Claim cases from the available review queue or accept direct referrals.</p>
+          ) : !visibleItems.length && !error ? (
+            <p>{activeTab === 'completed' ? 'No professionally finalized reviews are currently accessible to you.' : 'No active assignments. Claim a consented case from Available Reviews.'}</p>
           ) : (
-            items.map(r => (
+            visibleItems.map(r => (
               <article className="specialist-profile review-report-row" key={r.id}>
                 <h2>Case {r.caseId.slice(0, 8)}</h2>
                 <p>
                   Saved revision {r.revision} · {r.state} · Assigned{' '}
                   {new Date(r.assignedAt).toLocaleDateString()}
                 </p>
-                <p>{r.status??'Assigned to me'}</p>
+                <p>{r.status??'Assigned to me'}</p>{activeTab === 'completed' && <CompletedReviewDetails owner={owner} id={r.id}/>}
                 {r.fields&&<dl>{r.fields.filter((f:any)=>['initials','reaction'].includes(f.key)||/^med\..+\.name$/.test(f.key)).map((f:any)=><div key={f.key}><dt>{f.label}</dt><dd>{f.state==='unknown'?'Unknown':f.value}</dd></div>)}</dl>}
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  <M3Button onClick={()=>navigatePreview('/specialist/reviews/'+r.id)}>{r.status==='Professionally finalized'?'View finalized review':r.status==='Under professional review'?'Continue Review':'Review ADR'}</M3Button>
+                  <M3Button onClick={()=>navigatePreview('/specialist/reviews/'+r.id)}>{r.status==='Professionally finalized'?'View Completed Review':r.status==='Under professional review'?'Continue Review':'Review ADR'}</M3Button>
                   <M3Button variant="outlined" onClick={() => void open(r.id)}>
                     Open assigned revision
                   </M3Button>
-                  {r.poolRequestId&&<M3Button
+                  {activeTab !== 'completed' && r.poolRequestId&&<M3Button
                     variant="text"
                     disabled={busy}
                     onClick={() => void releaseCase(r.poolRequestId, r.releaseVersion)}
                   >
                     Release case back to queue
                   </M3Button>}
-                  <M3Button
+                  {activeTab !== 'completed' && <M3Button
                     variant="text"
                     onClick={() =>
                       void sharingRequest(
@@ -677,7 +683,7 @@ export function SharingInbox({ owner }: { owner: string }) {
                     }
                   >
                     Decline assignment
-                  </M3Button>
+                  </M3Button>}
                 </div>
               </article>
             ))
@@ -728,4 +734,14 @@ export function AssignmentCount({ owner }: { owner: string }) {
     return () => c.abort();
   }, [owner]);
   return count === null ? null : <span>{count} active assigned reports</span>;
+}
+
+function CompletedReviewDetails({owner,id}:{owner:string;id:string}) {
+  const [detail,setDetail]=useState<{version:number;createdAt:string}|null>(null);
+  const [error,setError]=useState(false);
+  useEffect(()=>{const c=new AbortController();setDetail(null);setError(false);
+    void reviewRequest(owner,'review/'+id+'/assessments',undefined,undefined,c.signal).then(r=>r.json()).then(v=>{
+      if(!c.signal.aborted)setDetail(v.assessments?.filter((a:any)=>a.state==='final').at(-1)??null);
+    }).catch(()=>{if(!c.signal.aborted)setError(true);});return()=>c.abort();},[owner,id]);
+  return <p>{detail ? `Immutable assessment version ${detail.version} · Finalized ${new Date(detail.createdAt).toLocaleString()}` : error ? 'Assessment details unavailable. Reopen the review to recheck access.' : 'Checking final assessment details…'} · Archive availability is checked separately when opened; finalization does not imply archive consent.</p>;
 }

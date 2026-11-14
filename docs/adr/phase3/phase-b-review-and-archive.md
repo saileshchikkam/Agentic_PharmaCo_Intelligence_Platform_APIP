@@ -40,3 +40,44 @@ Full local unit/PostgreSQL/security suite: 74 PASS. PDF suite: 12 PASS (includin
 Read-only hosted preflight still has two accounts, two Phase A finalizations, zero shares, zero approved specialists and zero administrators. The approved objects and private bucket are deployed; actual ledger versions and post-checks are in the migration review. [Exact migration scope, hashes/order, security and rollback](phase-b-migration-review.md). Real hosted acceptance, live Storage and personal entitlements remain BLOCKED until separately approved. Existing preview is the unified laptop-only 3602 origin; hosted Phase B stays disabled. Existing PR merge conflicts independently block PR verification; push CI status must be verified on the final commit.
 
 Approved deployment follow-up: all three ledger SQL hashes match exactly; existing data/policies are unchanged; actual writer missing-identity and unified API denial checks pass. No accounts or personal grants were created. Flags remain off. The implementation commit `52c7e50e8f6857047172ec5a02f57ce9fe853bc2` passed actual GitHub push CI; PR merge-conflict verification remains independently blocked. The final receipt commit changes documentation only.
+
+
+## Specialist review portal refinement — 2026-11-14
+
+Reuses existing sharing, queue, assessment/history and archive APIs without schema
+or authorization changes. The shared review inbox now separates Available,
+Assigned and Completed workflows. Completed means the existing server summary
+reports `Professionally finalized`, never merely patient finalization. Authorized
+assessment history supplies its immutable version/date. Archive availability is
+explicitly not inferred from finalization; generation retains separate consent
+and service checks. Failed assessment-summary requests mark completion counts
+unavailable rather than fabricating zero. Unclaimed rows render only fixed
+reaction presence and validated structural medicine counts, never free text.
+
+The dashboard preserves three cards and authoritative specialistWorkspace gating.
+Pending applications get an independent-verification explanation and profile
+link. ProfessionalReview retains version conflicts, confirmation and immutable
+fields; desktop is 60:40, with an assessment/report switch below 900px.
+
+Files: SpecialistExperience.tsx (entry/status), SharingWorkspace.tsx (inbox),
+ProfessionalReview.tsx (responsive review), specialist.css (scoped layout), and
+phase-b.browser.ts (existing actual-PostgreSQL browser acceptance).
+
+Verification: 10 security/API/identity/queue/assessment tests pass; native PDF
+appendix test passes with the configured interpreter (the first attempt used a
+system Python lacking pypdf). Frontend TypeScript, build and secret scan pass.
+Disposable PostgreSQL + mocked Auth/Storage browser workflow passes explicit
+consent, claim/release, draft/resume, professional finalization, completed tab,
+original PDF rendering, private archive/download and withdrawal denial.
+Assessment and Completed screenshots/checks cover 1440/1024/768/375/320px;
+queue and account-owned report switching cover 1440/375px. This is fixture
+engineering evidence, not real professional verification or hosted Storage proof.
+
+Hosted activation remains separately gated: exact independently approved admin
+bootstrap if no administrator exists, independent unexpired specialist approval,
+sharing/pool/review runtime flags, and separately approved archive configuration
+and developer entitlement. Patient revision-sharing consent and separate archive
+consent remain necessary per case. No bootstrap, personal grant, flag activation,
+migration or hosted data mutation was performed. Deployment/identity facts from
+earlier dated receipts were not re-audited. Current 3602 preview serves the UI;
+authenticated hosted end-to-end acceptance is BLOCKED by these operator gates.
