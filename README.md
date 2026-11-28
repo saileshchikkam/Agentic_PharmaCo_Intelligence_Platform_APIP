@@ -1,17 +1,70 @@
-# APIP - Agentic Pharma Intelligence Platform
+<h1 align="center">APIP</h1>
+<p align="center"><strong>Agentic Pharma Co-intelligence Platform</strong><br>Human-centered pharmacovigilance and carefully bounded AI research.</p>
+<p align="center"><a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-334155?style=flat-square"></a> <img alt="Research prototype" src="https://img.shields.io/badge/Status-Research_prototype-475569?style=flat-square"> <img alt="Clinical use not validated" src="https://img.shields.io/badge/Clinical_use-Not_validated-92400e?style=flat-square"></p>
+<p align="center"><a href="#engineering-architecture">Architecture</a> · <a href="#research-and-verification-evidence">Research evidence</a> · <a href="#existing-demonstration">Development setup</a> · <a href="docs/README.md">Documentation</a></p>
+
+> [!IMPORTANT]
+> APIP is a fictional-case software and ML research project. It is not a clinically validated diagnostic, triage, prescribing or official regulatory submission service. Do not enter real patient information. A passing synthetic evaluation is not clinical approval.
+
+## Project at a glance
+
+APIP addresses the friction between a patient's description of a suspected adverse drug reaction (ADR) and a structured record that a qualified professional can review. The ADR reporting pathway is the primary product scope; the separate MedAssist research stream investigates confirmed symptom evidence and adaptive questioning.
+
+| Area | Implementation evidence and boundary |
+|---|---|
+| ADR reporting | Guided fictional intake, owner-isolated draft storage, revisions, confirmation and native PvPI PDF export for supported English cases |
+| MedAssist | Development-only symptom understanding, evidence proposals and explicit user confirmation; clinical conclusions disabled |
+| Research | Offline NHAMCS baseline and synthetic DDXPlus Model A experiments; preserved protocols and gated artifacts |
+| Professional review | Intended human review and evidence retrieval workflow; production coordination not established by the documented checkpoints |
+| Deployment | Local development previews and verification; no validated public clinical deployment |
+
+## Engineering architecture
+
+```mermaid
+flowchart TD
+ A[React and Material Web interface] --> B[Direct fictional ADR reporting]
+ A --> C[Development-only MedAssist]
+ B --> D[Deterministic question planner]
+ D --> E[User-confirmed revisioned draft]
+ E --> F[Owner-isolated local storage]
+ E --> G[Native PvPI PDF export]
+ C --> H[Language evidence proposal]
+ H --> I[Explicit confirmation]
+ I --> J[Guarded research adapter]
+ J --> K[Offline Model A research]
+ E -. Planned .-> L[Qualified specialist review]
+ L -. Planned .-> M[Evidence retrieval and descriptive analysis]
+```
+
+Solid lines summarize documented development/research paths, not clinical certification. Dashed lines mark intended professional workflows. Model A execution is subject to explicit research gates; the current campaign and clinical Model B are not authorized by this diagram.
+
+**Stack:** React, TypeScript, Vite, Material Web, Tailwind, Node/Express; optional Supabase configuration and a separate FastAPI research adapter. SQLite local accounts and fictional drafts are documented in the ADR checkpoint. See [architecture](docs/architecture.md), [ADR domain design](docs/adr/02-domain-and-database-design.md) and [research adapter](models/medassist_v2/research_adapter/README.md).
+
+## Research and verification evidence
+
+| Recorded checkpoint | Result | Scope |
+|---|---|---|
+| [MedAssist Phase 4A](models/medassist/reports/2026-10-19-phase4a/README.md) | Clinical use NO-GO | Offline high-acuity error audit and independent-study gates |
+| [Historical Model A](models/medassist_v2/README.md) | Recall@20 77.1866% on 132,448 synthetic validation interviews | Research selection only; not diagnostic accuracy |
+| [Natural symptom understanding v2](docs/history/2026-11-12.md) | 240/240 author-created fictional cases | Narrow deterministic language evaluation, not clinical validation |
+| [Main integration, Nov 13](docs/history/2026-11-13.md) | Recorded type/build, ADR and MedAssist tests passed | Historical software verification; emergency agent remains quarantined |
+
+The new Model A campaign requires its own validation completion and seal. Historical emergency recognition misses and clinical safety limitations remain unresolved outside the narrow fictional suite. No new clinical evaluation, model training or locked testing was performed for this README.
+
+## Detailed checkpoints and research navigation
 
 [![How it works](https://www.gitskins.com/api/badge/diagram?repo=saileshchikkam/Agentic_PharmaCo_Intelligence_Platform_APIP)](https://www.gitskins.com/saileshchikkam/Agentic_PharmaCo_Intelligence_Platform_APIP)
 
-Current ADR work: [guided reporting checkpoint](docs/adr/09-adr-1a-checkpoint.md) implements fictional owner-isolated intake, editing and native official PvPI PDF export with continuation pages and an accessible reveal. Supported English cases pass export checks; unsupported scripts and multiple seriousness selections remain explicit export limits.
+Documented ADR checkpoint: [guided reporting checkpoint](docs/adr/09-adr-1a-checkpoint.md) implements fictional owner-isolated intake, editing and native official PvPI PDF export with continuation pages and an accessible reveal. Supported English cases pass export checks; unsupported scripts and multiple seriousness selections remain explicit export limits.
 
 APIP aims to make suspected adverse drug reaction (ADR) reporting simple for patients and useful for the professionals who review it. It connects medical assistance, guided reporting, and evidence-based professional review in one platform.
 
-**Current status:** the running app offers welcome, patient-home, sign-in, fictional ADR drafts and a development-only MedAssist conversation using sealed Model A for adaptive questions. Constrained deterministic English understanding and optional backend-only Groq extraction propose evidence for explicit confirmation. UNKNOWN, negatives, unmentioned evidence and source context stay distinct; up to eight topical follow-ups produce a versioned fictional export. Independent provisional safety rules and consent-based external Maps search are implemented, but known heart-attack/stroke declaration misses remain unresolved. Model B, diagnosis and personalized clinical precautions stay disabled. Fictional ADR drafts save to local accounts with revision checks; local signup, cookie sessions and SQLite profiles work in development. Cloud/clinical workflows remain pending. This is not clinically validated or production-ready. See the [checkpoint and limitations](models/medassist_ai/docs/checkpoint-2026-10-25.md) and [roadmap](docs/roadmap.md).
+**Historical development status (October / early November checkpoints):** the running app offers welcome, patient-home, sign-in, fictional ADR drafts and a development-only MedAssist conversation using sealed Model A for adaptive questions. Constrained deterministic English understanding and optional backend-only Groq extraction propose evidence for explicit confirmation. UNKNOWN, negatives, unmentioned evidence and source context stay distinct; up to eight topical follow-ups produce a versioned fictional export. Independent provisional safety rules and consent-based external Maps search are implemented, but known heart-attack/stroke declaration misses remain unresolved. Model B, diagnosis and personalized clinical precautions stay disabled. Fictional ADR drafts save to local accounts with revision checks; local signup, cookie sessions and SQLite profiles work in development. Cloud/clinical workflows remain pending. This is not clinically validated or production-ready. See the [checkpoint and limitations](models/medassist_ai/docs/checkpoint-2026-10-25.md) and [roadmap](docs/roadmap.md).
 
 ## The product
 
-- **MedAssist AI:** conversational assistance and care navigation, with a proposed custom-ML research component. Approximately 20â€“30% of intended scope.
-- **ADR reporting and professional intelligence:** guided intake, user-confirmed reports, PDF export, follow-up, professional review, evidence retrieval, and descriptive analytics. Approximately 70â€“80% of intended scope.
+- **MedAssist AI:** conversational assistance and care navigation, with a proposed custom-ML research component. Approximately 20–30% of intended scope.
+- **ADR reporting and professional intelligence:** guided intake, user-confirmed reports, PDF export, follow-up, professional review, evidence retrieval, and descriptive analytics. Approximately 70–80% of intended scope.
 - **Four coordinated agents:** Reporting, Validation, Knowledge, and Analysis. Their production workflow is planned; experimental endpoints do not establish validated capability.
 
 ADR reporting must work directly, without requiring MedAssist first. Important decisions remain reviewable by people. Read the [product vision](docs/product.md) for origin, team, journeys, and scope.
