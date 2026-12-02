@@ -356,7 +356,14 @@ ts_lines = [
     "const baseAnchors: Record<string, { label: string; pattern: RegExp }> = {",
 ]
 
-for eid, (label, pattern) in sorted(all_anchors.items(), key=lambda x: int(x[0][2:])):
+baseline_order = list(existing_base_anchors.keys())
+ordered_eids = [eid for eid in baseline_order if eid in all_anchors] + sorted(
+    [eid for eid in all_anchors if eid not in existing_base_anchors],
+    key=lambda eid: int(eid[2:])
+)
+
+for eid in ordered_eids:
+    label, pattern = all_anchors[eid]
     ts_lines.append(f"  {eid}: {{ label: {json.dumps(label)}, pattern: /{pattern}/i }},")
 
 ts_lines.append("};")

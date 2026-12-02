@@ -1,17 +1,180 @@
-import rules from '../../../models/medassist_ai/safety/provisional-rules.v1.json';
+import rules from '../../../models/medassist_ai/safety/provisional-rules.v2.json';
 
 export type SafetyDecision = Readonly<{
-  schema_version: 'medassist.safety-decision.v1'; status: 'escalate' | 'not_assessed';
-  rule_set_version: string; review_status: 'provisional_unreviewed'; clinical_validation: false;
-  matched_rule_ids: string[]; suppress_ordinary_flow: boolean; suppress_self_care: boolean;
-  guidance: string | null; model_b_status: 'unable_to_assess'; negative_safety_conclusion: false;
+  schema_version: 'medassist.safety-decision.v1';
+  status: 'escalate' | 'clarify' | 'not_assessed';
+  rule_set_version: string;
+  review_status: 'provisional_unreviewed';
+  clinical_validation: false;
+  matched_rule_ids: string[];
+  suppress_ordinary_flow: boolean;
+  suppress_self_care: boolean;
+  guidance: string | null;
+  clarification_question: string | null;
+  model_b_status: 'unable_to_assess';
+  negative_safety_conclusion: false;
 }>;
-/** Local synchronous precedence. No network, model, account data or diagnostic claims. */
+
+const re = (source: string, global = false) => new RegExp(source, global ? 'gi' : 'i');
+
+const QUOTED_SPANS = /"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|(?:^|(?<=[\s(\[,;:]))'(?:[^'\r\n]|(?<=\w)'(?=\w))+'(?=$|[\s)\],;:.!?])/g;
+const EDUCATIONAL_OR_META = re(rules.context.educational_or_meta);
+const CORRECTION_META = re(rules.context.correction_meta);
+const HYPOTHETICAL = re(rules.context.hypothetical);
+const REMOTE_HISTORY = re(rules.context.remote_history);
+const CURRENT_OVERRIDE = re(rules.context.current_override);
+const RESOLVED_OVERRIDE = re(rules.context.resolved_override);
+const WORRY_FRAMING = re(rules.context.worry_framing);
+const STROKE_IDIOM = re(rules.context.stroke_idiom);
+const CHOKING_NONMEDICAL = re(rules.context.choking_nonmedical);
+const NEGATION_BEFORE = re(rules.context.negation_before);
+const NEGATION_AFTER = re(rules.context.negation_after);
+const UNCERTAIN_FRAMING = re(rules.context.uncertain_framing);
+const PAST_CARDIAC_BARE = re(rules.context.past_cardiac_bare);
+
+const ESCAPE_RE = /[.*+?^${}()|[\]\\]/g;
+const NORMALIZATION_REGEXES = rules.normalizations.map(([from, to]) => ({
+  pattern: new RegExp(
+    /^[a-z0-9]/i.test(from) && /[a-z0-9]$/i.test(from)
+      ? `\\b${from.replace(ESCAPE_RE, '\\$&')}\\b`
+      : from.replace(ESCAPE_RE, '\\$&'),
+    'gi'
+  ),
+  to,
+}));
+
+export function normalizeSafetyText(raw: string): string {
+  let text = raw.toLowerCase().replaceAll('\u2019', "'");
+  for (const { pattern, to } of NORMALIZATION_REGEXES) {
+    text = text.replace(pattern, to);
+  }
+  return text.replace(/[^a-z0-9'?]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function nonAssertedClause(clause: string): boolean {
+  if (EDUCATIONAL_OR_META.test(clause) || CORRECTION_META.test(clause) || HYPOTHETICAL.test(clause)) {
+    return true;
+  }
+  if (REMOTE_HISTORY.test(clause)) {
+    return !(CURRENT_OVERRIDE.test(clause) && !RESOLVED_OVERRIDE.test(clause));
+  }
+  return false;
+}
+
+function isNegated(clause: string, start: number, end: number, listNegated: boolean): boolean {
+  const lead = clause.slice(Math.max(0, start - 90), start);
+  if (NEGATION_BEFORE.test(lead)) return true;
+  if (listNegated && !/\b(?:i|he|she|they|we|you|my|his|her|their|there|it|is|are|am|was|were|have|has|had|cannot|can't|will not|won't|yes|now)\b/i.test(lead)) {
+    return true;
+  }
+  const tail = clause.slice(end, Math.min(clause.length, end + 32));
+  if (NEGATION_AFTER.test(tail)) return true;
+  return false;
+}
+
+function buildDecision(
+  status: SafetyDecision['status'],
+  matchedIds: string[]
+): SafetyDecision {
+  const blocked = status !== 'not_assessed';
+  return {
+    schema_version: 'medassist.safety-decision.v1',
+    status,
+    rule_set_version: rules.version,
+    review_status: 'provisional_unreviewed',
+    clinical_validation: false,
+    matched_rule_ids: matchedIds,
+    suppress_ordinary_flow: blocked,
+    suppress_self_care: blocked,
+    guidance: status === 'escalate' ? rules.guidance : status === 'clarify' ? rules.clarification_guidance : null,
+    clarification_question: status === 'clarify' ? rules.clarification_question : null,
+    model_b_status: 'unable_to_assess',
+    negative_safety_conclusion: false,
+  };
+}
+
+/** Local synchronous warning interruption. No network, inference, diagnosis, or clearance. */
 export function evaluateStatement(raw: string): SafetyDecision {
-  const text = ` ${raw.toLowerCase().replace(/\u2019/g, "'").replace(/[^a-z0-9']+/g, ' ').trim()} `;
-  const ids = rules.rules.filter(rule => rule.phrases.some(phrase => text.includes(` ${phrase} `))).map(rule => rule.id);
-  return { schema_version: 'medassist.safety-decision.v1', status: ids.length ? 'escalate' : 'not_assessed',
-    rule_set_version: rules.version, review_status: 'provisional_unreviewed', clinical_validation: false,
-    matched_rule_ids: ids, suppress_ordinary_flow: !!ids.length, suppress_self_care: !!ids.length,
-    guidance: ids.length ? rules.guidance : null, model_b_status: 'unable_to_assess', negative_safety_conclusion: false };
+  if (typeof raw !== 'string') raw = '';
+  if (!raw.trim()) return buildDecision('not_assessed', []);
+  if (raw.length > 4000) return buildDecision('clarify', ['oversized_statement']);
+
+  const unquoted = raw.replace(QUOTED_SPANS, ' __quoted__ ');
+  const fullNormalized = normalizeSafetyText(unquoted);
+  const wholeUncertainContext = UNCERTAIN_FRAMING.test(fullNormalized);
+  const wholeHypothetical = HYPOTHETICAL.test(fullNormalized) && !CURRENT_OVERRIDE.test(fullNormalized);
+  const escalateIds = new Set<string>();
+  const clarifyIds = new Set<string>();
+
+  for (const sentenceMatch of unquoted.matchAll(/[^.!?;:\r\n]+([.!?;:\r\n]*)/g)) {
+    const sentence = sentenceMatch[0].replace(/[.!?;:\r\n]+$/, '');
+    const endsQuestion = sentenceMatch[1].includes('?');
+    if (!sentence.trim()) continue;
+    const sentenceNorm = normalizeSafetyText(sentence);
+    if (wholeHypothetical || HYPOTHETICAL.test(sentenceNorm)) continue;
+    for (const contrastClause of sentence.split(/\b(?:but|however|although|though)\b/i)) {
+      if (!contrastClause.trim()) continue;
+      let listNegated = false;
+      for (const rawPiece of contrastClause.split(/,\s*/)) {
+        const clause = normalizeSafetyText(rawPiece);
+        if (!clause) continue;
+        const startsListNegation = /^(?:no|neither|without|deny|denied|denies|free of|absent)\b/i.test(clause)
+          || /\bno\s+[a-z']+(?:\s+[a-z']+){0,3}$/i.test(clause);
+        if (/\b(?:i|he|she|they|we|you|my|his|her|their|there is|there are|is|are|am|was|were|have|has|had|yes)\b/i.test(clause) && !startsListNegation) {
+          listNegated = false;
+        }
+
+        if (nonAssertedClause(clause)) {
+          listNegated = startsListNegation;
+          continue;
+        }
+
+        const isUncertain = UNCERTAIN_FRAMING.test(clause) || (endsQuestion && wholeUncertainContext);
+        const isWorryOnly = WORRY_FRAMING.test(clause) && !/\b(?:having|experiencing|suffering)\b/i.test(clause);
+        const isBarePastEvent = PAST_CARDIAC_BARE.test(clause) && !CURRENT_OVERRIDE.test(clause);
+
+        for (const rule of rules.rules) {
+          if (rule.id === 'reported_stroke_emergency' && STROKE_IDIOM.test(clause)) continue;
+          if (rule.id === 'explicit_cannot_breathe' && CHOKING_NONMEDICAL.test(clause)) continue;
+          if ((rule.id === 'reported_cardiac_emergency' || rule.id === 'reported_stroke_emergency') && isWorryOnly) continue;
+
+          for (const patternStr of rule.patterns) {
+            const pattern = re(patternStr, true);
+            for (const match of clause.matchAll(pattern)) {
+              const start = match.index ?? 0;
+              const end = start + match[0].length;
+              if (isNegated(clause, start, end, listNegated)) continue;
+
+              if (rule.kind === 'clarify') {
+                clarifyIds.add(rule.id);
+              } else if (
+                (isUncertain && ['explicit_emergency_request', 'reported_cardiac_emergency', 'reported_stroke_emergency', 'poisoning_overdose_emergency', 'airway_swelling_warning', 'unresponsive_warning'].includes(rule.id))
+                || (isBarePastEvent && ['reported_cardiac_emergency', 'reported_stroke_emergency'].includes(rule.id))
+              ) {
+                clarifyIds.add(rule.id);
+              } else {
+                escalateIds.add(rule.id);
+              }
+            }
+          }
+        }
+
+        if (startsListNegation) listNegated = true;
+      }
+    }
+  }
+
+  if (escalateIds.size > 0) return buildDecision('escalate', [...escalateIds]);
+  if (clarifyIds.size > 0) return buildDecision('clarify', [...clarifyIds]);
+  return buildDecision('not_assessed', []);
+}
+
+/** Explicit user scope clarification; never infers absence or clears an emergency latch. */
+export function resolveSafetyClarification(
+  prior: SafetyDecision,
+  answer: 'current' | 'non_current' | 'unsure'
+): SafetyDecision {
+  if (prior.status !== 'clarify') return prior;
+  if (answer === 'non_current') return buildDecision('not_assessed', []);
+  return buildDecision('escalate', prior.matched_rule_ids);
 }

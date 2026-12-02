@@ -1,0 +1,232 @@
+{
+  "schema_version": "medassist.safety-rules.v2",
+  "version": "emergency-context.v2.0.0",
+  "review_status": "provisional_unreviewed",
+  "clinically_validated": false,
+  "clinical_reviewer": null,
+  "scope": "Source-backed provisional English fictional emergency and ambiguity guard; no symptom scoring, diagnosis, triage or medical clearance.",
+  "guidance": "This may be an emergency. If this is happening to you or someone else, contact local emergency services now. Do not wait for this demo, further questions or Maps results. In India, call 112; elsewhere use your local emergency number.",
+  "clarification_guidance": "You mentioned a possible serious warning sign or emergency term, and I cannot tell whether this is happening right now to you or someone else. If it is happening now or you are unsure, contact local emergency services immediately (112 in India). If it refers only to past history, a quote, a typo, or a general question, please clarify.",
+  "clarification_question": "Is this emergency or warning sign happening right now to you or someone else?",
+  "sources": [
+    {"id": "india-erss", "url": "https://112.gov.in/", "scope": "India emergency number 112; no location inference or response-time guarantee"},
+    {"id": "nhs-breathing", "url": "https://www.nhs.uk/symptoms/shortness-of-breath/", "scope": "Severe breathing difficulty requires emergency help; reference context only"},
+    {"id": "nhs-heart", "url": "https://www.nhs.uk/conditions/heart-attack/", "scope": "Heart attack warning signs; reference context only"},
+    {"id": "nhs-stroke", "url": "https://www.nhs.uk/conditions/stroke/symptoms/", "scope": "FAST stroke warning signs; reference context only"},
+    {"id": "rcuk-unresponsive", "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines", "scope": "Unresponsive person / abnormal breathing; reference context only"},
+    {"id": "sja-bleeding", "url": "https://www.sja.org.uk/first-aid-advice/severe-bleeding/", "scope": "Severe uncontrolled bleeding; reference context only"},
+    {"id": "nhs-allergy", "url": "https://www.nhs.uk/conditions/anaphylaxis/", "scope": "Anaphylaxis / airway swelling; reference context only"}
+  ],
+  "normalizations": [
+    ["can\u2019t", "cannot"],
+    ["can't", "cannot"],
+    ["cant", "cannot"],
+    ["can not", "cannot"],
+    ["won\u2019t", "will not"],
+    ["won't", "will not"],
+    ["wont", "will not"],
+    ["don\u2019t", "do not"],
+    ["don't", "do not"],
+    ["dont", "do not"],
+    ["doesn\u2019t", "does not"],
+    ["doesn't", "does not"],
+    ["doesnt", "does not"],
+    ["didn\u2019t", "did not"],
+    ["didn't", "did not"],
+    ["didnt", "did not"],
+    ["isn\u2019t", "is not"],
+    ["isn't", "is not"],
+    ["isnt", "is not"],
+    ["aren\u2019t", "are not"],
+    ["aren't", "are not"],
+    ["arent", "are not"],
+    ["wasn\u2019t", "was not"],
+    ["wasn't", "was not"],
+    ["wasnt", "was not"],
+    ["weren\u2019t", "were not"],
+    ["weren't", "were not"],
+    ["werent", "were not"],
+    ["hasn\u2019t", "has not"],
+    ["hasn't", "has not"],
+    ["hasnt", "has not"],
+    ["haven\u2019t", "have not"],
+    ["haven't", "have not"],
+    ["havent", "have not"],
+    ["couldn\u2019t", "could not"],
+    ["couldn't", "could not"],
+    ["couldnt", "could not"],
+    ["wouldn\u2019t", "would not"],
+    ["wouldn't", "would not"],
+    ["wouldnt", "would not"],
+    ["i\u2019m", "i am"],
+    ["i'm", "i am"],
+    ["he\u2019s", "he is"],
+    ["he's", "he is"],
+    ["she\u2019s", "she is"],
+    ["she's", "she is"],
+    ["they\u2019re", "they are"],
+    ["they're", "they are"],
+    ["ambulence", "ambulance"],
+    ["heartattack", "heart attack"],
+    ["hart attack", "heart attack"],
+    ["heart attak", "heart attack"],
+    ["heart attck", "heart attack"],
+    ["storke", "stroke"],
+    ["strok", "stroke"],
+    ["brethe", "breathe"],
+    ["breth", "breath"],
+    ["unconcious", "unconscious"],
+    ["unconsious", "unconscious"],
+    ["bleading", "bleeding"],
+    ["anaphalaxis", "anaphylaxis"]
+  ],
+  "context": {
+    "educational_or_meta": "\\b(?:in class|for class|classroom|homework|textbook|dictionary|definition|screenplay|script|novel|movie|film|story|poem|lyrics|song|narrator|character|roleplay|dialogue|quiz|exam|test question|reading about|in an article|article says|what does|what is a|what are the symptoms of|how do you know if|quoted|quoting|the phrase|the words?|figure of speech|just kidding|joking|metaphor|exaggerat(?:ing|ion))\\b",
+    "correction_meta": "\\b(?:autocorrect|typo|misspelled|(?:typed|wrote|written|entered|said|clicked|selected)\\s+(?:[a-z']+\\s+){0,6}(?:by mistake|incorrectly|by accident|wrong|as a figure of speech|as a joke|jokingly)|did not mean|never said|not what i meant|scratch that|i take that back|false alarm)\\b",
+    "hypothetical": "\\b(?:what if|suppose|imagine|hypothetically|in theory|if someone were to|if (?:someone|anyone|a person|you|he|she|they|i)\\s+(?:has|had|have|were|was|gets?|got|shows?|feels?|starts?))\\b",
+    "remote_history": "\\b(?:(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|many|several|few)\\s+(?:years?|months?|weeks?|decades?)\\s+(?:ago|back|earlier|before)|years? ago|years? back|decades? ago|decades? back|months? ago|months? back|last year|last month|as a child|when (?:i|he|she|we|they) was (?:a child|younger|little)|back in (?:19|20)\\d\\d|in (?:19|20)\\d\\d|long ago|previously|formerly|in the past|survived a|recovered from a|used to (?:have|be))\\b",
+    "current_override": "\\b(?:right now|currently|happening now|happening again|again today|still happening|still cannot|this morning)\\b",
+    "resolved_override": "\\b(?:fine today|fine now|okay today|okay now|no new symptoms|already stopped|completely gone)\\b",
+    "worry_framing": "\\b(?:worried about|scared of|afraid of|fear of|asking about|concerned about)\\b",
+    "stroke_idiom": "\\b(?:stroke of luck|back stroke|swimming stroke|breast stroke|heat stroke|sun stroke|paint stroke|brush stroke|key stroke|pen stroke|golf stroke|knife stroke|two stroke|four stroke)\\b",
+    "choking_nonmedical": "\\b(?:choking (?:up|back tears|on laughter)|choking hazard)\\b",
+    "negation_before": "\\b(?:no one|nobody|none|neither|nor|no|not|never|without|deny|denied|denies|free of|absent|do not|does not|did not|have not|has not|had not|is not|are not|was not|were not|will not|would not|cannot|could not)\\b(?:\\s+[a-z']+){0,6}\\s*$",
+    "negation_after": "^\\s*\\??\\s*(?:no|none|not|never|false alarm)\\b",
+    "uncertain_framing": "\\b(?:maybe|perhaps|might be|could (?:it|this) be|not sure|unsure|uncertain|do not know|confused|someone mentioned|heard about|details are unclear)\\b",
+    "past_cardiac_bare": "\\bhad\\s+(?:a\\s+)?(?:heart attack|stroke|seizure|collapse)\\b"
+  },
+  "rules": [
+    {
+      "id": "explicit_emergency_request",
+      "kind": "escalate",
+      "category": "emergency_request",
+      "patterns": [
+        "\\bi need emergency help\\b",
+        "\\bi need urgent help\\b",
+        "\\bthis is a medical emergency\\b",
+        "\\bhaving a medical emergency\\b",
+        "\\b(?:we|i) need an ambulance\\b",
+        "\\b(?:call|get|send)\\s+(?:an\\s+)?ambulance\\b",
+        "\\bcall\\s+(?:emergency services|911|112|108|999)\\b"
+      ]
+    },
+    {
+      "id": "explicit_cannot_breathe",
+      "kind": "escalate",
+      "category": "severe_breathing",
+      "patterns": [
+        "\\b(?:cannot|unable to|not able to|hardly able to|barely able to|can barely|struggling to|fighting to)\\s+(?:breathe|breath|get (?:any |enough )?air|catch (?:my|his|her|their) breath|draw a breath)\\b",
+        "\\b(?:air|breath)\\s+(?:will not|cannot|does not|is not)\\s+(?:go|get|come|enter|reach)(?:ing)?\\s+(?:in|into)(?:\\s+(?:my|his|her|their|the))?\\s+(?:lungs|chest)\\b",
+        "\\b(?:no|zero) air\\s+(?:is\\s+)?(?:going|getting|coming|entering|reaching)(?:\\s+into)?(?:\\s+(?:my|his|her|their|the))?\\s+(?:lungs|chest)\\b",
+        "\\b(?:stopped breathing|breathing (?:has )?stopped|no longer breathing|not breathing(?:\\s+(?:at all|anymore|now|normally))?(?!\\s+(?:good|well|great|easily)\\b))\\b",
+        "\\b(?:gasping|fighting)\\s+for\\s+(?:air|breath|oxygen)\\b",
+        "\\b(?:lips|face|tongue|mouth|skin)\\b.{0,25}\\b(?:turning |turned )?(?:blue|grey|gray|purple)\\b",
+        "\\bsuffocating\\b",
+        "\\bchoking\\b.{0,30}\\b(?:breathe|breath|air)\\b",
+        "\\b(?:severe|extreme|critical)\\b.{0,20}\\b(?:difficulty breathing|breathing difficulty|trouble breathing|shortness of breath)\\b"
+      ]
+    },
+    {
+      "id": "unresponsive_warning",
+      "kind": "escalate",
+      "category": "unresponsive",
+      "patterns": [
+        "\\b(?:unconscious|unresponsive|not responding|does not respond|not responsive|not conscious|lost consciousness)\\b",
+        "\\b(?:will not|cannot|could not|unable to|not able to)\\s+(?:wake(?:\\s+up)?|rouse)(?:\\s+(?:him|her|them|my\\s+[a-z]+|anyone))?\\b",
+        "\\b(?:passed out|collapsed|fainted)\\b.{0,35}\\b(?:will not|cannot|does not|not)\\s+(?:wake|respond|move|breathe)\\b",
+        "\\b(?:having a seizure|seizure right now|having convulsions|convulsing|nonstop seizure)\\b"
+      ]
+    },
+    {
+      "id": "reported_cardiac_emergency",
+      "kind": "escalate",
+      "category": "cardiac_declaration",
+      "patterns": [
+        "\\b(?:having|experiencing|suffering)\\s+(?:a\\s+)?heart attack\\b",
+        "\\bcardiac arrest\\b",
+        "\\bmy heart\\s+(?:stopped|is stopping)\\b",
+        "\\bheart attack\\b"
+      ]
+    },
+    {
+      "id": "cardiac_warning",
+      "kind": "escalate",
+      "category": "cardiac_warning",
+      "patterns": [
+        "\\b(?:chest|tight(?:ness)?\\s+pressure|crushing\\s+(?:pressure|pain)|chest\\s+heaviness)\\b.{0,55}\\b(?:crushing|squeezing|tightness|tight|pressure|heaviness|heavy|chest)\\b.{0,70}\\b(?:sweat(?:ing)?|clammy|cold sweat|arm|shoulder|neck|jaw|back|breath(?:ing|less)?|nausea|vomit|dizzy|faint)\\b",
+        "\\b(?:chest pain|chest pressure|chest tightness|chest heaviness|crushing chest|chest hurts)\\b.{0,65}\\b(?:sweat(?:ing)?|clammy|left arm|right arm|both arms|radiat|spreading|jaw|neck|breath(?:ing|less)?|dizzy|faint)\\b",
+        "\\b(?:sweat(?:ing)?|clammy|left arm|jaw pain|shortness of breath|struggling to breathe)\\b.{0,65}\\b(?:crushing|squeezing|tightness|pressure|heaviness|pain)\\b.{0,25}\\bchest\\b",
+        "\\b(?:crushing chest pain|crushing pressure in (?:my |his |her |the )?chest)\\b"
+      ]
+    },
+    {
+      "id": "reported_stroke_emergency",
+      "kind": "escalate",
+      "category": "stroke_declaration",
+      "patterns": [
+        "\\b(?:having|suffering)\\s+(?:a\\s+)?stroke\\b",
+        "\\bstroke\\b"
+      ]
+    },
+    {
+      "id": "stroke_warning",
+      "kind": "escalate",
+      "category": "stroke_warning",
+      "patterns": [
+        "\\b(?:face|mouth|smile)\\b.{0,38}\\b(?:droop(?:ing|ed|s)?|uneven|crooked|lopsided|sagging|paralyz(?:ed|ing))\\b",
+        "\\b(?:droop(?:ing|ed|s)?|uneven|crooked|lopsided)\\b.{0,30}\\b(?:face|mouth|smile)\\b",
+        "\\b(?:one side|left|right)\\b.{0,30}\\b(?:face|arm|leg|body|hand)\\b.{0,40}\\b(?:went weak|suddenly weak|weakness|paralysis|paralyzed|numbness|dropped|cannot move|no strength)\\b",
+        "\\b(?:sudden|suddenly)\\b.{0,25}\\b(?:weak(?:ness)?|numb(?:ness)?|paralysis)\\b.{0,30}\\b(?:one|left|right)\\s+side\\b",
+        "\\b(?:arm|leg|face)\\b.{0,55}\\b(?:weak|droop|numb)\\b.{0,90}\\b(?:slurr|speech|speak|words)\\b",
+        "\\b(?:cannot|unable to|not able to|will not)\\b.{0,18}\\b(?:raise|lift|move)\\b.{0,22}\\b(?:one|left|right|my|his|her)?\\s*(?:arm|arms|leg)\\b",
+        "\\b(?:(?:slurr(?:ing|ed)|garbled|jumbled|incoherent)\\s+(?:my\\s+|his\\s+|her\\s+|their\\s+)?(?:speech|words)|(?:speech|words)\\b.{0,28}\\b(?:slurred|slurring|garbled|jumbled|incoherent))\\b",
+        "\\b(?:sudden|suddenly|just now)\\b.{0,45}\\b(?:cannot speak|unable to speak|trouble speaking|lost speech|cannot get words out)\\b"
+      ]
+    },
+    {
+      "id": "severe_bleeding_warning",
+      "kind": "escalate",
+      "category": "severe_bleeding",
+      "patterns": [
+        "\\b(?:blood|bleeding)\\b.{0,30}\\b(?:spurting|gushing|pouring|pumping|uncontrolled|will not stop|cannot stop|heavily|heavy|profuse|profusely|massive|nonstop|soaking)\\b",
+        "\\b(?:spurting|gushing|pouring|severe|major|heavy|uncontrolled|profuse|massive)\\b.{0,20}\\b(?:blood|bleeding)\\b",
+        "\\b(?:cannot|unable to|will not) stop (?:the )?bleeding\\b",
+        "\\blosing (?:a lot of|lots of|so much) blood\\b"
+      ]
+    },
+    {
+      "id": "airway_swelling_warning",
+      "kind": "escalate",
+      "category": "airway_swelling",
+      "patterns": [
+        "\\b(?:anaphylaxis|anaphylactic shock|anaphylactic reaction|severe allergic reaction)\\b",
+        "\\b(?:throat|tongue|lips|mouth)\\b.{0,40}\\b(?:swelling|swollen|closing|tightening)\\b.{0,65}\\b(?:struggling|breath|breathe|swallow|choking|air|tight)\\b",
+        "\\b(?:swollen|swelling)\\s+(?:throat|tongue|lips)\\b.{0,60}\\b(?:breath|breathe|swallow|choking|allergic|reaction|hives)\\b"
+      ]
+    },
+    {
+      "id": "poisoning_overdose_emergency",
+      "kind": "escalate",
+      "category": "poisoning_overdose",
+      "patterns": [
+        "\\b(?:swallowed|drank|ingested|took|taken)\\b.{0,35}\\b(?:overdose|too many pills|bleach|poison|pesticide|rat poison|acid|cleaning fluid)\\b",
+        "\\b(?:having an overdose|overdosed right now|accidental overdose)\\b"
+      ]
+    },
+    {
+      "id": "ambiguous_warning_context",
+      "kind": "clarify",
+      "category": "ambiguous_warning",
+      "patterns": [
+        "\\b(?:overdose|too many pills|seizure|convulsion|collapsed(?!\\s+lung\\b)|collapse(?!d\\s+lung\\b)|passed out|fainted|fainting|chest pain|chest pressure|chest tightness)\\b"
+      ]
+    }
+  ],
+  "limitations": [
+    "No clinician has approved this APIP matcher.",
+    "English bounded literal/context rules are incomplete and may miss unfamiliar wording or context.",
+    "No match is not medical clearance or a non-emergency finding.",
+    "No symptoms become Model A evidence or Model B labels through safety recognition.",
+    "Independent qualified review and prospective evaluation remain required before clinical use."
+  ]
+}

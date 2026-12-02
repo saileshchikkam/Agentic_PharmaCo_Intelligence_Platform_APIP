@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-02
+
+### MedAssist Step 1 — NLP & Emergency Recognition Stabilization
+
+- Upgraded emergency safety evaluation (`models/medassist_ai/safety/provisional-rules.v2.json`, `src/features/medassist-safety/safety.ts`, `models/medassist_ai/safety/provisional.py`) with unified TypeScript/Python rules covering severe breathing paraphrases, cardiac/stroke FAST warnings, severe bleeding, unresponsiveness/convulsions, airway swelling, and overdose/poisoning, plus third-party current emergencies.
+- Added assertion-scope protections masking quotation spans, educational/literary/hypothetical framing, remote historical events, typo/autocorrect mistakes, idioms, and coordinated list negations, plus `'clarify'` state and `resolveSafetyClarification` for ambiguous warnings.
+- Enabled emergency-scope clarification cards and stale-evidence context-update guards (`contextUpdates`, `holdPending`, `currentEvidence`, `acceptedUpdateBlocked`) across default Model A research mode (`scripted = false`) in `MedAssistConversation.tsx` and `evidence-state.ts`.
+- Stabilized NLU clause splitting, pain same-site contradiction handling, coordinated `or` denials (`I do not have fever or cough`), `colon` key-value parsing (`fever: no, cough: yes`), uncertain alternatives/exceptions, past-tense verb scoping, third-person vs target body-part attribution, and suspected-condition gating while preserving 223 DDXPlus definitions (218 active + 5 quarantined).
+- Verified with `scripts/medassist-safety-step1-development.test.ts` (22/22), independent `scripts/medassist-step1-independent-evaluation.test.ts` (56/56 + TS/Python parity), all 24 TypeScript suites, Python tests (23/23 + 4/4), lint, production build, and live Model A browser tests.
+
 ## 2026-11-20
 
 ### MedAssist — Complete DDXPlus Coverage & Conversational Vocabulary Stabilization

@@ -1,6 +1,7 @@
 /** Deterministic, source-bound fictional NLP. No clinical inference or new features. */
 import { anchors, languageConcepts, tokenize } from './concepts';
 import { reportClauses, type ReportContext } from './language-context';
+import { hasPainException } from './pain-scope';
 import { readProposal, type Proposal, type NaturalVocabulary } from './natural';
 import type { Answer, Question } from '../model-a-research/contracts';
 export type Annotation={quote:string;start:number;end:number;concept:string|null;evidence_id:string|null;
@@ -70,12 +71,12 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       concepts = concepts.filter(c => c.evidence_id !== 'E_53');
     }
     const previous = clauses[index - 1];
-    const retractsPrevious = /^(?:actually[,\s]+(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|no)|scratch that|i take that back|take that back)$/i.test(clause.quote);
-    const correctionMarker = previous && /^(?:actually|wait)$/i.test(previous.quote);
+    const retractsPrevious = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|no)|scratch that|i take that back|take that back|never mind(?: about that)?|forget (?:about )?that)$/i.test(clause.quote);
+    const correctionMarker = previous && /^(?:actually|wait|sorry|my mistake|oops|correction)$/i.test(previous.quote);
     const corrected = correctionMarker && /^(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|i take that back|take that back|no)$/i.test(clause.quote)
       ? clauses[index - 2] : retractsPrevious ? previous : undefined;
     if (corrected?.context === 'current' && clause.context === 'current'
-      && /^[.!?,;\s]*(?:(?:actually|wait)[,\s]+)?$/i.test(text.slice(corrected.end, clause.start))) {
+      && /^[.!?,;\s]*(?:(?:actually|wait|sorry|my mistake|oops|correction)[,\s]+)?$/i.test(text.slice(corrected.end, clause.start))) {
       const preceding = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.pattern.test(corrected.quote));
       const claim = preceding.length === 1 && evidence.get(preceding[0].evidence_id)?.at(-1);
       if (claim && claim.quote === corrected.quote && claim.value === true) {
@@ -86,9 +87,9 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
         continue;
       }
     }
-    const coordinatedDenial = /^(?:i (?:have|feel) )?no\b/i.test(clause.quote) || /^i deny\b/i.test(clause.quote)
-      || /^neither\b.*\bnor\b/i.test(clause.quote);
-    if(/\b(?:not only|either)\b/i.test(clause.quote)||(!coordinatedDenial&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
+    const coordinatedDenial = clause.negative && !clause.uncertain && !/\b(?:not only|either)\b/i.test(clause.quote);
+    const uncertainComparison = clause.uncertain && /\brather than\b/i.test(clause.quote) && concepts.length > 1;
+    if(/\b(?:not only|either)\b/i.test(clause.quote)||uncertainComparison||(!coordinatedDenial&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
       for(const concept of concepts)annotations.push(annotate(text,clause.quote,'unsupported_or_ambiguous',concept.evidence_id,concept.concept_id,clause.start));
       output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;
     }
@@ -133,7 +134,11 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       if (id === 'E_53') {
         const positive = claims.find(c => c.value === true);
         const negative = claims.find(c => c.value === false);
-        if (positive && negative && /\b(?:but|except|apart from|other than)\b/i.test(text)) {
+        const isSiteException = positive && negative && (
+          hasPainException(text)
+          || /\b(?:rest of (?:my |the )?body|anywhere else|everywhere else|nothing else|nowhere else)\b/i.test(negative.quote)
+        );
+        if (isSiteException) {
           output.observations.push(positive);
           continue;
         }

@@ -42,7 +42,7 @@ test('new pending questions have separate clarification state; restart clears un
  t.clear('unknown words','E_56');assert.deepEqual(t.snapshot(),[]);t.fail('words','initial','mapping');t.reset();assert.deepEqual(t.snapshot(),[]);
 });
 test('trusted metadata labels display exact codes without inventing anatomical locations',()=>{
- const v={...vocabulary,items:[...vocabulary.items,{evidence_id:'E_55',kind:'symptom' as const,data_type:'M' as const,question_en:'Where?',possible_values:['V_25'],value_labels:{V_25:'back of head'},initial_allowed:false}]};
+ const v={...vocabulary,items:[...vocabulary.items.filter(d=>d.evidence_id!=='E_55'),{evidence_id:'E_55',kind:'symptom' as const,data_type:'M' as const,question_en:'Where?',possible_values:['V_25'],value_labels:{V_25:'back of head'},initial_allowed:false}]};
  assert.ok(readNaturalVocabulary(v));const q={evidence_id:'E_55',question_en:'Where?',data_type:'M' as const,possible_values:['V_25'],allows_unknown:true as const,unknown_value:null};
  const p={...proposal('back of head'),observations:[{evidence_id:'E_55',state:'confirmed',value:['V_25'],quote:'back of head'}]};
  assert.ok(readProposal(p,'back of head',v,q));assert.equal(readProposal({...p,observations:[{...p.observations[0],quote:'headache'}]},'headache',v,q),null);

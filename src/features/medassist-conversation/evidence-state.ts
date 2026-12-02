@@ -16,15 +16,19 @@ export function contextUpdates(text:string, requestId:string, vocabulary:Natural
  const known=new Set([...accepted,...(pending?.sources.flatMap(s=>s.proposal.observations)??[])].map(i=>i.evidence_id));
  const updates:ContextUpdate[]=[];
  for(const clause of reportClauses(text)){
-  const retract=/^(?:actually[,\s]*)?(?:scratch that|i take that back|that was (?:my|another)\b)/i.test(clause.quote);
+  const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|it)\b.{0,28}\b(?:my|another|his|her|their)\b/i.test(clause.quote)
+    || /^(?:actually[,\s]*)?not me,\s*(?:my|his|her|another)\b/i.test(clause.quote);
+  const retract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch that|i take that back|never mind(?: about)?|forget (?:about )?that|my mistake)\b/i.test(clause.quote)
+    || attributionCorrection
+    || /^(?:actually|wait|sorry|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b)/i.test(clause.quote);
   if(!['current','historical_or_resolved'].includes(clause.context) &&
-    !(clause.context==='other_person'&&/^that was (?:my|another)\b/i.test(clause.quote)))continue;
+    !(clause.context==='other_person' && attributionCorrection))continue;
   const resolved=reportsResolution(clause.quote);
   if(!resolved&&!retract)continue;
   // Explicit old episodes must not silently cancel a separately current episode.
-  if(/\b(?:last (?:year|week)|yesterday|childhood|used to)\b/i.test(clause.quote))continue;
+  if(/\b(?:last (?:year|month|week)|yesterday|childhood|used to)\b/i.test(clause.quote))continue;
   let ids=languageConcepts.filter(c=>allowed.has(c.evidence_id)&&c.pattern.test(clause.quote)).map(c=>c.evidence_id);
-  if(!ids.length&&(retract||/^(?:it|they|that|this|those|these)\s+(?:has|have|is|are|stopped|resolved|went)/i.test(clause.quote)))ids=[...known];
+  if(!ids.length&&(retract||/^(?:it|they|that|this|those|these)\s+(?:has|have|is|are|stopped|resolved|went|disappeared|subsided)/i.test(clause.quote)))ids=[...known];
   for(const id of ids.filter(id=>known.has(id))){
    if(updates.some(u=>u.evidence_id===id))continue;
    updates.push({request_id:requestId,text,quote:clause.quote,evidence_id:id,kind:resolved?'reported_resolution':'retraction_or_attribution',status:'unresolved',
