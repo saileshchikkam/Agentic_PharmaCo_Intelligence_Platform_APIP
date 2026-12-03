@@ -51,6 +51,11 @@ export function normalizeSafetyText(raw: string): string {
   return text.replace(/[^a-z0-9'?]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+const STROKES_LIST_NEG_START = /^(?:no|neither|nothing|without|deny|denied|denies|free of|absent|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\b/i;
+const STROKES_LIST_NEG_TAIL = /(?:no|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\s+[a-z']+(?:\s+[a-z']+){0,3}$/i;
+const MENSTRUAL_BLEEDING_ONLY = /\b(?:menstrual|period)\s+bleeding\b/i;
+const SEVERE_HEMORRHAGE_CUE = /\b(?:gushing|spurting|pouring|soaking|passing out|unconscious|unresponsive|fainting|cannot stop|will not stop|losing lots of blood)\b/i;
+
 function nonAssertedClause(clause: string): boolean {
   if (EDUCATIONAL_OR_META.test(clause) || CORRECTION_META.test(clause) || HYPOTHETICAL.test(clause)) {
     return true;
@@ -118,8 +123,7 @@ export function evaluateStatement(raw: string): SafetyDecision {
       for (const rawPiece of contrastClause.split(/,\s*/)) {
         const clause = normalizeSafetyText(rawPiece);
         if (!clause) continue;
-        const startsListNegation = /^(?:no|neither|without|deny|denied|denies|free of|absent)\b/i.test(clause)
-          || /\bno\s+[a-z']+(?:\s+[a-z']+){0,3}$/i.test(clause);
+        const startsListNegation = STROKES_LIST_NEG_START.test(clause) || STROKES_LIST_NEG_TAIL.test(clause);
         if (/\b(?:i|he|she|they|we|you|my|his|her|their|there is|there are|is|are|am|was|were|have|has|had|yes)\b/i.test(clause) && !startsListNegation) {
           listNegated = false;
         }
@@ -136,6 +140,7 @@ export function evaluateStatement(raw: string): SafetyDecision {
         for (const rule of rules.rules) {
           if (rule.id === 'reported_stroke_emergency' && STROKE_IDIOM.test(clause)) continue;
           if (rule.id === 'explicit_cannot_breathe' && CHOKING_NONMEDICAL.test(clause)) continue;
+          if (rule.id === 'severe_bleeding_warning' && MENSTRUAL_BLEEDING_ONLY.test(clause) && !SEVERE_HEMORRHAGE_CUE.test(clause)) continue;
           if ((rule.id === 'reported_cardiac_emergency' || rule.id === 'reported_stroke_emergency') && isWorryOnly) continue;
 
           for (const patternStr of rule.patterns) {

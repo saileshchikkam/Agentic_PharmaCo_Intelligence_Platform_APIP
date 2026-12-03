@@ -2,6 +2,12 @@
 
 ## 2026-12-03
 
+### MedAssist Step 3 — Remediation & Prospective Evaluation (`CONDITIONAL PASS`)
+
+- Fixed Step 2 emergency safety gaps across `models/medassist_ai/safety/provisional-rules.v2.json`, `src/features/medassist-safety/safety.ts`, and `models/medassist_ai/safety/provisional.py` (`zero` air-exception negation, menstrual non-emergency bleeding guard, broadened `uncertain_framing` / `past_cardiac_bare` / `stroke_idiom`, sternum/breastbone ACS, FAST stroke, hematemesis, active seizures, airway swelling, pill-bottle overdose paraphrases).
+- Fixed non-pending `C`/`M` validation crashes in `understanding.ts`, harmonized `hasPainException()` in `pain-scope.ts`, fixed comma-split pending retractions in `evidence-state.ts`, generalized `nothing`/`zero`/em-dash/Telugu contrast & post-verbal negation/typo-meta/seasonal past/family scoping in `language-context.ts`, and expanded generalized layperson/Telugu coverage in `scripts/generate_concepts.py` & `concepts.ts` while preserving 30 baseline anchors and the 5 quarantined definitions (`E_69`, `E_37`, `E_118`, `E_123`, `E_87`).
+- Preserved `step2-independent-v1` untouched and froze a new 317-case prospective suite (`models/medassist_ai/evaluation/step3-independent-v1/suite.json`, `suite.sha256`, `evaluation-report.json`, `docs/evaluation/medassist-step3-remediation-and-evaluation.md`): **100.00%** emergency recall (`20/20`, `5.56%` FPR, `100%` clarify & TS/Python parity), **0.8986** NLU micro-F1 (`71.43%` exact, `0` negation inversions, `2/2` Telugu), **80.73%** 218-field coverage (`100%` pending `C/M`, `0` quarantined leaks), **100%** state lifecycle (`6/6`), **15/15** Step 3 dev probes, **27/27** TS suites, Python `23/23` + `4/4`, lint, build, and live browser checks.
+
 ### MedAssist Step 2 — Independent Natural-Language Evaluation
 
 - Consolidated completed Step 1 work onto `feat/medassist-jayanth` (`2f4edc7`), deleted temporary branches `feat/medassist-step1-nlp-safety` and `codex/medassist-safety-step1-20261202`, and audited Step 1 independent (`step1-independent-v1`, 7 DDXPlus IDs) and `natural-symptom-understanding-v2` (21 IDs) coverage limits.

@@ -15,12 +15,21 @@ export function contextUpdates(text:string, requestId:string, vocabulary:Natural
  const allowed=new Set(vocabulary.items.map(i=>i.evidence_id));
  const known=new Set([...accepted,...(pending?.sources.flatMap(s=>s.proposal.observations)??[])].map(i=>i.evidence_id));
  const updates:ContextUpdate[]=[];
- for(const clause of reportClauses(text)){
+ const clauses=reportClauses(text);
+ let correctionLead=false;
+ for(const [index, clause] of clauses.entries()){
+  const prev=clauses[index-1];
+  if(prev&&/[.!?;]/.test(text.slice(prev.end,clause.start)))correctionLead=false;
+  const standaloneLead=/^(?:actually|wait|sorry|my mistake|oops|correction)(?:\s+(?:actually|wait|sorry|no))?$/i.test(clause.quote);
+  if(standaloneLead){correctionLead=true;continue;}
   const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|it)\b.{0,28}\b(?:my|another|his|her|their)\b/i.test(clause.quote)
-    || /^(?:actually[,\s]*)?not me,\s*(?:my|his|her|another)\b/i.test(clause.quote);
+    || /^(?:actually[,\s]*)?not me,\s*(?:my|his|her|another)\b/i.test(clause.quote)
+    || (correctionLead && /^(?:that|it)\b.{0,28}\b(?:my|another|his|her|their)\b/i.test(clause.quote));
   const retract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch that|i take that back|never mind(?: about)?|forget (?:about )?that|my mistake)\b/i.test(clause.quote)
     || attributionCorrection
-    || /^(?:actually|wait|sorry|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b)/i.test(clause.quote);
+    || /^(?:actually|wait|sorry|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b)/i.test(clause.quote)
+    || (correctionLead && (clause.negative || /^(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b|scratch that|i take that back|take that back|never mind)/i.test(clause.quote)));
+  correctionLead=false;
   if(!['current','historical_or_resolved'].includes(clause.context) &&
     !(clause.context==='other_person' && attributionCorrection))continue;
   const resolved=reportsResolution(clause.quote);

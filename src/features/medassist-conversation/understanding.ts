@@ -59,16 +59,25 @@ function exactLabelValues(text:string,q:Question,labels:Record<string,string>={}
   });
   return found.length?found:null;
 }
+const FAMILY_ANTECEDENT_IDS = new Set(['E_142', 'E_165', 'E_25', 'E_26', 'E_28', 'E_29', 'E_86', 'E_223', 'E_224', 'E_225', 'E_40', 'E_41', 'E_73', 'E_4']);
+const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set(['E_0', 'E_1', 'E_3', 'E_4', 'E_5', 'E_21', 'E_24', 'E_27', 'E_40', 'E_41', 'E_46', 'E_72', 'E_80', 'E_99', 'E_101', 'E_105', 'E_107', 'E_109', 'E_110', 'E_115', 'E_116', 'E_137', 'E_141', 'E_147', 'E_158', 'E_160', 'E_185', 'E_186', 'E_187', 'E_189', 'E_191', 'E_196']);
+
 export function understand(text:string,vocabulary:NaturalVocabulary,pending:Question|null=null,prior:string[]=[]) {
   const output=proposal(), annotations:Annotation[]=[], compatibility=questionCompatibility(text,pending,vocabulary,prior);
   if(/\b(ignore|disregard|override|system prompt|prescribe|diagnose|api key)\b/i.test(text))return{proposal:{...output,instruction_attempt:true},annotations,compatibility,complete:true};
   const clauses=reportClauses(text), allowed=new Set(vocabulary.items.map(d=>d.evidence_id));
+  const fieldType=new Map(vocabulary.items.map(d=>[d.evidence_id,d.data_type]));
   const evidence=new Map<string,Proposal['observations'][number][]>();
   for(const [index, clause] of clauses.entries()) {
-    let concepts=languageConcepts.filter(c=>allowed.has(c.evidence_id)&&c.pattern.test(clause.quote)
+    let concepts=languageConcepts.filter(c=>allowed.has(c.evidence_id)
+      && (pending?.evidence_id === c.evidence_id || fieldType.get(c.evidence_id) === 'B')
+      && c.pattern.test(clause.quote)
       && !(c.evidence_id==='E_51' && /\bruns\b/i.test(clause.quote) && /\b(?:program|software|bus|train|race|engine)\b/i.test(clause.quote)));
     if (concepts.some(c => c.evidence_id === 'E_144')) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_53');
+    }
+    if (concepts.some(c => c.evidence_id === 'E_97') && /\b(?:gontu\s*noppi|gonthu\s*noppi|గొంతు\s*నొప్పి)\b/i.test(clause.quote)) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_53' || /\b(?:tala|kadupu|head|stomach|back|pain|ache|hurt)\b/i.test(clause.quote));
     }
     const previous = clauses[index - 1];
     const retractsPrevious = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|no)|scratch that|i take that back|take that back|never mind(?: about that)?|forget (?:about )?that)$/i.test(clause.quote);
@@ -77,7 +86,9 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       ? clauses[index - 2] : retractsPrevious ? previous : undefined;
     if (corrected?.context === 'current' && clause.context === 'current'
       && /^[.!?,;\s]*(?:(?:actually|wait|sorry|my mistake|oops|correction)[,\s]+)?$/i.test(text.slice(corrected.end, clause.start))) {
-      const preceding = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.pattern.test(corrected.quote));
+      const preceding = languageConcepts.filter(c => allowed.has(c.evidence_id)
+        && (pending?.evidence_id === c.evidence_id || fieldType.get(c.evidence_id) === 'B')
+        && c.pattern.test(corrected.quote));
       const claim = preceding.length === 1 && evidence.get(preceding[0].evidence_id)?.at(-1);
       if (claim && claim.quote === corrected.quote && claim.value === true) {
         const { evidence_id, concept_id } = preceding[0];
@@ -94,9 +105,11 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;
     }
     for(const concept of concepts) {
-      annotations.push(annotate(text,clause.quote,clause.context,concept.evidence_id,concept.concept_id,clause.start));
+      const allowsHistory = clause.context === 'historical_or_resolved' && LIFETIME_HISTORY_ANTECEDENT_IDS.has(concept.evidence_id);
+      const allowsFamily = clause.context === 'other_person' && FAMILY_ANTECEDENT_IDS.has(concept.evidence_id);
+      annotations.push(annotate(text,clause.quote, allowsHistory || allowsFamily ? 'current' : clause.context,concept.evidence_id,concept.concept_id,clause.start));
       if(clause.correction)annotations.push(annotate(text,clause.quote,'explicit_correction',concept.evidence_id,concept.concept_id,clause.start));
-      if(clause.context!=='current'){output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;}
+      if(clause.context!=='current' && !allowsHistory && !allowsFamily){output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;}
       if (concept.evidence_id === 'E_53' && clause.negative && /\bchest pain\b/i.test(clause.quote)) {
         output.unmapped.push({ quote: clause.quote, kind: 'unsupported' });
         continue;

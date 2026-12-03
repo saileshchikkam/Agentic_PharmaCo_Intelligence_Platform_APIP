@@ -115,8 +115,8 @@ class ProvisionalSafety:
                     if not clause:
                         continue
                     starts_list_neg = bool(
-                        re.match(r'^(?:no|neither|without|deny|denied|denies|free of|absent)\b', clause, re.I)
-                        or re.search(r"\bno\s+[a-z']+(?:\s+[a-z']+){0,3}$", clause, re.I)
+                        re.match(r"^(?:no|neither|nothing|without|deny|denied|denies|free of|absent|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\b", clause, re.I)
+                        or re.search(r"(?:no|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\s+[a-z']+(?:\s+[a-z']+){0,3}$", clause, re.I)
                     )
                     if re.search(r'\b(?:i|he|she|they|we|you|my|his|her|their|there is|there are|is|are|am|was|were|have|has|had|yes)\b', clause, re.I) and not starts_list_neg:
                         list_negated = False
@@ -132,11 +132,16 @@ class ProvisionalSafety:
                     is_bare_past = bool(self._past_cardiac_bare.search(clause)) and not bool(
                         self._current_override.search(clause)
                     )
+                    is_menstrual_non_emergency = bool(re.search(r'\b(?:menstrual|period)\s+bleeding\b', clause, re.I)) and not bool(
+                        re.search(r'\b(?:gushing|spurting|pouring|soaking|passing out|unconscious|unresponsive|fainting|cannot stop|will not stop|losing lots of blood)\b', clause, re.I)
+                    )
 
                     for rule in self.rules['rules']:
                         if rule['id'] == 'reported_stroke_emergency' and self._stroke_idiom.search(clause):
                             continue
                         if rule['id'] == 'explicit_cannot_breathe' and self._choking_nonmedical.search(clause):
+                            continue
+                        if rule['id'] == 'severe_bleeding_warning' and is_menstrual_non_emergency:
                             continue
                         if rule['id'] in ('reported_cardiac_emergency', 'reported_stroke_emergency') and is_worry_only:
                             continue
