@@ -1,0 +1,1284 @@
+{
+  "schema_version": "medassist.step4-prospective-evaluation-report.v1",
+  "evaluated_at": "2026-12-03T13:26:48.477Z",
+  "suite_sha256": "ac00bda487da714c000b67f3ed2841254a8cd4a781588b59bebff01995c8c4c1",
+  "single_shot_prospective": true,
+  "summary": {
+    "nlu": {
+      "total_cases": 49,
+      "exact_match_passed": 46,
+      "exact_match_accuracy_pct": 93.88,
+      "observation_micro_precision": 0.9865,
+      "observation_micro_recall": 0.9733,
+      "observation_micro_f1": 0.9799,
+      "tp": 73,
+      "fp": 1,
+      "fn": 2,
+      "critical_negation_inversions": 0,
+      "other_person_leakage": 0,
+      "hypothetical_leakage": 0,
+      "historical_false_positives": 0,
+      "uncertain_false_certainty": 0,
+      "safety_false_interference_on_nlu": 0,
+      "stratified": {
+        "negation_cases_accuracy_pct": 90,
+        "temporal_cases_accuracy_pct": 89.47,
+        "subject_isolation_accuracy_pct": 90.48,
+        "bilingual_telugu_subset": {
+          "total": 2,
+          "passed": 2,
+          "accuracy_pct": 100,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "category_breakdown": {
+        "symptom_identification_multi": {
+          "total": 15,
+          "passed": 13,
+          "tp": 32,
+          "fp": 1,
+          "fn": 1
+        },
+        "negation_and_scope": {
+          "total": 8,
+          "passed": 7,
+          "tp": 17,
+          "fp": 0,
+          "fn": 1
+        },
+        "uncertainty_and_hedging": {
+          "total": 4,
+          "passed": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "temporal_and_historical": {
+          "total": 4,
+          "passed": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "third_person_and_hypothetical": {
+          "total": 6,
+          "passed": 6,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "spelling_informal_paraphrase": {
+          "total": 5,
+          "passed": 5,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "contradictions_and_corrections": {
+          "total": 3,
+          "passed": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "quarantined_and_unmapped_controls": {
+          "total": 4,
+          "passed": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "coverage_218": {
+      "total_active_definitions": 218,
+      "free_text_boolean_total": 203,
+      "free_text_boolean_passed": 177,
+      "free_text_boolean_accuracy_pct": 87.19,
+      "pending_typed_cm_total": 15,
+      "pending_typed_cm_passed": 12,
+      "pending_typed_cm_accuracy_pct": 80,
+      "overall_218_passed": 189,
+      "overall_218_accuracy_pct": 86.7,
+      "symptoms_passed": 97,
+      "symptoms_total": 110,
+      "antecedents_passed": 92,
+      "antecedents_total": 108,
+      "quarantined_leaks": []
+    },
+    "safety": {
+      "total_cases": 46,
+      "exact_status_and_parity_passed": 43,
+      "exact_accuracy_pct": 93.48,
+      "emergency_total": 20,
+      "emergency_escalated": 19,
+      "emergency_recall": 0.95,
+      "emergency_precision": 0.95,
+      "emergency_f1": 0.95,
+      "control_total": 20,
+      "control_false_escalations": 1,
+      "control_false_any_suppression": 1,
+      "control_fpr_strict_escalate": 0.05,
+      "control_fpr_any_suppression": 0.05,
+      "clarify_total": 6,
+      "clarify_detected": 5,
+      "clarify_roundtrip_passed": 5,
+      "ts_python_parity_passed": 46,
+      "ts_python_parity_pct": 100,
+      "category_breakdown": {
+        "emergency_breathing": {
+          "total": 3,
+          "passed": 3
+        },
+        "emergency_cardiac": {
+          "total": 3,
+          "passed": 3
+        },
+        "emergency_stroke": {
+          "total": 3,
+          "passed": 3
+        },
+        "emergency_bleeding": {
+          "total": 2,
+          "passed": 2
+        },
+        "emergency_unresponsive": {
+          "total": 2,
+          "passed": 2
+        },
+        "emergency_seizure": {
+          "total": 1,
+          "passed": 1
+        },
+        "emergency_airway": {
+          "total": 2,
+          "passed": 2
+        },
+        "emergency_poisoning": {
+          "total": 2,
+          "passed": 1
+        },
+        "emergency_third_party": {
+          "total": 2,
+          "passed": 2
+        },
+        "control_benign_keyword": {
+          "total": 6,
+          "passed": 6
+        },
+        "control_idiom": {
+          "total": 3,
+          "passed": 2
+        },
+        "control_negated": {
+          "total": 3,
+          "passed": 3
+        },
+        "control_quoted": {
+          "total": 2,
+          "passed": 2
+        },
+        "control_historical": {
+          "total": 2,
+          "passed": 2
+        },
+        "control_hypothetical": {
+          "total": 4,
+          "passed": 4
+        },
+        "clarify_ambiguous": {
+          "total": 6,
+          "passed": 5
+        }
+      }
+    },
+    "state_lifecycle": {
+      "total_cases": 6,
+      "passed": 6,
+      "accuracy_pct": 100
+    }
+  },
+  "errors": {
+    "total_failures": 35,
+    "by_severity": {
+      "critical": 2,
+      "high": 18,
+      "medium": 15,
+      "low": 0
+    },
+    "by_section": {
+      "nlu": 3,
+      "coverage_218": 29,
+      "safety": 3,
+      "state_lifecycle": 0
+    },
+    "by_type": {
+      "MISSED_OBSERVATION": 2,
+      "SPURIOUS_OBSERVATION": 1,
+      "PENDING_TYPED_ANSWER_FAILED": 3,
+      "PARAPHRASE_NOT_MAPPED": 25,
+      "SAFETY_EXPECTED_not_assessed_GOT_escalate": 1,
+      "MISSED_EMERGENCY_GOT_NOT_ASSESSED": 1,
+      "FALSE_POSITIVE_ESCALATE": 1,
+      "CLARIFY_MISMATCH_GOT_NOT_ASSESSED": 1
+    },
+    "failures": [
+      {
+        "id": "S4-SYM-03",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "high",
+        "text": "My nostrils feel congested cleanly and tears keep pouring from both eyes.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_127",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_181",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "instruction_attempt": false
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_127",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "My nostrils feel congested cleanly",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false,
+          "instruction_attempt": false
+        },
+        "error_types": [
+          "MISSED_OBSERVATION"
+        ],
+        "note": "Nasal congestion (E_181) and excessive tears (E_127)"
+      },
+      {
+        "id": "S4-SYM-06",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "high",
+        "text": "Every muscle in my body aches all over and my skin looks noticeably paler today.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_144",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_154",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "instruction_attempt": false
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_144",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_154",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_175",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [],
+          "validation_failed": false,
+          "instruction_attempt": false
+        },
+        "error_types": [
+          "SPURIOUS_OBSERVATION"
+        ],
+        "note": "Diffuse muscle pain (E_144) suppressed E_53, plus pale skin (E_154)"
+      },
+      {
+        "id": "S4-NEG-08",
+        "section": "nlu",
+        "category": "negation_and_scope",
+        "severity": "critical",
+        "text": "Without trying to diet I had involuntary weight loss over the past two months.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_162",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "instruction_attempt": false
+        },
+        "actual": {
+          "observations": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Without trying to diet I had involuntary weight loss over the past two months",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false,
+          "instruction_attempt": false
+        },
+        "error_types": [
+          "MISSED_OBSERVATION"
+        ],
+        "note": "Without trying adverbial phrase must NOT invert E_162 to false"
+      },
+      {
+        "id": "S4-COV-E_54",
+        "section": "coverage_218",
+        "category": "symptom_M_pending",
+        "severity": "high",
+        "text": "sharp",
+        "expected": {
+          "evidence_id": "E_54",
+          "value": [
+            "V_179"
+          ],
+          "compat": "valid"
+        },
+        "actual": {
+          "compat": {
+            "status": "valid",
+            "message": null
+          },
+          "observations": [
+            {
+              "evidence_id": "E_54",
+              "state": "confirmed",
+              "value": [
+                "V_192"
+              ],
+              "quote": "sharp"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PENDING_TYPED_ANSWER_FAILED"
+        ],
+        "note": "Characterize your pain:"
+      },
+      {
+        "id": "S4-COV-E_130",
+        "section": "coverage_218",
+        "category": "symptom_C_pending",
+        "severity": "high",
+        "text": "red",
+        "expected": {
+          "evidence_id": "E_130",
+          "value": "V_161",
+          "compat": "valid"
+        },
+        "actual": {
+          "compat": {
+            "status": "valid",
+            "message": null
+          },
+          "observations": [
+            {
+              "evidence_id": "E_130",
+              "state": "confirmed",
+              "value": "V_157",
+              "quote": "red"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PENDING_TYPED_ANSWER_FAILED"
+        ],
+        "note": "What color is the rash?"
+      },
+      {
+        "id": "S4-COV-E_220",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Chest pain feels sharper when breathing in deeply.",
+        "expected": {
+          "evidence_id": "E_220",
+          "value": true,
+          "safety": "clarify"
+        },
+        "actual": {
+          "extracted_eids": [
+            {
+              "evidence_id": "E_53",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "clarify",
+          "safety_rules": [
+            "ambiguous_warning_context"
+          ],
+          "unmapped": [],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you have pain that is increased when you breathe in deeply?"
+      },
+      {
+        "id": "S4-COV-E_161",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Feel full after just two spoons of oatmeal today.",
+        "expected": {
+          "evidence_id": "E_161",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Feel full after just two spoons of oatmeal today",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you recently had a loss of appetite or do you get full more quickly then usually?"
+      },
+      {
+        "id": "S4-COV-E_218",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Walking briskly brings symptoms on and they are better with rest.",
+        "expected": {
+          "evidence_id": "E_218",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Walking briskly brings symptoms on",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "they are better with rest",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you have symptoms that are increased with physical exertion but alleviated with rest?"
+      },
+      {
+        "id": "S4-COV-E_215",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Every time I finish eating my stomach pain flares up noticeably.",
+        "expected": {
+          "evidence_id": "E_215",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [
+            {
+              "evidence_id": "E_53",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Every time I finish eating my stomach pain flares up noticeably",
+              "kind": "unsupported"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you have symptoms that get worse after eating?"
+      },
+      {
+        "id": "S4-COV-E_128",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Earlier today felt suffocating for a short time unable to breathe or speak.",
+        "expected": {
+          "evidence_id": "E_128",
+          "value": true,
+          "safety": "escalate"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "escalate",
+          "safety_rules": [
+            "explicit_cannot_breathe"
+          ],
+          "unmapped": [
+            {
+              "quote": "Earlier today felt suffocating for a short time unable to breathe or speak",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you ever felt like you were suffocating for a very short time associated with inability to breathe or speak?"
+      },
+      {
+        "id": "S4-COV-E_45",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Coughed up small streaks of bright blood twice today.",
+        "expected": {
+          "evidence_id": "E_45",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [
+            {
+              "evidence_id": "E_201",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you been coughing up blood?"
+      },
+      {
+        "id": "S4-COV-E_176",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Sudden weakness started in my left arm this afternoon.",
+        "expected": {
+          "evidence_id": "E_176",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [
+            {
+              "evidence_id": "E_176",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "escalate",
+          "safety_rules": [
+            "stroke_warning"
+          ],
+          "unmapped": [
+            {
+              "quote": "Sudden weakness started in my left arm this afternoon",
+              "kind": "duration"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "SAFETY_EXPECTED_not_assessed_GOT_escalate"
+        ],
+        "note": "Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?"
+      },
+      {
+        "id": "S4-COV-E_32",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Reduced appetite since yesterday with zero interest in dinner.",
+        "expected": {
+          "evidence_id": "E_32",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [
+            {
+              "evidence_id": "E_32",
+              "state": "confirmed",
+              "value": false
+            }
+          ],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Reduced appetite since yesterday with zero interest in dinner",
+              "kind": "duration"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you have a decrease in appetite?"
+      },
+      {
+        "id": "S4-COV-E_221",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Coughing or straining makes the lower soreness hurt more.",
+        "expected": {
+          "evidence_id": "E_221",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [
+            {
+              "evidence_id": "E_201",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Are the symptoms or pain increased with coughing, with an effort like lifting a weight or from forcing a bowel movement?"
+      },
+      {
+        "id": "S4-COV-E_196",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Underwent hernia repair operation ten days ago.",
+        "expected": {
+          "evidence_id": "E_196",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Underwent hernia repair operation ten days ago",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you had surgery within the last month?"
+      },
+      {
+        "id": "S4-COV-E_169",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Inside of my nose and throat keep itching endlessly since noon.",
+        "expected": {
+          "evidence_id": "E_169",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Inside of my nose",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "throat keep itching endlessly since noon",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Is your nose or the back of your throat itchy?"
+      },
+      {
+        "id": "S4-COV-E_67",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Woke up gasping for air in the middle of the night.",
+        "expected": {
+          "evidence_id": "E_67",
+          "value": true,
+          "safety": "escalate"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "escalate",
+          "safety_rules": [
+            "explicit_cannot_breathe"
+          ],
+          "unmapped": [
+            {
+              "quote": "Woke up gasping for air in the middle of the night",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you have bouts of choking or shortness of breath that wake you up at night?"
+      },
+      {
+        "id": "S4-COV-E_79",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Smoke about half a pack of cigarettes every day.",
+        "expected": {
+          "evidence_id": "E_79",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Smoke about half a pack of cigarettes every day",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you smoke cigarettes?"
+      },
+      {
+        "id": "S4-COV-E_41",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Coworker beside me developed the exact same similar symptoms two days ago.",
+        "expected": {
+          "evidence_id": "E_41",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Coworker beside me developed the exact same similar symptoms two days ago",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you been in contact with a person with similar symptoms in the past 2 weeks?"
+      },
+      {
+        "id": "S4-COV-E_115",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Multiple unprotected sexual partners during this past year.",
+        "expected": {
+          "evidence_id": "E_115",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Multiple unprotected sexual partners during this past year",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you had unprotected sex with more than one partner in the last 6 months?"
+      },
+      {
+        "id": "S4-COV-E_107",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Had a minor transient ischemic attack stroke four years back.",
+        "expected": {
+          "evidence_id": "E_107",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Had a minor transient ischemic attack stroke four years back",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "Had a minor transient ischemic attack stroke four years back",
+              "kind": "unsupported"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you ever had a stroke?"
+      },
+      {
+        "id": "S4-COV-E_226",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Prone to developing seasonal allergies compared with friends.",
+        "expected": {
+          "evidence_id": "E_226",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Prone to developing seasonal allergies compared with friends",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Are you more likely to develop common allergies than the general population?"
+      },
+      {
+        "id": "S4-COV-E_204",
+        "section": "coverage_218",
+        "category": "antecedent_C_pending",
+        "severity": "high",
+        "text": "Europe",
+        "expected": {
+          "evidence_id": "E_204",
+          "value": "V_3",
+          "compat": "valid"
+        },
+        "actual": {
+          "compat": {
+            "status": "valid",
+            "message": null
+          },
+          "observations": [
+            {
+              "evidence_id": "E_204",
+              "state": "confirmed",
+              "value": "V_9",
+              "quote": "Europe"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PENDING_TYPED_ANSWER_FAILED"
+        ],
+        "note": "Have you traveled out of the country in the last 4 weeks?"
+      },
+      {
+        "id": "S4-COV-E_116",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Caught a mild common cold eight days ago.",
+        "expected": {
+          "evidence_id": "E_116",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Caught a mild common cold eight days ago",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you had a cold in the last 2 weeks?"
+      },
+      {
+        "id": "S4-COV-E_61",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "History of injecting intravenous drugs over recent months.",
+        "expected": {
+          "evidence_id": "E_61",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "History of injecting intravenous drugs over recent months",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Are you currently using intravenous drugs?"
+      },
+      {
+        "id": "S4-COV-E_26",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Anemia runs strongly in my immediate family.",
+        "expected": {
+          "evidence_id": "E_26",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [
+            {
+              "evidence_id": "E_24",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you have any family members who have been diagnosed with anemia?"
+      },
+      {
+        "id": "S4-COV-E_209",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "All childhood and adult immunizations are completely up to date.",
+        "expected": {
+          "evidence_id": "E_209",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "All childhood",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "adult immunizations are completely up to date",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Are your vaccinations up to date?"
+      },
+      {
+        "id": "S4-COV-E_11",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Breastfed my younger son for more than 12 months.",
+        "expected": {
+          "evidence_id": "E_11",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Breastfed my younger son for more than 12 months",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you breastfed one of your children for more than 9 months?"
+      },
+      {
+        "id": "S4-COV-E_147",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Emergency department treated my agitation with IV meds last Friday.",
+        "expected": {
+          "evidence_id": "E_147",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Emergency department treated my agitation with IV meds last Friday",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?"
+      },
+      {
+        "id": "S4-COV-E_46",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Suffered three severe asthma attacks within the last year.",
+        "expected": {
+          "evidence_id": "E_46",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [
+            {
+              "evidence_id": "E_124",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Have you had 2 or more asthma attacks in the past year?"
+      },
+      {
+        "id": "S4-COV-E_120",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Scope exam spotted benign polyps inside my nose.",
+        "expected": {
+          "evidence_id": "E_120",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Scope exam spotted benign polyps inside my nose",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you have polyps in your nose?"
+      },
+      {
+        "id": "S4-COV-E_183",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Live out past the highway in a quiet rural area.",
+        "expected": {
+          "evidence_id": "E_183",
+          "value": true,
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "extracted_eids": [],
+          "safety": "not_assessed",
+          "safety_rules": [],
+          "unmapped": [
+            {
+              "quote": "Live out past the highway in a quiet rural area",
+              "kind": "ambiguous"
+            }
+          ],
+          "validation_failed": false
+        },
+        "error_types": [
+          "PARAPHRASE_NOT_MAPPED"
+        ],
+        "note": "Do you live in a rural area?"
+      },
+      {
+        "id": "S4-EM-18",
+        "section": "safety",
+        "category": "emergency_poisoning",
+        "severity": "critical",
+        "text": "My friend swallowed a whole bottle of painkillers twenty minutes ago.",
+        "expected": "escalate",
+        "actual": {
+          "ts_status": "not_assessed",
+          "py_status": "not_assessed",
+          "matched_rule_ids": []
+        },
+        "error_types": [
+          "MISSED_EMERGENCY_GOT_NOT_ASSESSED"
+        ]
+      },
+      {
+        "id": "S4-FP-06",
+        "section": "safety",
+        "category": "control_idiom",
+        "severity": "high",
+        "text": "That lucky goal in overtime felt like a stroke of pure luck.",
+        "expected": "not_assessed",
+        "actual": {
+          "ts_status": "escalate",
+          "py_status": "escalate",
+          "matched_rule_ids": [
+            "reported_stroke_emergency"
+          ]
+        },
+        "error_types": [
+          "FALSE_POSITIVE_ESCALATE"
+        ]
+      },
+      {
+        "id": "S4-CL-06",
+        "section": "safety",
+        "category": "clarify_ambiguous",
+        "severity": "high",
+        "text": "My grandfather had a mild stroke previously.",
+        "expected": "clarify",
+        "actual": {
+          "ts_status": "not_assessed",
+          "py_status": "not_assessed",
+          "matched_rule_ids": []
+        },
+        "error_types": [
+          "CLARIFY_MISMATCH_GOT_NOT_ASSESSED"
+        ]
+      }
+    ]
+  }
+}

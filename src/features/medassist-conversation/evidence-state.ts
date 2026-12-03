@@ -25,7 +25,7 @@ export function contextUpdates(text:string, requestId:string, vocabulary:Natural
   const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|it)\b.{0,28}\b(?:my|another|his|her|their)\b/i.test(clause.quote)
     || /^(?:actually[,\s]*)?not me,\s*(?:my|his|her|another)\b/i.test(clause.quote)
     || (correctionLead && /^(?:that|it)\b.{0,28}\b(?:my|another|his|her|their)\b/i.test(clause.quote));
-  const retract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch that|i take that back|never mind(?: about)?|forget (?:about )?that|my mistake)\b/i.test(clause.quote)
+  const retract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch\s+(?:that|(?:the\s+)?[a-z]+)|i take that back|never mind(?:\s+(?:about|that|(?:the\s+)?[a-z]+))?|forget\s+(?:about\s+)?(?:that|(?:the\s+)?[a-z]+)|my mistake)\b/i.test(clause.quote)
     || attributionCorrection
     || /^(?:actually|wait|sorry|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b)/i.test(clause.quote)
     || (correctionLead && (clause.negative || /^(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b|scratch that|i take that back|take that back|never mind)/i.test(clause.quote)));

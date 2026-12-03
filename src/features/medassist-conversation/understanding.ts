@@ -1,6 +1,6 @@
 /** Deterministic, source-bound fictional NLP. No clinical inference or new features. */
 import { anchors, languageConcepts, tokenize } from './concepts';
-import { reportClauses, type ReportContext } from './language-context';
+import { reportClauses, reportsResolution, type ReportContext } from './language-context';
 import { hasPainException } from './pain-scope';
 import { readProposal, type Proposal, type NaturalVocabulary } from './natural';
 import type { Answer, Question } from '../model-a-research/contracts';
@@ -59,8 +59,15 @@ function exactLabelValues(text:string,q:Question,labels:Record<string,string>={}
   });
   return found.length?found:null;
 }
-const FAMILY_ANTECEDENT_IDS = new Set(['E_142', 'E_165', 'E_25', 'E_26', 'E_28', 'E_29', 'E_86', 'E_223', 'E_224', 'E_225', 'E_40', 'E_41', 'E_73', 'E_4']);
-const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set(['E_0', 'E_1', 'E_3', 'E_4', 'E_5', 'E_21', 'E_24', 'E_27', 'E_40', 'E_41', 'E_46', 'E_72', 'E_80', 'E_99', 'E_101', 'E_105', 'E_107', 'E_109', 'E_110', 'E_115', 'E_116', 'E_137', 'E_141', 'E_147', 'E_158', 'E_160', 'E_185', 'E_186', 'E_187', 'E_189', 'E_191', 'E_196']);
+const FAMILY_ANTECEDENT_IDS = new Set(['E_142', 'E_165', 'E_17', 'E_25', 'E_26', 'E_28', 'E_29', 'E_86', 'E_223', 'E_224', 'E_225', 'E_40', 'E_41', 'E_73', 'E_4']);
+const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set([
+  'E_0', 'E_1', 'E_2', 'E_3', 'E_4', 'E_5', 'E_6', 'E_19', 'E_20', 'E_21', 'E_24', 'E_27',
+  'E_31', 'E_34', 'E_40', 'E_41', 'E_46', 'E_47', 'E_70', 'E_71', 'E_72', 'E_80', 'E_95',
+  'E_98', 'E_99', 'E_101', 'E_104', 'E_105', 'E_106', 'E_107', 'E_109', 'E_110', 'E_113',
+  'E_115', 'E_116', 'E_119', 'E_120', 'E_121', 'E_124', 'E_125', 'E_126', 'E_137', 'E_138',
+  'E_139', 'E_141', 'E_147', 'E_149', 'E_153', 'E_158', 'E_160', 'E_184', 'E_185', 'E_186',
+  'E_187', 'E_189', 'E_191', 'E_196', 'E_197', 'E_226', 'E_227',
+]);
 
 export function understand(text:string,vocabulary:NaturalVocabulary,pending:Question|null=null,prior:string[]=[]) {
   const output=proposal(), annotations:Annotation[]=[], compatibility=questionCompatibility(text,pending,vocabulary,prior);
@@ -76,10 +83,33 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     if (concepts.some(c => c.evidence_id === 'E_144')) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_53');
     }
+    if (concepts.some(c => c.evidence_id === 'E_9')
+      && !/\b(?:ankles?|legs?|feet|foot|hands?|face|eyelids?|lips?|abdomen|belly|joints?|body|arm|arms)\b[^.!?;]{0,20}\b(?:swell|swollen)\b|\b(?:swell(?:ing|ed)?|swollen)\b[^.!?;]{0,20}\b(?:ankles?|legs?|feet|foot|hands?|face|eyelids?|lips?|abdomen|belly|joints?|body|arm|arms)\b/i.test(clause.quote)) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_151');
+    }
+    if (concepts.some(c => c.evidence_id === 'E_189')
+      && !/\b(?:i\s+(?:am|have|tested)\s+hiv|my\s+hiv)\b/i.test(clause.quote)) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_2');
+    }
+    const previous = clauses[index - 1];
+    const eyePronounSpan = !concepts.length && clause.context === 'current' && previous?.context === 'current'
+      && !/[.!?;]/.test(text.slice(previous.end, clause.start))
+      && /\beyes?\b/i.test(previous.quote)
+      && /\bthey\b[^.!?;]{0,16}\bitch(?:es|ing|y)?\b/i.test(clause.quote);
+    const stoolUrineComposite = !concepts.length && clause.context === 'current' && previous?.context === 'current'
+      && !/[.!?;]/.test(text.slice(previous.end, clause.start))
+      && (/\bstool[s]?\b/i.test(previous.quote) && /\burine\b/i.test(clause.quote)
+        || /\burine\b/i.test(previous.quote) && /\bstool[s]?\b/i.test(clause.quote));
+    const compositeSpan = eyePronounSpan || stoolUrineComposite;
+    const conceptQuote = compositeSpan ? text.slice(previous.start, clause.end) : clause.quote;
+    if (eyePronounSpan) {
+      concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_170' && c.pattern.test(conceptQuote));
+    } else if (stoolUrineComposite) {
+      concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_188' && c.pattern.test(conceptQuote));
+    }
     if (concepts.some(c => c.evidence_id === 'E_97') && /\b(?:gontu\s*noppi|gonthu\s*noppi|గొంతు\s*నొప్పి)\b/i.test(clause.quote)) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_53' || /\b(?:tala|kadupu|head|stomach|back|pain|ache|hurt)\b/i.test(clause.quote));
     }
-    const previous = clauses[index - 1];
     const retractsPrevious = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|no)|scratch that|i take that back|take that back|never mind(?: about that)?|forget (?:about )?that)$/i.test(clause.quote);
     const correctionMarker = previous && /^(?:actually|wait|sorry|my mistake|oops|correction)$/i.test(previous.quote);
     const corrected = correctionMarker && /^(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|i take that back|take that back|no)$/i.test(clause.quote)
@@ -98,14 +128,17 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
         continue;
       }
     }
-    const coordinatedDenial = clause.negative && !clause.uncertain && !/\b(?:not only|either)\b/i.test(clause.quote);
+    const coordinatedDenial = clause.negative && !clause.uncertain && !/\bnot only\b/i.test(clause.quote)
+      && !(/\beither\b/i.test(clause.quote) && !(/\beither\s*[.!?]*$/i.test(clause.quote.trim()) && !/\beither\b.+\bor\b/i.test(clause.quote)));
+    const trailingAdditiveEither = /\beither\s*[.!?]*$/i.test(clause.quote.trim()) && !/\beither\b.+\bor\b/i.test(clause.quote);
+    const ambiguousEither = /\beither\b/i.test(clause.quote) && !trailingAdditiveEither;
     const uncertainComparison = clause.uncertain && /\brather than\b/i.test(clause.quote) && concepts.length > 1;
-    if(/\b(?:not only|either)\b/i.test(clause.quote)||uncertainComparison||(!coordinatedDenial&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
+    if(/\bnot only\b/i.test(clause.quote)||ambiguousEither||uncertainComparison||(!coordinatedDenial&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
       for(const concept of concepts)annotations.push(annotate(text,clause.quote,'unsupported_or_ambiguous',concept.evidence_id,concept.concept_id,clause.start));
       output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;
     }
     for(const concept of concepts) {
-      const allowsHistory = clause.context === 'historical_or_resolved' && LIFETIME_HISTORY_ANTECEDENT_IDS.has(concept.evidence_id);
+      const allowsHistory = clause.context === 'historical_or_resolved' && LIFETIME_HISTORY_ANTECEDENT_IDS.has(concept.evidence_id) && !reportsResolution(clause.quote);
       const allowsFamily = clause.context === 'other_person' && FAMILY_ANTECEDENT_IDS.has(concept.evidence_id);
       annotations.push(annotate(text,clause.quote, allowsHistory || allowsFamily ? 'current' : clause.context,concept.evidence_id,concept.concept_id,clause.start));
       if(clause.correction)annotations.push(annotate(text,clause.quote,'explicit_correction',concept.evidence_id,concept.concept_id,clause.start));
@@ -119,7 +152,7 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
         &&! /\bsignificant (?:shortness of breath|difficulty breathing)\b/i.test(text)){
         output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;
       }
-      const quote = text.slice(clause.negationStart ?? clause.start, clause.end);
+      const quote = compositeSpan ? conceptQuote : text.slice(clause.negationStart ?? clause.start, clause.end);
       const observation={evidence_id:concept.evidence_id,quote,state:clause.uncertain?'unknown' as const:'confirmed' as const,value:clause.uncertain?null:normalBreathing?false:!clause.negative};
       evidence.set(concept.evidence_id,[...(evidence.get(concept.evidence_id)??[]),observation]);
     }
@@ -195,7 +228,18 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     if(compatibility.status==='ambiguous'||compatibility.status==='unrelated')output.observations=output.observations.filter(a=>a.evidence_id!==pending.evidence_id);
   }
   output.unmapped=output.unmapped.filter((u,i,all)=>all.findIndex(x=>x.quote===u.quote&&x.kind===u.kind)===i).slice(0,20);
-  const checked=readProposal(output,text,vocabulary,pending);
+  let checked=readProposal(output,text,vocabulary,pending);
+  if(!checked&&output.observations.length){
+    const validObs:Proposal['observations']=[];
+    const fallbackUnmapped:Proposal['unmapped']=[...output.unmapped];
+    for(const obs of output.observations){
+      if(readProposal({...output,observations:[obs],unmapped:[]},text,vocabulary,pending))validObs.push(obs);
+      else if(typeof obs.quote==='string'&&obs.quote.trim()&&text.includes(obs.quote))fallbackUnmapped.push({quote:obs.quote,kind:'ambiguous'});
+    }
+    output.observations=validObs;
+    output.unmapped=fallbackUnmapped.filter((u,i,all)=>all.findIndex(x=>x.quote===u.quote&&x.kind===u.kind)===i).slice(0,20);
+    checked=readProposal(output,text,vocabulary,pending);
+  }
   if(pending&&checked?.observations.some(a=>a.evidence_id===pending.evidence_id&&a.state==='contradiction')){
     compatibility.status='contradictory';compatibility.message='Those answers conflict. I will not choose between them.';
   }

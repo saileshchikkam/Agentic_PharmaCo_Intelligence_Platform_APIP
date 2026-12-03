@@ -57,8 +57,11 @@ const MENSTRUAL_BLEEDING_ONLY = /\b(?:menstrual|period)\s+bleeding\b/i;
 const SEVERE_HEMORRHAGE_CUE = /\b(?:gushing|spurting|pouring|soaking|passing out|unconscious|unresponsive|fainting|cannot stop|will not stop|losing lots of blood)\b/i;
 
 function nonAssertedClause(clause: string): boolean {
-  if (EDUCATIONAL_OR_META.test(clause) || CORRECTION_META.test(clause) || HYPOTHETICAL.test(clause)) {
+  if (EDUCATIONAL_OR_META.test(clause) || CORRECTION_META.test(clause)) {
     return true;
+  }
+  if (HYPOTHETICAL.test(clause)) {
+    return !CURRENT_OVERRIDE.test(clause);
   }
   if (REMOTE_HISTORY.test(clause)) {
     return !(CURRENT_OVERRIDE.test(clause) && !RESOLVED_OVERRIDE.test(clause));
@@ -116,7 +119,7 @@ export function evaluateStatement(raw: string): SafetyDecision {
     const endsQuestion = sentenceMatch[1].includes('?');
     if (!sentence.trim()) continue;
     const sentenceNorm = normalizeSafetyText(sentence);
-    if (wholeHypothetical || HYPOTHETICAL.test(sentenceNorm)) continue;
+    if (wholeHypothetical || (HYPOTHETICAL.test(sentenceNorm) && !CURRENT_OVERRIDE.test(sentenceNorm))) continue;
     for (const contrastClause of sentence.split(/\b(?:but|however|although|though)\b/i)) {
       if (!contrastClause.trim()) continue;
       let listNegated = false;

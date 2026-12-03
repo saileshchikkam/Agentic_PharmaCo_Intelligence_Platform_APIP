@@ -43,8 +43,10 @@ class ProvisionalSafety:
         return re.sub(r'\s+', ' ', text).strip()
 
     def _non_asserted(self, clause: str) -> bool:
-        if self._educational_or_meta.search(clause) or self._correction_meta.search(clause) or self._hypothetical.search(clause):
+        if self._educational_or_meta.search(clause) or self._correction_meta.search(clause):
             return True
+        if self._hypothetical.search(clause):
+            return not bool(self._current_override.search(clause))
         if self._remote_history.search(clause):
             return not (self._current_override.search(clause) and not self._resolved_override.search(clause))
         return False
@@ -104,7 +106,7 @@ class ProvisionalSafety:
             if not sentence.strip():
                 continue
             sentence_norm = self._normalize(sentence)
-            if whole_hypothetical or self._hypothetical.search(sentence_norm):
+            if whole_hypothetical or (self._hypothetical.search(sentence_norm) and not bool(self._current_override.search(sentence_norm))):
                 continue
             for contrast_clause in re.split(r'\b(?:but|however|although|though)\b', sentence, flags=re.IGNORECASE):
                 if not contrast_clause.strip():
