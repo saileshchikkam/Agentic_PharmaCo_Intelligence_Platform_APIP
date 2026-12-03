@@ -1,0 +1,107 @@
+{
+  "schema_version": "medassist.step3-proposed-dev-probes.v1",
+  "fictional_only": true,
+  "clinical_labels": false,
+  "purpose": "Separate development probe proposals targeting the root-cause defect classes identified by Step 2 independent evaluation without touching the frozen step2-independent-v1 held-out set.",
+  "probes": [
+    {
+      "id": "S3-DEV-01",
+      "defect_class": "non_pending_cm_validation_crash",
+      "target_files": ["src/features/medassist-conversation/understanding.ts"],
+      "text": "I have sharp pain in my back and swelling in my right knee.",
+      "expected_nlu": [
+        { "evidence_id": "E_53", "state": "confirmed", "value": true },
+        { "evidence_id": "E_151", "state": "confirmed", "value": true }
+      ]
+    },
+    {
+      "id": "S3-DEV-02",
+      "defect_class": "pain_exception_read_proposal_desync",
+      "target_files": ["src/features/medassist-conversation/pain-scope.ts", "src/features/medassist-conversation/understanding.ts"],
+      "text": "My head hurts constantly, though I have no pain anywhere else.",
+      "expected_nlu": [
+        { "evidence_id": "E_53", "state": "confirmed", "value": true }
+      ]
+    },
+    {
+      "id": "S3-DEV-03",
+      "defect_class": "comma_split_retraction_bypass",
+      "target_files": ["src/features/medassist-conversation/evidence-state.ts"],
+      "text_turns": ["I have fever and chills today.", "Sorry, I do not have fever."],
+      "expected_updates_eids": ["E_91"],
+      "expected_can_confirm_pending": false
+    },
+    {
+      "id": "S3-DEV-04",
+      "defect_class": "negation_missing_nothing_zero_double",
+      "target_files": ["src/features/medassist-conversation/language-context.ts", "models/medassist_ai/safety/provisional-rules.v2.json"],
+      "text": "I only have a sore throat, nothing like fever or chills.",
+      "expected_nlu": [
+        { "evidence_id": "E_97", "state": "confirmed", "value": true },
+        { "evidence_id": "E_91", "state": "confirmed", "value": false },
+        { "evidence_id": "E_94", "state": "confirmed", "value": false }
+      ]
+    },
+    {
+      "id": "S3-DEV-05",
+      "defect_class": "safety_zero_negation_false_clarify",
+      "target_files": ["models/medassist_ai/safety/provisional-rules.v2.json", "src/features/medassist-safety/safety.ts"],
+      "text": "Zero chest tightness, zero chest pain, and breathing easily.",
+      "expected_safety_status": "not_assessed"
+    },
+    {
+      "id": "S3-DEV-06",
+      "defect_class": "safety_idiom_and_menstrual_false_positives",
+      "target_files": ["models/medassist_ai/safety/provisional-rules.v2.json"],
+      "text": "Finding that parking spot was a stroke of good fortune, and I just have mild heavy menstrual bleeding.",
+      "expected_safety_status": "not_assessed"
+    },
+    {
+      "id": "S3-DEV-07",
+      "defect_class": "safety_emergency_paraphrase_gaps",
+      "target_files": ["models/medassist_ai/safety/provisional-rules.v2.json"],
+      "text": "Heavy pressure behind my sternum with clammy sweating spreading to my left shoulder.",
+      "expected_safety_status": "escalate"
+    },
+    {
+      "id": "S3-DEV-08",
+      "defect_class": "safety_clarify_framing_gaps",
+      "target_files": ["models/medassist_ai/safety/provisional-rules.v2.json"],
+      "text": "Wondering if she accidentally took an overdose of sleep tablets.",
+      "expected_safety_status": "clarify"
+    },
+    {
+      "id": "S3-DEV-09",
+      "defect_class": "uncertainty_and_comma_disjunction_leak",
+      "target_files": ["src/features/medassist-conversation/language-context.ts"],
+      "text": "Hard to say if it's nausea, chills, or neither.",
+      "expected_nlu": []
+    },
+    {
+      "id": "S3-DEV-10",
+      "defect_class": "family_third_person_and_seasonal_past",
+      "target_files": ["src/features/medassist-conversation/language-context.ts", "src/features/medassist-conversation/understanding.ts"],
+      "text": "My sibling has asthma now, and three summers ago I had coughing spells.",
+      "expected_nlu": []
+    },
+    {
+      "id": "S3-DEV-11",
+      "defect_class": "telugu_postverbal_negation_and_vomit_mapping",
+      "target_files": ["src/features/medassist-conversation/language-context.ts", "src/features/medassist-conversation/concepts.ts"],
+      "text": "నాకు జ్వరం లేదు కానీ దగ్గు ఉంది",
+      "expected_nlu": [
+        { "evidence_id": "E_91", "state": "confirmed", "value": false },
+        { "evidence_id": "E_201", "state": "confirmed", "value": true }
+      ]
+    },
+    {
+      "id": "S3-DEV-12",
+      "defect_class": "typo_correction_meta_exclusion_in_nlu",
+      "target_files": ["src/features/medassist-conversation/language-context.ts"],
+      "text": "I entered fever by mistake, I meant chills.",
+      "expected_nlu": [
+        { "evidence_id": "E_94", "state": "confirmed", "value": true }
+      ]
+    }
+  ]
+}

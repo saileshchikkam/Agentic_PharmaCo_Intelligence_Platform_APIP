@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03
+
+### MedAssist Step 2 — Independent Natural-Language Evaluation
+
+- Consolidated completed Step 1 work onto `feat/medassist-jayanth` (`2f4edc7`), deleted temporary branches `feat/medassist-step1-nlp-safety` and `codex/medassist-safety-step1-20261202`, and audited Step 1 independent (`step1-independent-v1`, 7 DDXPlus IDs) and `natural-symptom-understanding-v2` (21 IDs) coverage limits.
+- Created, anti-overlap verified, and SHA-256-froze the fresh 348-case Step 2 evaluation suite (`models/medassist_ai/evaluation/step2-independent-v1/suite.json`, `suite.sha256`, `scripts/build-step2-independent-eval.ts`, `scripts/evaluate-medassist-step2.ts`, `scripts/medassist-step2-independent-evaluation.test.ts`).
+- Evaluated unchanged baseline `2f4edc7` (`evaluation-report.json`, `docs/evaluation/medassist-step2-independent-evaluation.md`): NLU `36.25%` exact (`0.5029` micro-F1, `5` negation inversions), 218-field coverage `39.45%` (`34.98%` free-text `B`, `100%` pending `C/M`, `0` quarantined leaks), Safety `59.09%` (`0.35` emergency recall, `5.56%` strict FPR, `100%` TS/Python parity), State Lifecycle `66.67%`. Recorded **NO-GO** assessment for unseen natural-language readiness alongside separate Step 3 development probe proposals (`proposed-step3-dev-probes.json`).
+
 ## 2026-12-02
 
 ### MedAssist Step 1 — NLP & Emergency Recognition Stabilization
