@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-05
+
+### MedAssist Step 5A — Critical Safety/NLU Closure, Model A Verification & Prospective Benchmark (`NO-GO`)
+
+- Implemented Step 5A targeted fixes across `models/medassist_ai/safety/provisional-rules.v2.json`, `src/features/medassist-conversation/language-context.ts`, `understanding.ts`, `scripts/generate_concepts.py`, and `concepts.ts`: broadened `poisoning_overdose_emergency` across container/medication expressions (`whole bottle/pack/strip/blister pack/handful` + `painkillers/sleeping tablets/antidepressants/syrup/opioids`), widened `stroke_idiom` across intervening modifiers (`stroke of pure luck`), removed bare `previously` from `remote_history`, added `ongoingRecencySpan` (`over/for/during/throughout the last/past <N> ...`), added `E_61`/`E_11` lifetime antecedents and `E_144`/`E_175` + `E_26`/`E_24` mutual exclusions, excluded external `"outside"` on `E_169`, and preserved 218 active + 5 quarantined DDXPlus definitions (`E_69`, `E_37`, `E_118`, `E_123`, `E_87`).
+- Verified targeted Step 5A development suite (`scripts/medassist-step5a-development.test.ts`: `0/3` -> `3/3`; `22/22` across Step 3/4/5A dev suites), `31/31` active MedAssist TypeScript regression/integrity suites, Python `23/23` + `4/4`, `npm run lint`, `npm run build`, and genuine Model A FastAPI adapter health + multi-turn ranking (`campaign-2026-v1`, `medassist-v2.campaign-loader.v1`) plus live browser journeys in both **Model A Research** mode and explicit **Scripted Demo** fallback (`0` console errors).
+- Audited Step 4 synthetic `V_*` code typos (`E_54`, `E_130`, `E_204`) without altering frozen `step2`–`step4` datasets, and froze a fresh strictly unseen 320-case prospective evaluation suite (`models/medassist_ai/evaluation/step5a-independent-v1/{suite.json,suite.sha256,evaluation-report.json}`, SHA-256 `8ea1b437...`, `docs/evaluation/medassist-step5a-closure-and-evaluation.md`): single-shot execution recorded `56.52%` NLU exact (`0.7477` micro-F1, `1` critical negation inversion, `2` uncertain leaks), `65.14%` 218-field coverage (`15/15` = `100%` pending `C/M`, `0` quarantined leaks), `86.00%` safety (`81.82%` emergency recall, `4.55%` FPR, `100%` TS/Python parity), and `66.67%` state lifecycle with `18` critical generalization failures (**NO-GO** for unseen prospective gates).
+
 ## 2026-12-03
 
 ### MedAssist Step 4 — Residual NLP & Safety Stabilization (`CONDITIONAL PASS`)

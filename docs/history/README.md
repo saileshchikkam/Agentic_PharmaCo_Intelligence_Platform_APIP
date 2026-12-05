@@ -8,6 +8,10 @@ Use actual dated entries to preserve the project's journey without a fixed-durat
 
 ## Entries
 
+- [2026-12-05](2026-12-05.md): Step 5A critical safety/NLU closure, genuine Model A adapter + live browser verification, explicit Scripted fallback check, and fresh 320-case prospective evaluation (`step5a-independent-v1`: `NO-GO` with 18 critical generalization failures).
+
+- [2026-12-03](2026-12-03.md): Step 1 consolidation onto `feat/medassist-jayanth`, Step 2 independent baseline evaluation (`NO-GO`), Step 3 remediation & prospective verification (`CONDITIONAL PASS`), and Step 4 residual stabilization (`CONDITIONAL PASS`).
+
 - [2026-11-08](2026-11-08.md): post-L7 context repair, bounded wording work and Prompt 1 final scoped remediation; verified known browser journeys and exports, with fresh evaluation still pending.
 
 - [2026-11-07](2026-11-07.md): post-L6 bounded coverage and L7 fresh frozen evaluation, including semantic failures, browser evidence and unchanged implementation.

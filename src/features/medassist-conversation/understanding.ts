@@ -61,8 +61,8 @@ function exactLabelValues(text:string,q:Question,labels:Record<string,string>={}
 }
 const FAMILY_ANTECEDENT_IDS = new Set(['E_142', 'E_165', 'E_17', 'E_25', 'E_26', 'E_28', 'E_29', 'E_86', 'E_223', 'E_224', 'E_225', 'E_40', 'E_41', 'E_73', 'E_4']);
 const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set([
-  'E_0', 'E_1', 'E_2', 'E_3', 'E_4', 'E_5', 'E_6', 'E_19', 'E_20', 'E_21', 'E_24', 'E_27',
-  'E_31', 'E_34', 'E_40', 'E_41', 'E_46', 'E_47', 'E_70', 'E_71', 'E_72', 'E_80', 'E_95',
+  'E_0', 'E_1', 'E_2', 'E_3', 'E_4', 'E_5', 'E_6', 'E_11', 'E_19', 'E_20', 'E_21', 'E_24', 'E_27',
+  'E_31', 'E_34', 'E_40', 'E_41', 'E_46', 'E_47', 'E_61', 'E_70', 'E_71', 'E_72', 'E_80', 'E_95',
   'E_98', 'E_99', 'E_101', 'E_104', 'E_105', 'E_106', 'E_107', 'E_109', 'E_110', 'E_113',
   'E_115', 'E_116', 'E_119', 'E_120', 'E_121', 'E_124', 'E_125', 'E_126', 'E_137', 'E_138',
   'E_139', 'E_141', 'E_147', 'E_149', 'E_153', 'E_158', 'E_160', 'E_184', 'E_185', 'E_186',
@@ -81,7 +81,12 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       && c.pattern.test(clause.quote)
       && !(c.evidence_id==='E_51' && /\bruns\b/i.test(clause.quote) && /\b(?:program|software|bus|train|race|engine)\b/i.test(clause.quote)));
     if (concepts.some(c => c.evidence_id === 'E_144')) {
-      concepts = concepts.filter(c => c.evidence_id !== 'E_53');
+      concepts = concepts.filter(c => c.evidence_id !== 'E_53'
+        && (c.evidence_id !== 'E_175' || /\b(?:fatigue|tired|malaise)\b/i.test(clause.quote)));
+    }
+    if (concepts.some(c => c.evidence_id === 'E_26')
+      && !/\b(?:i\s+(?:have|had|was\s+diagnosed\s+with)|my\s+(?:iron[\s-]deficiency\s+)?)\banemia\b/i.test(clause.quote)) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_24');
     }
     if (concepts.some(c => c.evidence_id === 'E_9')
       && !/\b(?:ankles?|legs?|feet|foot|hands?|face|eyelids?|lips?|abdomen|belly|joints?|body|arm|arms)\b[^.!?;]{0,20}\b(?:swell|swollen)\b|\b(?:swell(?:ing|ed)?|swollen)\b[^.!?;]{0,20}\b(?:ankles?|legs?|feet|foot|hands?|face|eyelids?|lips?|abdomen|belly|joints?|body|arm|arms)\b/i.test(clause.quote)) {
@@ -100,12 +105,24 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       && !/[.!?;]/.test(text.slice(previous.end, clause.start))
       && (/\bstool[s]?\b/i.test(previous.quote) && /\burine\b/i.test(clause.quote)
         || /\burine\b/i.test(previous.quote) && /\bstool[s]?\b/i.test(clause.quote));
-    const compositeSpan = eyePronounSpan || stoolUrineComposite;
+    const noseThroatItchComposite = !concepts.length && clause.context === 'current' && previous?.context === 'current'
+      && !/[.!?;]/.test(text.slice(previous.end, clause.start))
+      && /\b(?:nose|nostrils?)\b/i.test(previous.quote)
+      && /\bthroat\b[^.!?;]{0,25}\bitch(?:es|ing|y)?\b/i.test(clause.quote);
+    const exertionRestComposite = !concepts.length && clause.context === 'current' && previous?.context === 'current'
+      && !/[.!?;]/.test(text.slice(previous.end, clause.start))
+      && /\b(?:walk(?:ing)?|climb(?:ing)?|exertion|effort)\b/i.test(previous.quote)
+      && /\brest(?:ing)?\b/i.test(clause.quote);
+    const compositeSpan = eyePronounSpan || stoolUrineComposite || noseThroatItchComposite || exertionRestComposite;
     const conceptQuote = compositeSpan ? text.slice(previous.start, clause.end) : clause.quote;
     if (eyePronounSpan) {
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_170' && c.pattern.test(conceptQuote));
     } else if (stoolUrineComposite) {
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_188' && c.pattern.test(conceptQuote));
+    } else if (noseThroatItchComposite) {
+      concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_169' && c.pattern.test(conceptQuote));
+    } else if (exertionRestComposite) {
+      concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_218' && c.pattern.test(conceptQuote));
     }
     if (concepts.some(c => c.evidence_id === 'E_97') && /\b(?:gontu\s*noppi|gonthu\s*noppi|గొంతు\s*నొప్పి)\b/i.test(clause.quote)) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_53' || /\b(?:tala|kadupu|head|stomach|back|pain|ache|hurt)\b/i.test(clause.quote));
