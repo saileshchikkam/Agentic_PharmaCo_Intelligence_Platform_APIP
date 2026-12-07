@@ -1,5 +1,7 @@
 # APIP documentation
 
+See [current implementation and operating status](implementation-status.md) for the integration branch, verification evidence and hosted activation gates. Dated entries retain their historical scope.
+
 [Phase 3B specialist identity](adr/phase3/3b-implementation-and-verification.md) documents implementation, exact hosted migration, fixture/browser evidence and separately blocked administrator bootstrap.
 
 The [canonical ADR Phase 3–4 master blueprint](architecture/ADR_PHASE3_MASTER_BLUEPRINT.md) owns proposed case management, specialist review, analytics and governed evidence stages. Implementation requires separate authorization.

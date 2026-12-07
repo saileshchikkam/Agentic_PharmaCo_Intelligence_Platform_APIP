@@ -86,8 +86,15 @@ def generate(case):
     serious=val('seriousness')
     if serious:
         selections=serious.split('; ')
-        if len(selections)>1: raise ValueError('PDF_SELECT_ONE_SERIOUSNESS')
-        if serious=='None reported':tick(2)
+        allowed={label:n for n,label in CHECK.items() if 4<=n<=9}
+        if len(selections)>1:
+            if len(set(selections))!=len(selections) or any(s not in allowed for s in selections):
+                raise ValueError('PDF_SELECT_ONE_SERIOUSNESS')
+            tick(3)
+            continue_with('Reporter-selected seriousness entries',
+                'Multiple entries were confirmed by the reporter: '+ '; '.join(selections)+
+                '. The original form requests one category, so no individual category has been selected automatically. These are reported answers, not a professional assessment.')
+        elif serious=='None reported':tick(2)
         else:
             tick(3);tick({label:n for n,label in CHECK.items() if 4<=n<=9}[serious])
     if val('outcome'):tick({'Recovered':10,'Fatal':11,'Recovering':12,'Recovered with sequelae':13,'Not recovered':14}[val('outcome')])

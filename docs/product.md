@@ -1,5 +1,7 @@
 # Product vision
 
+See [current implementation and operating status](implementation-status.md) for the integration branch, verification evidence and hosted activation gates. Dated entries retain their historical scope.
+
 ## Mission
 
 **APIP — Agentic Pharma Co-intelligence Platform** aims to make suspected ADR reporting easy for ordinary people and useful for professional review. Technology follows purpose: ML, LLMs, RAG, and agents serve the workflow rather than existing solely as a technology showcase.

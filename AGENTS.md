@@ -4,7 +4,7 @@
 
 - APIP means **Agentic Pharma Co-intelligence Platform**.
 - Read [product vision](docs/product.md), [architecture](docs/architecture.md), and the affected [layer guide](docs/layers/README.md) before changing behavior.
-- The existing build is a Material 3 demonstration with experimental backend code, not the implemented product. Preserve useful design work; do not promote mocks into clinical functionality.
+- Start with [current implementation and operating status](docs/implementation-status.md). Distinguish local, fixture, hosted-development and clinical evidence.
 - ADR reporting is the core. MedAssist is optional; a person can report directly.
 - The current user task determines authorized work. A roadmap entry is not permission to implement or deploy it automatically.
 
@@ -19,6 +19,15 @@
 - The initial test scope is English and Telugu with fictional cases. Evaluate Telugu script, transliteration, and mixed-language input separately; bilingual clinical wording needs qualified review.
 - The user confirmed an INR 500 monthly planning ceiling. Use installed local models for development and optional bounded APIs; deployment should support a selected hosted provider. Keep weights and credentials outside Git; see [model catalogue](models/README.md). Do not infer that free quotas fund reliable public operation.
 - Sailesh identifies Mahesh P as the pharmacy reviewer, with limited availability. Codex can perform engineering/evidence checks and prepare review cases, but must label these as AI-assisted checks and cannot supply human clinical sign-off. Obtain the appropriate clinical review before enabling clinical guidance; limited reviewer availability does not prevent fictional-case software work.
+
+## Integration and operating boundaries
+
+- Work on the requested branch and preserve unrelated worktrees and changes. The current integration work uses PR #16. Verify remote ancestry and use normal pushes.
+- Use verified server roles for portal navigation and current professional capability for specialist access. Preserve owner authorization, RLS, exact-revision consent, assignment checks and separate archive entitlement.
+- Keep patient finalization distinct from consent to share. Keep professional assessment history separate from patient answers. Preserve the original PvPI template and verify PDF changes with the configured native interpreter.
+- Keep the pending-specialist demo default-off, loopback-only, synthetic and free of protected data requests. Preserve research-only MedAssist behavior and the four unassessed severity levels.
+- The unified local preview uses port 3602 and proxies to port 3601. Check frontend rendering and API readiness separately. Use private masked credential entry and keep machine-only diagnostic scripts, secrets and generated files out of commits.
+- Source sync authorizes no migration replay, credential change, hosted flags, data reset, privilege grants or public deployment. Follow separately authorized operator procedures for those changes.
 
 ## Working practice
 

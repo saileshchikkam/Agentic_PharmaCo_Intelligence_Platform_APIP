@@ -1,5 +1,7 @@
 # Milestone roadmap
 
+See [current implementation and operating status](implementation-status.md) for the integration branch, verification evidence and hosted activation gates. Dated entries retain their historical scope.
+
 **2026-11-08 Phase 3B:** independent specialist/application/admin functionality and security fixtures are implemented; development migration and hosted runtime readiness pass. Live administrator bootstrap/privileged browser gates remain blocked. [Actual delivery](adr/phase3/3b-implementation-and-verification.md). Phase 3C remains gated and unstarted; older dated milestone statements below retain their historical scope.
 
 **2026-11-07 Phase 3A:** the authorized owner-dashboard/history/exact-PDF subset passes fixture and real hosted checks. [Actual delivery and gates](adr/phase3/3a-implementation-and-verification.md). P01/P08/P09/P17 lifecycle actions remain disabled. Phase 3B requires separate authorization and P02/P03/P11/P12/P13; no specialist feature has started.
@@ -275,7 +277,7 @@ The [consolidation record](../models/medassist_ai/docs/checkpoint-2026-10-25.md)
 
 Approved exact SQL is deployed on development and the server flag is enabled after catalog/security checks. Real existing Patient and Specialist accounts pass own-report finalization, immutable locking, ownership denial, PDF access, reload and finalized/draft lists at desktop/mobile sizes. Existing records are preserved. See [review and evidence](adr/phase3/phase-a2-finalization.md). Consented forwarding remains blocked by disabled sharing and no approved destination; the pool and personal privileges remain separately gated. No new Phase B implementation was performed.
 
-## Phase B — fixture verified, hosted blocked
+## Phase B ï¿½ fixture verified, hosted blocked
 
 [Review and archive implementation](adr/phase3/phase-b-review-and-archive.md) completes safe independent UI/API/PostgreSQL/native-PDF work. Hosted queue/review/archive SQL, independent administrator/specialist authorization, developer subject/email entitlement and private Storage configuration remain separate gates. No clinical validation, Agents/RAG, deployment or main merge is implied.
 

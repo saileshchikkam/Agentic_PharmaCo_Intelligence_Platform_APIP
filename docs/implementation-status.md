@@ -1,0 +1,18 @@
+# APIP implementation and operating status
+
+Updated 2026-12-07 for the integration branch. See [PR #16](https://github.com/saileshchikkam/Agentic_PharmaCo_Intelligence_Platform_APIP/pull/16) for GitHub status. APIP is a fictional academic research prototype.
+
+- **Application and accounts.** The Material 3 landing page and shared portal shell support separate patient and specialist navigation based on server-verified account roles. See [shared layout](shared-portal-layout.md), [development setup](development.md) and [account role binding](../supabase/migrations/20261112155338_account_portal_binding.sql).
+- **Patient ADR reporting.** Guided intake, owner-only history, immutable revisions, finalization and original PvPI PDF export are implemented. Compatible multiple seriousness entries use a continuation page, with the general Yes box checked and no inferred individual category. Contradictory combinations still fail. See [case management](adr/phase3/3a-implementation-and-verification.md) and [finalization](adr/phase3/phase-a2-finalization.md).
+- **Specialist identity and review.** Professional access requires independent, active approval. Exact-revision consent and current assignment gate report access. Phase B includes direct and pooled referrals, claims and releases, available/assigned/completed review views, original PDF preview and immutable professional assessment history. The private archive requires separate patient consent and developer entitlement. See [identity](adr/phase3/3b-implementation-and-verification.md), [review and archive](adr/phase3/phase-b-review-and-archive.md) and [development migration receipts](adr/phase3/phase-b-migration-review.md).
+- **Local fictional review demo.** Pending specialists can explore five fictional cases, simulated messages and in-memory assessments. It requires explicit loopback build opt-in. Disposable tests checked that the demo sends no protected report requests and the pending account receives 403 from the live review endpoint in that fixture. See [local demo](adr/phase3/specialist-local-demo.md).
+- **MedAssist.** The patient-only conversational research preview has an internally scrolling transcript, a persistent composer, scripted mode and an optional Model A adapter. The four assessment levels remain unassessed. Additional descriptions remain available to counters and research exports. See [conversation guide](../src/features/medassist-conversation/README.md) and [research blueprint](architecture/MEDASSIST_MASTER_BLUEPRINT.md).
+- **Planned work.** Evidence retrieval, analytics and governed agents are covered in the [ADR blueprint](architecture/ADR_PHASE3_MASTER_BLUEPRINT.md). Clinical use, automated medical conclusions and regulatory submission are outside verified scope.
+
+## Preview and hosted readiness
+
+The local unified preview uses port 3602 and proxies API traffic to port 3601. Run the existing build and preview launcher described in [development setup](development.md). Check the rendered homepage and /api/ready separately. A homepage HTTP 200 alone does not verify authentication or report persistence.
+
+The last recorded hosted backend issue was the restricted writer login failing with 28P01 after Supabase resumed. The project operator password and restricted writer password are separate. Use the existing masked launcher for private entry and verify current readiness before reporting recovery.
+
+Applied development migrations, service flags, identity approvals, patient consent and assignment are separate gates. Fixture browser or Storage evidence does not establish hosted acceptance. Code publication does not authorize hosted SQL, flag activation, credential rotation or privilege grants.

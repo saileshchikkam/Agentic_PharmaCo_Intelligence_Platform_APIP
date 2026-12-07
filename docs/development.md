@@ -1,5 +1,7 @@
 # Development setup and verification
 
+See [current implementation and operating status](implementation-status.md) for the integration branch, verification evidence and hosted activation gates. Dated entries retain their historical scope.
+
 For current guided reporting setup, endpoints, local provider configuration and verification, see [ADR-1A](adr/09-adr-1a-checkpoint.md). Its focused suite is `node --import tsx --test scripts/adr-guided.test.ts`; browser checks use `scripts/adr-guided.browser.mjs` with an installed Playwright module and Chrome. No provider calls occur in those tests.
 
 ## Current MedAssist local preview — 2026-10-25

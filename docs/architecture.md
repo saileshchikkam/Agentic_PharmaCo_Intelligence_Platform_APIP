@@ -1,5 +1,7 @@
 # Architecture and implementation status
 
+See [current implementation and operating status](implementation-status.md) for the integration branch, verification evidence and hosted activation gates. Dated entries retain their historical scope.
+
 **2026-11-08 Phase 3B:** [specialist identity, private administration, database authorization and evidence](adr/phase3/3b-implementation-and-verification.md) are implemented for the fictional prototype. The additive development migration is applied; exact administrator bootstrap and live privileged workflow verification remain blocked. Patient ownership policies, PDF mapping and MedAssist are unchanged.
 
 **2026-11-07 Phase 3A:** [owner case management, exact history/PDF contracts and evidence](adr/phase3/3a-implementation-and-verification.md) reuse the existing repositories, guided editor and original form. Summaries derive from current snapshots; one approved development migration adds a restricted historical-export receipt function. Lifecycle writes and specialist access remain disabled pending policy approval.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added specialist review inbox stages and an opt-in loopback demo for pending specialists.
+- Preserved compatible multiple seriousness selections on the PvPI PDF continuation without inferring a category.
+- Updated the [implementation and operating status](docs/implementation-status.md) and contributor guide.
+
 - **MedAssist v2 Conversational UI & Assessment Integration**:
   - Promoted Jayanth's merged MedAssist v2 conversational implementation (`src/features/medassist-conversation/`) to the canonical Patient route (`#/preview/medassist`), removing dev-only gating while preserving legacy mock access at `#/preview/medassist-legacy`.
   - Preserved Patient Portal authentication boundaries (`src/features/access/AccessPreview.tsx`): enforced patient login for `#/preview/medassist` with automatic return-path restoration, and enforced strict specialist portal isolation (specialist accounts redirected to `#/specialist/home`).

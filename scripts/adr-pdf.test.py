@@ -17,6 +17,16 @@ def fixture(extra=False):
  return c
 
 class PdfTests(unittest.TestCase):
+ def test_multiple_reported_seriousness_preserved_without_selecting_a_category(self):
+  c=fixture();c['values']['seriousness']['value']='Life threatening; Hospitalization / prolonged hospitalization'
+  data=form.generate(c);r=PdfReader(io.BytesIO(data));fields=r.get_fields()
+  self.assertEqual(fields['Check Box3']['/V'],'/Yes')
+  for n in range(4,10):self.assertEqual(fields['Check Box'+str(n)]['/V'],'/Off')
+  text=' '.join(p.extract_text() for p in r.pages[2:]);self.assertIn('Life threatening',text);self.assertIn('Hospitalization / prolonged hospitalization',text)
+  self.assertIn('not a professional assessment',text)
+  for i in [0,1]:self.assertEqual(r.pages[i].get_contents().get_data(),form.original().pages[i].get_contents().get_data())
+  c['values']['seriousness']['value']='None reported; Death'
+  with self.assertRaisesRegex(ValueError,'PDF_SELECT_ONE_SERIOUSNESS'):form.generate(c)
  def test_demographic_widget_baselines(self):
   source=form.original().get_fields();filled=PdfReader(io.BytesIO(form.generate(fixture()))).get_fields()
   original={a.get_object()['/T']:a.get_object() for a in form.original().pages[0]['/Annots']}
@@ -99,7 +109,7 @@ class PdfTests(unittest.TestCase):
   c['revision']+=1;c['values']['initials']['value']='ZZ';self.assertEqual(PdfReader(io.BytesIO(form.generate(c))).get_fields()['Text Field0']['/V'],'ZZ')
   c['values']['reaction']['value']='దురద'
   with self.assertRaisesRegex(ValueError,'PDF_UNSUPPORTED_SCRIPT'):form.generate(c)
-  c=fixture();c['values']['seriousness']['value']='Death; Disability'
+  c=fixture();c['values']['seriousness']['value']='None reported; Disability'
   with self.assertRaisesRegex(ValueError,'PDF_SELECT_ONE_SERIOUSNESS'):form.generate(c)
   c=fixture();c['values']['reaction']['confirmedAt']='';c['values']['management']['confirmedAt']='';self.assertEqual(PdfReader(io.BytesIO(form.generate(c))).get_fields()['Text Field8']['/V'],'')
   c['values']['outcome'].update(state='unknown',value=None,confirmedAt='');self.assertEqual(PdfReader(io.BytesIO(form.generate(c))).get_fields()['Check Box15']['/V'],'/Off')
