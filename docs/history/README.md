@@ -8,6 +8,8 @@ Use actual dated entries to preserve the project's journey without a fixed-durat
 
 ## Entries
 
+- [2026-12-19](2026-12-19.md): Step 5B resolution of all 18 Step 5A critical failures, genuine Model A E2E/browser verification (excluding Scripted Demo), seen Step 5A regression comparison (`18/18` criticals -> `0`), and fresh 78-case unseen evaluation (`step5b-independent-v1`).
+
 - [2026-12-05](2026-12-05.md): Step 5A critical safety/NLU closure, genuine Model A adapter + live browser verification, explicit Scripted fallback check, and fresh 320-case prospective evaluation (`step5a-independent-v1`: `NO-GO` with 18 critical generalization failures).
 
 - [2026-12-03](2026-12-03.md): Step 1 consolidation onto `feat/medassist-jayanth`, Step 2 independent baseline evaluation (`NO-GO`), Step 3 remediation & prospective verification (`CONDITIONAL PASS`), and Step 4 residual stabilization (`CONDITIONAL PASS`).

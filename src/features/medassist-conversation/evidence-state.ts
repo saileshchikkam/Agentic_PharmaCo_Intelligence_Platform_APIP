@@ -22,9 +22,9 @@ export function contextUpdates(text:string, requestId:string, vocabulary:Natural
   if(prev&&/[.!?;]/.test(text.slice(prev.end,clause.start)))correctionLead=false;
   const standaloneLead=/^(?:actually|wait|sorry|my mistake|oops|correction)(?:\s+(?:actually|wait|sorry|no))?$/i.test(clause.quote);
   if(standaloneLead){correctionLead=true;continue;}
-  const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|it)\b.{0,28}\b(?:my|another|his|her|their)\b/i.test(clause.quote)
+  const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|this|those|these|it|they)\b.{0,45}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote)
     || /^(?:actually[,\s]*)?not me,\s*(?:my|his|her|another)\b/i.test(clause.quote)
-    || (correctionLead && /^(?:that|it)\b.{0,28}\b(?:my|another|his|her|their)\b/i.test(clause.quote));
+    || (correctionLead && /^(?:that|this|those|these|it|they)\b.{0,45}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote));
   const retract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch\s+(?:that|(?:the\s+)?[a-z]+)|i take that back|never mind(?:\s+(?:about|that|(?:the\s+)?[a-z]+))?|forget\s+(?:about\s+)?(?:that|(?:the\s+)?[a-z]+)|my mistake)\b/i.test(clause.quote)
     || attributionCorrection
     || /^(?:actually|wait|sorry|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b)/i.test(clause.quote)
@@ -37,7 +37,16 @@ export function contextUpdates(text:string, requestId:string, vocabulary:Natural
   // Explicit old episodes must not silently cancel a separately current episode.
   if(/\b(?:last (?:year|month|week)|yesterday|childhood|used to)\b/i.test(clause.quote))continue;
   let ids=languageConcepts.filter(c=>allowed.has(c.evidence_id)&&c.pattern.test(clause.quote)).map(c=>c.evidence_id);
-  if(!ids.length&&(retract||/^(?:it|they|that|this|those|these)\s+(?:has|have|is|are|stopped|resolved|went|disappeared|subsided)/i.test(clause.quote)))ids=[...known];
+  const laterSameSentenceSpecificRetract = !ids.length && retract && clauses.slice(index+1).some((later, offset) => {
+   const prevSlice = clauses[index + offset];
+   if (/[.!?;]/.test(text.slice(prevSlice.end, later.start))) return false;
+   const stopsBefore = clauses.slice(index, index + 1 + offset).some((c, i) => i > 0 && /[.!?;]/.test(text.slice(clauses[index + i - 1].end, c.start)));
+   if (stopsBefore) return false;
+   return (later.negative || later.correction || reportsResolution(later.quote))
+     && languageConcepts.some(c => allowed.has(c.evidence_id) && known.has(c.evidence_id) && c.pattern.test(later.quote));
+  });
+  if(laterSameSentenceSpecificRetract){correctionLead=true;continue;}
+  if(!ids.length && (retract||/^(?:it|they|that|this|those|these)\s+(?:has|have|is|are|stopped|resolved|went|disappeared|subsided)/i.test(clause.quote)))ids=[...known];
   for(const id of ids.filter(id=>known.has(id))){
    if(updates.some(u=>u.evidence_id===id))continue;
    updates.push({request_id:requestId,text,quote:clause.quote,evidence_id:id,kind:resolved?'reported_resolution':'retraction_or_attribution',status:'unresolved',

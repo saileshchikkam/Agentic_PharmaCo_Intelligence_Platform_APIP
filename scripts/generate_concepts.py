@@ -97,7 +97,7 @@ existing_aliases = {
         "mukku karuthondi", "mukku kaaradam", "ముక్కు కారుతోంది"
     ],
     "E_182": ["green nasal discharge", "yellow nasal discharge"],
-    "E_94": ["chills", "chillls", "feel shivery", "shivering", "shivers"],
+    "E_94": ["chills", "chillls", "feel shivery", "shivering", "shivers", "chali", "చలి"],
     "E_129": ["rash", "skin lesion", "skin lesions", "itchy red spots", "blotchy skin", "hives"],
     "E_50": ["sweating", "sweat", "soaked in sweat"],
     "E_211": ["repeated vomiting", "repeatedly vomiting", "keep vomiting", "vomiting repeatedly", "vomting repeatedly", "keep throwing up", "throwing up everything"],
@@ -117,7 +117,7 @@ existing_aliases = {
 # The existing wording overrides verbatim + generalized Step 3 expansions:
 existing_wording = {
     "E_201": r"\b(?:coff|couugh|coughng)\b",
-    "E_91": r"\b(?:feever|fevar)\b|\b(?:temperature|temp|thermometer)\b[^.!?;]{0,20}\b(?:(?:10[0-9]|99)(?:\.[0-9]+)?\s*°?\s*[fF]?|(?:3[89]|4[0-2])(?:\.[0-9]+)?\s*°?\s*[cC])\b",
+    "E_91": r"\b(?:feever|fevar|fevers)\b|\b(?:temperature|temp|thermometer)\b[^.!?;]{0,20}\b(?:(?:10[0-9]|99)(?:\.[0-9]+)?\s*°?\s*[fF]?|(?:3[89]|4[0-2])(?:\.[0-9]+)?\s*°?\s*[cC])\b",
     "E_97": r"\b(?:soar throat|sore throte)\b|\b(?:throat|throte)(?:['’]s|\s+(?:(?:is|feels?|are|not|a|little|very|really|[a-z]+)\s+){0,4})\s*(?:sore|scratchy|hurts?|aching|painful)\b|\bthroat (?:is )?scratching while swallowing\b",
     "E_148": r"\b(?:nausia|nausious|queasy)\b|\b(?:feel(?:ing)? (?:ready|about) to puke|vomiting sensation)\b",
     "E_51": r"\bdiarrhoe\b|\bno runs\b|\b(?:watery|loose)\s+stools?\b",
@@ -176,7 +176,7 @@ new_anchors = {
     "E_82": ("severe dizziness or about to faint", r"\b(?:about\s+to\s+faint|verge\s+of\s+(?:passing\s+out|fainting)|everything\s+spins|feel(?:ing)?\s+like\s+fainting|feel(?:ing)?\s+like\s+passing\s+out|presyncope)\b", ["about to faint", "feel like fainting", "feel like passing out", "presyncope", "severe dizziness", "verge of passing out"]),
     "E_220": ("pain increased when breathing in deeply", r"\b(?:pain\s+(?:is\s+|gets?\s+|feels?\s+)?(?:much\s+)?(?:worse|increased|sharper)\s+(?:when|while)\s+breath(?:ing|e)\s+in|take\s+a\s+deep\s+breath\b[^.!?;]{0,25}\bpain|hurts\s+to\s+breathe\s+in|pleuritic\s+pain)\b", ["pain increased breathing in", "hurts to breathe deeply", "pain breathing in", "pleuritic pain"]),
     "E_161": ("loss of appetite or feeling full sooner", r"\b(?:(?:get|feel(?:ing|s)?)\s+full\b[^.!?;]{0,25}\bafter\s+(?:just\s+)?(?:two|three|a\s+few|little|\d+)\s+(?:bites?|spoons?|spoonfuls?|mouthfuls?)|get\s+full\s+(?:more\s+quickly|faster|sooner)|early\s+satiety)\b", ["feeling full sooner", "early satiety", "get full quickly", "full after few bites"]),
-    "E_162": ("involuntary weight loss in last 3 months", r"\b(?:(?:lost|dropped)\s+(?:[0-9]+\s*(?:kg|kilos?|lbs?|pounds?)\s+)?(?:weight\s+)?(?:without\s+(?:trying|dieting)|involuntarily)|unexplained\s+weight\s+loss|involuntary\s+weight\s+loss)\b", ["involuntary weight loss", "lost weight last 3 months", "unexplained weight loss"]),
+    "E_162": ("involuntary weight loss in last 3 months", r"\b(?:(?:lost|dropped)\s+(?:[0-9]+\s*(?:kg|kilos?|lbs?|pounds?)\s+)?(?:weight\s+)?(?:without\s+(?:trying|dieting)|involuntarily|unintentionally)|unexplained\s+weight\s+loss|involuntary\s+weight\s+loss|unintentional\s+weight\s+loss|unintentionally\s+los(?:t|ing)\s+weight)\b", ["involuntary weight loss", "lost weight last 3 months", "unexplained weight loss"]),
     "E_174": ("unintentional weight loss or loss of appetite", r"\b(?:unintentionally\s+losing\s+weight|unintentional\s+weight\s+loss|dropped\s+clothing\s+sizes\s+unintentionally)\b", ["unintentionally losing weight", "unintentional weight loss", "losing weight without trying"]),
     "E_96": ("weight gain", r"\b(?:gained\s+weight|weight\s+gain|putting\s+on\s+weight)\b", ["gained weight", "weight gain", "putting on weight", "baruvu peragadam"]),
     "E_173": ("heartburn with bitter taste", r"\b(?:heartburn|acid\s+reflux|(?:acid|fiery)\s+burn(?:s|ing)?\b[^.!?;]{0,35}\bthroat|burning\s+in\s+(?:stomach|chest)\s+(?:and|to)\s+throat|bitter\s+taste(?:\s+in\s+mouth)?|waterbrash)\b", ["heartburn", "acid reflux", "burning in throat", "bitter taste in mouth", "chest burn"]),
@@ -213,7 +213,7 @@ new_anchors = {
     "E_178": ("unusual bleeding or bruising", r"\b(?:unusual\s+(?:bleeding|bruising|nosebleeds?)|easy\s+bruis(?:ing|es)|spontaneous\s+bruis(?:es|ing)|petechiae)\b", ["unusual bleeding", "unusual bruising", "easy bruising", "petechiae"]),
     "E_188": ("pale stools and dark urine", r"\b(?:(?:pale|chalky|clay(?:[\s-]colored)?)\b[^.!?;]{0,20}\bstool[s]?\b[^.!?;]{0,35}\b(?:dark|tea)\b[^.!?;]{0,20}\burine|stool[s]?\b[^.!?;]{0,25}\b(?:pale|chalky|clay)\b[^.!?;]{0,35}\burine\b[^.!?;]{0,25}\b(?:dark|tea)|clay[\s-]colored\s+stool|tea[\s-]colored\s+urine|urine\s+looks\s+dark\s+like\s+tea)\b", ["pale stools and dark urine", "clay colored stool", "dark tea colored urine"]),
     "E_92": ("sudden cheek redness", r"\b(?:cheeks?\b[^.!?;]{0,25}\b(?:turned\s+)?(?:flushed\s+)?(?:bright\s+)?red|flushed\s+cheeks|facial\s+erythema|malar\s+flush)\b", ["cheeks suddenly turn red", "flushed cheeks", "malar flush", "facial redness"]),
-    "E_169": ("itchy nose or throat", r"\b(?:(?:nose|nostrils?|back\s+of\s+(?:my\s+|the\s+)?throat)\b[^.!?;]{0,35}\bitch(?:es|ing|y)?|\bthroat\b(?![^.!?;]{0,35}\boutside\b)[^.!?;]{0,35}\bitch(?:es|ing|y)?(?![^.!?;]{0,15}\boutside\b)|itch(?:y|ing)?\s+(?:inside\s+(?:my\s+)?)?(?:nose|nostrils?)|itchy\s+back\s+of\s+(?:the\s+)?throat|itchiness\s+in\s+throat\s+or\s+nose)\b", ["itchy nose", "itchy throat", "itchiness in nose or throat"]),
+    "E_169": ("itchy nose or throat", r"\b(?:(?:nose|nostrils?|back\s+of\s+(?:my\s+|the\s+)?throat)\b[^.!?;]{0,35}\bitch(?:es|ing|y)?|(?<!\b(?:outside|skin)\b[^.!?;]{0,25})\bthroat\b(?![^.!?;]{0,35}\boutside\b)[^.!?;]{0,35}\bitch(?:es|ing|y)?(?![^.!?;]{0,15}\boutside\b)|itch(?:y|ing)?\s+(?:inside\s+(?:my\s+)?)?(?:nose|nostrils?)|itchy\s+back\s+of\s+(?:the\s+)?throat|itchiness\s+in\s+throat\s+or\s+nose)\b", ["itchy nose", "itchy throat", "itchiness in nose or throat"]),
     "E_14": ("chest pain at rest", r"\b(?:chest\s+(?:pain|ache)\s+(?:even\s+)?at\s+rest|resting\s+chest\s+pain)\b", ["chest pain at rest", "resting chest pain", "chest pain sitting quietly"]),
     "E_13": ("symptoms worsening over 2 weeks on less effort", r"\b(?:symptoms\s+worsened\s+over\s+(?:the\s+last\s+)?2\s+weeks|(?:less\s+and\s+less|progressively\s+less)\s+(?:effort|walking)\b[^.!?;]{0,25}\bsymptoms)\b", ["symptoms worsening over 2 weeks", "progressively less effort causes symptoms"]),
     "E_42": ("contact with known allergen", r"\b(?:allergic\s+reaction|ate\s+something\s+(?:i\s+am\s+)?allergic\s+to|exposed\s+to\s+allergen)\b", ["allergic reaction", "ate allergen", "contact with allergen", "allergy trigger"]),

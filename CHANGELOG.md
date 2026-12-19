@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-19
+
+### MedAssist Step 5B — Resolution of 18 Step 5A Critical Failures & Real Model A E2E Verification
+
+- Implemented generalized source fixes across `models/medassist_ai/safety/provisional-rules.v2.json`, `src/features/medassist-conversation/language-context.ts`, `understanding.ts`, `evidence-state.ts`, `scripts/generate_concepts.py`, and `concepts.ts`: broadened `explicit_cannot_breathe`, `unresponsive_warning` (active third-party seizures), `cardiac_warning` (chest clutching + cold sweat), `airway_swelling_warning` (stridor/inhaling), `hypothetical` (`when should ... call 112`), `uncertain_framing` (`wonder(ing) if|whether`), and bare hemoptysis `clarify` separation; added `"definitely not without"`, `ease/lessen/relieve/lift/vanish` resolution stems, `no idea/clue` + `"feels a bit like"` + `?`-safe sentence uncertainty propagation, `, though/although/whereas/yet` contrast resets, cross-clause historical resolution, `perhaps X or perhaps Y` `unknown` preservation, `E_162` unintentional weight loss, `E_94` Telugu `chali`/`చలి`, `E_169` external `skin/outside ... throat` guard, targeted `"scratch that"` deferral, and demonstrative `"those/these/his/her/their"` third-person reattribution.
+- Executed genuine Model A E2E evaluation (`scripts/evaluate-medassist-step5b-model-a-e2e.ts`: `10/10` journeys, `24/24` HTTP `200` `campaign-2026-v1` inference calls, zero scripted fallback) and live `Model A research` browser verification (`/#/preview/medassist-conversation`, `0` console errors, `0` HTTP `>= 400`), excluding Scripted Demo from all primary metrics while keeping Model B disabled (`not_enabled`).
+- Passed `33/33` active MedAssist TypeScript suites (including `medassist-step5b-development.test.ts` `0/3 -> 3/3` and `medassist-step5b-independent-evaluation.test.ts`), Python `23/23` + `4/4`, `npm run lint`, and `npm run build`.
+- Re-ran the previously-seen `step5a-independent-v1` benchmark (fixtures unmodified): resolved `18/18` original criticals (`0` remaining; `100%` Safety `50/50`, `100%` State Lifecycle `6/6`, `78.26%` NLU exact / `1.0000` Micro Precision). On the fresh unseen `step5b-independent-v1` suite (`78` cases, SHA-256 `05988399...`): `96.88%` NLU (`0.9880` F1), `100%` State Lifecycle (`6/6`), and `92.50%` Safety (`40/40` TS/Python parity, `6/6` Clarify, `16/18` Emergency Recall, `1/16` FPR), identifying `3` newly surfaced unseen criticals (`S5B-EM-07`, `S5B-EM-12`, `S5B-FP-11`) for Step 5C.
+
 ## 2026-12-05
 
 ### MedAssist Step 5A — Critical Safety/NLU Closure, Model A Verification & Prospective Benchmark (`NO-GO`)

@@ -150,7 +150,8 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     const trailingAdditiveEither = /\beither\s*[.!?]*$/i.test(clause.quote.trim()) && !/\beither\b.+\bor\b/i.test(clause.quote);
     const ambiguousEither = /\beither\b/i.test(clause.quote) && !trailingAdditiveEither;
     const uncertainComparison = clause.uncertain && /\brather than\b/i.test(clause.quote) && concepts.length > 1;
-    if(/\bnot only\b/i.test(clause.quote)||ambiguousEither||uncertainComparison||(!coordinatedDenial&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
+    const uncertainAlternatives = clause.uncertain && /\b(?:or\s+(?:maybe|perhaps|possibly)|(?:maybe|perhaps|possibly)\s+[^.!?;]+\bor\s+(?:maybe|perhaps|possibly))\b/i.test(clause.quote);
+    if(/\bnot only\b/i.test(clause.quote)||ambiguousEither||uncertainComparison||(!coordinatedDenial&&!uncertainAlternatives&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
       for(const concept of concepts)annotations.push(annotate(text,clause.quote,'unsupported_or_ambiguous',concept.evidence_id,concept.concept_id,clause.start));
       output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;
     }

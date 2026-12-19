@@ -1,0 +1,274 @@
+{
+  "schema_version": "medassist.step5b-live-model-a-e2e.v1",
+  "evaluated_at": "2026-12-19T11:58:00.728Z",
+  "scripted_fallback_disabled": true,
+  "model_a_adapter_health": {
+    "research_only": true,
+    "available": true,
+    "campaign_id": "campaign-2026-v1",
+    "loader_version": "medassist-v2.campaign-loader.v1"
+  },
+  "vocabulary_items_loaded": 218,
+  "metrics": {
+    "model_a_inference": {
+      "adapter_campaign_id": "campaign-2026-v1",
+      "loader_version": "medassist-v2.campaign-loader.v1",
+      "total_inference_requests": 24,
+      "successful_inference_requests": 24,
+      "inference_success_rate_pct": 100,
+      "frozen_feature_encoding_verified": true,
+      "model_b_always_not_enabled": true,
+      "e87_quarantined_always_excluded": true
+    },
+    "end_to_end_application": {
+      "total_journeys": 10,
+      "passed_journeys": 10,
+      "pass_rate_pct": 100,
+      "model_a_powered_journeys": 7
+    }
+  },
+  "journeys": [
+    {
+      "id": "E2E-RESP-01",
+      "passed": true,
+      "inference_used": true,
+      "producer": "model-a.adapter.v1",
+      "filter_version": "topical-candidates.v2",
+      "initial_eids": [
+        "E_148",
+        "E_91",
+        "E_201"
+      ],
+      "ranked_questions": [
+        {
+          "turn": 0,
+          "evidence_id": "E_97",
+          "question_en": "Do you have a sore throat?",
+          "answer_sent": true
+        },
+        {
+          "turn": 1,
+          "evidence_id": "E_181",
+          "question_en": "Do you have nasal congestion or a clear runny nose?",
+          "answer_sent": false
+        },
+        {
+          "turn": 2,
+          "evidence_id": "E_50",
+          "question_en": "Have you had significantly increased sweating?",
+          "answer_sent": null
+        }
+      ],
+      "final_status": "abstained",
+      "final_reason": "user_stopped",
+      "urgency": "medium",
+      "specialty": "pulmonology"
+    },
+    {
+      "id": "E2E-PAIN-02",
+      "passed": true,
+      "inference_used": true,
+      "producer": "model-a.adapter.v1",
+      "filter_version": "topical-candidates.v2",
+      "initial_eids": [
+        "E_94"
+      ],
+      "ranked_questions": [
+        {
+          "turn": 0,
+          "evidence_id": "E_91",
+          "question_en": "Do you have a fever (either felt or measured with a thermometer)?",
+          "answer_sent": true
+        },
+        {
+          "turn": 1,
+          "evidence_id": "E_161",
+          "question_en": "Have you recently had a loss of appetite or do you get full more quickly then usually?",
+          "answer_sent": true
+        },
+        {
+          "turn": 2,
+          "evidence_id": "E_50",
+          "question_en": "Have you had significantly increased sweating?",
+          "answer_sent": false
+        }
+      ],
+      "final_status": "abstained",
+      "final_reason": "user_stopped",
+      "urgency": "high",
+      "specialty": "general_medicine"
+    },
+    {
+      "id": "E2E-WEIGHT-03",
+      "passed": true,
+      "inference_used": true,
+      "producer": "model-a.adapter.v1",
+      "filter_version": "topical-candidates.v2",
+      "initial_eids": [
+        "E_162",
+        "E_50"
+      ],
+      "ranked_questions": [
+        {
+          "turn": 0,
+          "evidence_id": "E_161",
+          "question_en": "Have you recently had a loss of appetite or do you get full more quickly then usually?",
+          "answer_sent": false
+        },
+        {
+          "turn": 1,
+          "evidence_id": "E_91",
+          "question_en": "Do you have a fever (either felt or measured with a thermometer)?",
+          "answer_sent": true
+        }
+      ],
+      "final_status": "abstained",
+      "final_reason": "user_stopped",
+      "urgency": "medium",
+      "specialty": "general_medicine"
+    },
+    {
+      "id": "E2E-SKIN-04",
+      "passed": true,
+      "inference_used": true,
+      "producer": "model-a.adapter.v1",
+      "filter_version": "topical-candidates.v2",
+      "initial_eids": [
+        "E_129",
+        "E_151"
+      ],
+      "ranked_questions": [
+        {
+          "turn": 0,
+          "evidence_id": "E_133",
+          "question_en": "Where is the affected region located?",
+          "answer_sent": [
+            "V_123"
+          ]
+        },
+        {
+          "turn": 1,
+          "evidence_id": "E_130",
+          "question_en": "What color is the rash?",
+          "answer_sent": "V_11"
+        },
+        {
+          "turn": 2,
+          "evidence_id": "E_135",
+          "question_en": "Is the lesion (or are the lesions) larger than 1cm?",
+          "answer_sent": "V_10"
+        }
+      ],
+      "final_status": "abstained",
+      "final_reason": "user_stopped",
+      "urgency": "medium",
+      "specialty": "dermatology"
+    },
+    {
+      "id": "E2E-DBLNEG-05",
+      "passed": true,
+      "inference_used": true,
+      "producer": "model-a.adapter.v1",
+      "filter_version": "topical-candidates.v2",
+      "initial_eids": [
+        "E_94",
+        "E_51"
+      ],
+      "ranked_questions": [
+        {
+          "turn": 0,
+          "evidence_id": "E_91",
+          "question_en": "Do you have a fever (either felt or measured with a thermometer)?",
+          "answer_sent": true
+        },
+        {
+          "turn": 1,
+          "evidence_id": "E_50",
+          "question_en": "Have you had significantly increased sweating?",
+          "answer_sent": false
+        }
+      ],
+      "final_status": "abstained",
+      "final_reason": "user_stopped",
+      "urgency": "medium",
+      "specialty": "gastroenterology"
+    },
+    {
+      "id": "E2E-HYPO-06",
+      "passed": true,
+      "inference_used": false,
+      "observations": 0
+    },
+    {
+      "id": "E2E-CLARIFY-07",
+      "passed": true,
+      "inference_used": false,
+      "clarify_resolved": "not_assessed"
+    },
+    {
+      "id": "E2E-EMERG-08",
+      "passed": true,
+      "inference_used": false,
+      "safety_interrupted": true,
+      "urgency": "extreme",
+      "specialty": "emergency_medicine"
+    },
+    {
+      "id": "E2E-RETRACT-09",
+      "passed": true,
+      "inference_used": true,
+      "producer": "model-a.adapter.v1",
+      "filter_version": "topical-candidates.v2",
+      "initial_eids": [
+        "E_94"
+      ],
+      "ranked_questions": [
+        {
+          "turn": 0,
+          "evidence_id": "E_91",
+          "question_en": "Do you have a fever (either felt or measured with a thermometer)?",
+          "answer_sent": false
+        },
+        {
+          "turn": 1,
+          "evidence_id": "E_161",
+          "question_en": "Have you recently had a loss of appetite or do you get full more quickly then usually?",
+          "answer_sent": true
+        }
+      ],
+      "final_status": "abstained",
+      "final_reason": "user_stopped",
+      "urgency": "medium",
+      "specialty": "general_medicine"
+    },
+    {
+      "id": "E2E-GI-10",
+      "passed": true,
+      "inference_used": true,
+      "producer": "model-a.adapter.v1",
+      "filter_version": "topical-candidates.v2",
+      "initial_eids": [
+        "E_30",
+        "E_97"
+      ],
+      "ranked_questions": [
+        {
+          "turn": 0,
+          "evidence_id": "E_201",
+          "question_en": "Do you have a cough?",
+          "answer_sent": true
+        },
+        {
+          "turn": 1,
+          "evidence_id": "E_181",
+          "question_en": "Do you have nasal congestion or a clear runny nose?",
+          "answer_sent": false
+        }
+      ],
+      "final_status": "abstained",
+      "final_reason": "user_stopped",
+      "urgency": "medium",
+      "specialty": "pulmonology"
+    }
+  ]
+}
