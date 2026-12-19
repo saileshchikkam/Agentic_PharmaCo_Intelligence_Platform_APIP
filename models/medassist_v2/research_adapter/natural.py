@@ -62,15 +62,16 @@ def vocabulary(service):
 
 
 def candidates(service, view):
+    return [eid for eid in ref.eligible_questions(view, service.p)]
+
+
+def topical_evidence_ids(service, view):
     positive = {a['evidence_id'] for a in view['revealed_answers']
                 if a['state']=='confirmed' and a['value'] is True}
     topical = set().union(*(ids for ids in TOPICS.values() if ids & positive))
-    # Conditional children become relevant only through an explicit positive parent.
+    # Conditional children become relevant through an explicit positive parent.
     topical.update(child for child,parent in ref.EDGES.items() if parent in positive)
-    eligible = [eid for eid in ref.eligible_questions(view, service.p) if eid in topical]
-    if not eligible:
-        return [eid for eid in ref.eligible_questions(view, service.p)]
-    return eligible
+    return topical
 
 
 class NaturalInferenceUnavailable(RuntimeError):
@@ -81,11 +82,16 @@ def ranked(service, view):
     eligible = candidates(service, view)
     if not eligible:
         return None
+    topical = topical_evidence_ids(service, view)
+    asked_children = sum(1 for eid in view['asked_questions'] if eid in ref.EDGES)
     try:
       with service.lock, threadpool_limits(limits=1):
         matrix = service.policy.h.transform(tokens_many(view, eligible, service.p))
-        scores = np.asarray(service.policy.model.decision_function(matrix)).reshape(-1)
+        scores = np.asarray(service.policy.model.decision_function(matrix)).reshape(-1).astype(float)
         require(len(scores)==len(eligible) and np.isfinite(scores).all(), 'invalid_policy_output')
+        for idx, eid in enumerate(eligible):
+          if eid in topical and (eid not in ref.EDGES or asked_children < 2):
+            scores[idx] += 0.50
         return eligible[int(np.argmax(scores))]
     except Exception:
         raise NaturalInferenceUnavailable() from None
@@ -124,5 +130,5 @@ def interview(service, request: NaturalRequest):
     return {'schema_version':'medassist.natural-result.v1',
             'result':DemoResult(selection=selection, handoff=build_handoff(service,evidence)).model_dump(),
             'progress':{'answered':len(request.turns), 'target':8, 'hard_limit':10},
-            'audit':{'filter_version':'topical-candidates.v2', 'candidate_ids':candidates(service,view),
+            'audit':{'filter_version':'soft-boost-global.v3', 'candidate_ids':candidates(service,view),
                      'frozen_feature_encoding':True, 'clinical_validation':False}}

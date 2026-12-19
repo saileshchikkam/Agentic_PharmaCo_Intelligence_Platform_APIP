@@ -1,0 +1,27 @@
+{
+  "schema_version": "medassist.step6-model-a-ranking.v1",
+  "campaign_id": "campaign-2026-v1",
+  "filter_version": "soft-boost-global.v3",
+  "validation_episodes": 120,
+  "locked_test_partition_touched": false,
+  "metrics": {
+    "macro_recall@5": 0.294,
+    "macro_recall@8": 0.4063,
+    "useful_yield@8": 0.6771,
+    "distinct_questions_used": 97,
+    "conditional_children_asked": 457,
+    "repeats": 0,
+    "quarantined_leaks": 0,
+    "ineligible_leaks": 0,
+    "median_interview_ms": 110.48,
+    "p95_interview_ms": 344.42,
+    "contradiction_stopped_cleanly": true
+  },
+  "baseline_comparison": {
+    "step5c_topical_candidates_v2_recall@8": 0.2417,
+    "unconstrained_eligible_recall@8": 0.3984,
+    "step6_soft_boost_global_v3_recall@8": 0.4063,
+    "step5c_topical_candidates_v2_yield@8": 0.3875,
+    "step6_soft_boost_global_v3_yield@8": 0.6771
+  }
+}

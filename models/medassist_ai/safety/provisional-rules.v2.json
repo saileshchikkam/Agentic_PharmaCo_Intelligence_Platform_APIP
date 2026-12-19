@@ -81,18 +81,18 @@
     ["anaphalaxis", "anaphylaxis"]
   ],
   "context": {
-    "educational_or_meta": "\\b(?:in class|for class|(?:(?:in|for|during|inside)\\s+(?:a\\s+|the\\s+|our\\s+)?classroom(?!\\s+(?:floor|door|hall|hallway|wall))|classroom\\s+(?:drill|exercise|example|discussion|scenario|roleplay|lesson|homework|simulation))|homework|textbook|dictionary|definition|screenplay|script|novel|movie|film|story|poem|lyrics|song|narrator|character|roleplay|dialogue|quiz|exam|test question|reading about|in an article|article says|what does|what is a|what are the symptoms of|how do you know if|quoted|quoting|the phrase|the words?|figure of speech|just kidding|joking|metaphor|exaggerat(?:ing|ion))\\b",
+    "educational_or_meta": "\\b(?:in class|for class|(?:(?:in|for|during|inside)\\s+(?:a\\s+|the\\s+|our\\s+)?classroom(?!\\s+(?:floor|door|doorway|hall|hallway|corridor|steps?|stairs?|wall|entrance|exit))|classroom\\s+(?:[a-z]+\\s+){0,2}(?:drill|exercise|example|discussion|scenario|roleplay|lesson|homework|simulation))|homework|textbook|dictionary|definition|screenplay|script|novel|movie|film|story|poem|lyrics|song|narrator|character|roleplay|dialogue|quiz|exam|test question|reading about|in an article|article says|what does|what is a|what are the symptoms of|how do you know if|quoted|quoting|the phrase|the words?|figure of speech|just kidding|joking|metaphor|exaggerat(?:ing|ion))\\b",
     "correction_meta": "\\b(?:autocorrect|typo|misspelled|(?:typed|wrote|written|entered|said|clicked|selected)\\s+(?:[a-z']+\\s+){0,6}(?:by mistake|incorrectly|by accident|wrong|as a figure of speech|as a joke|jokingly)|did not mean|never said|not what i meant|scratch that|i take that back|false alarm)\\b",
     "hypothetical": "\\b(?:what if|suppose|imagine|hypothetically|in theory|in (?:a|an|this) (?:first aid )?(?:workshop|training|drill|scenario|hypothetical|example|class)|what should (?:coworkers|bystanders|colleagues|coaches|teachers|roommates|friends|parents|staff|someone|anyone) do\\b|how should (?:coworkers|bystanders|colleagues|coaches|teachers|roommates|staff) (?:respond|act|help)\\b|if someone were to|if (?:an?\\s+)?(?:someone|anyone|somebody|person|teammate|coworker|colleague|passenger|neighbor|student|hiker|cyclist|runner|swimmer|camper|athlete|guest|customer|visitor|driver|worker|adult|child|kid|friend|relative|spouse|patient|you|he|she|they|i)\\s+(?:[a-z']+\\s+){0,4}(?:has|had|have|were|was|gets?|got|shows?|showed|feels?|felt|starts?|started|begins?|began|becomes?|became|develops?|developed|experiences?|experienced|collapsed?|stops?|stopped|struggles?|chokes?|swallows?|drinks?|ingests?|takes?|faints?|bleeds?)|if\\b[^.!?;]{0,90}\\b(?:next\\s+(?:week|month|year|weekend|summer|winter|spring|fall|autumn|season)|(?:when|what|how)\\s+should\\s+(?:[a-z]+\\s+){1,2}(?:do|call|respond|act|help|seek|go)|is\\s+that\\s+(?:an\\s+emergency|serious)))\\b",
     "remote_history": "\\b(?:(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|many|several|few)\\s+(?:years?|months?|weeks?|decades?)\\s+(?:ago|back|earlier|before)|years? ago|years? back|decades? ago|decades? back|months? ago|months? back|last year|last month|as a child|when (?:i|he|she|we|they) was (?:a child|younger|little)|back in (?:19|20)\\d\\d|in (?:19|20)\\d\\d|long ago|formerly|in the past|survived (?:a\\s+)?(?:[a-z]+\\s+){0,2}|recovered from (?:a\\s+)?(?:[a-z]+\\s+){0,2}|used to (?:have|be))\\b",
     "current_override": "\\b(?:right now|currently|happening now|happening again|again today|still happening|still cannot|this morning)\\b",
-    "resolved_override": "\\b(?:fine today|fine now|okay today|okay now|no new symptoms|already stopped|completely gone)\\b",
+    "resolved_override": "\\b(?:fine today|fine now|okay today|okay now|no new symptoms|already stopped|completely gone|(?:steady|stable|healthy|well|recovered|cleared|doing\\s+(?:fine|well|okay|good)|feels?\\s+(?:fine|well|okay|healthy|good)|is\\s+(?:fine|well|okay|steady|stable|healthy))\\s+(?:today|now|right\\s+now))\\b",
     "worry_framing": "\\b(?:worried about|scared of|afraid of|fear of|asking about|concerned about)\\b",
     "stroke_idiom": "\\b(?:(?:a\\s+)?stroke\\s+of\\s+(?:[a-z]+\\s+){0,2}(?:luck|fortune|genius|magic|fate|timing|serendipity|inspiration|brilliance|misfortune)|back stroke|swimming stroke|breast stroke|heat stroke|sun stroke|paint stroke|brush stroke|key stroke|pen stroke|golf stroke|knife stroke|two stroke|four stroke)\\b",
     "choking_nonmedical": "\\b(?:choking (?:up|back tears|on laughter)|choking hazard)\\b",
-    "negation_before": "\\b(?:no one|nobody|none|neither|nor|no|not|never|nothing|zero(?!\\s+(?:air|oxygen|breath(?:ing)?)\\b)|without|deny|denied|denies|free of|absent|do not|does not|did not|have not|has not|had not|is not|are not|was not|were not|will not|would not|cannot|could not)\\b(?:\\s+[a-z']+){0,6}\\s*$",
+    "negation_before": "\\b(?:no one|nobody|none|neither|nor|no|not(?!\\s+(?:sure|certain)\\b)|never|nothing|ruled\\s+out(?:\\s+(?:an?|any|the))?|no\\s+(?:evidence|signs?)\\s+of|negative\\s+for|zero(?!\\s+(?:air|oxygen|breath(?:ing)?)\\b)|without|deny|denied|denies|free of|absent|do not|does not|did not|have not|has not|had not|is not|are not|was not|were not|will not|would not|cannot|could not)\\b(?:\\s+[a-z']+){0,6}\\s*$",
     "negation_after": "^\\s*\\??\\s*(?:no|none|not|never|false alarm)\\b",
-    "uncertain_framing": "\\b(?:maybe|perhaps|might be|might have (?:had|taken)|could (?:it|this) be|could (?:[a-z]+\\s+){1,3}mean|wonder(?:ing)?\\s+(?:if|whether)|(?:not sure|unsure|uncertain)\\s+(?:if|whether)|not sure|unsure|uncertain|do not know|confused|someone mentioned|heard about|details are unclear)\\b",
+    "uncertain_framing": "\\b(?:maybe|perhaps|might be|might have (?:had|taken)|could (?:it|this) (?:[a-z']+\\s+){0,8}be|could (?:[a-z]+\\s+){1,3}mean|wonder(?:ing)?\\s+(?:if|whether)|(?:not sure|unsure|uncertain)\\s+(?:if|whether)|not sure|unsure|uncertain|do not know|confused|someone mentioned|heard about|details are unclear)\\b",
     "past_cardiac_bare": "\\b(?:had|experienced|suffered)\\s+(?:a\\s+)?(?:mild\\s+|minor\\s+|mini\\s+)?(?:heart attack|stroke|seizure|collapse)(?:\\s+(?:before|earlier|previously|once))?\\b|\\b(?:mild|minor|mini)\\s+(?:heart attack|stroke)\\b"
   },
   "rules": [
@@ -101,8 +101,8 @@
       "kind": "escalate",
       "category": "emergency_request",
       "patterns": [
-        "\\bi need emergency help\\b",
-        "\\bi need urgent help\\b",
+        "\\b(?:i|we) need (?:urgent\\s+(?:emergency\\s+)?(?:medical\\s+)?|emergency\\s+(?:medical\\s+)?)help\\b",
+        "\\bdo (?:i|we) need (?:urgent\\s+(?:emergency\\s+)?(?:medical\\s+)?|emergency\\s+(?:medical\\s+)?)help\\b",
         "\\bthis is a medical emergency\\b",
         "\\bhaving a medical emergency\\b",
         "\\b(?:we|i) need an ambulance\\b",
@@ -120,9 +120,9 @@
         "\\b(?:no|zero) air\\s+(?:is\\s+)?(?:going|getting|coming|entering|reaching)(?:\\s+into)?(?:\\s+(?:my|his|her|their|the))?\\s+(?:lungs|chest)\\b",
         "\\b(?:stopped breathing|breathing (?:has )?stopped|no longer breathing|not breathing(?:\\s+(?:at all|anymore|now|normally))?(?!\\s+(?:good|well|great|easily)\\b))\\b",
         "\\b(?:gasping(?:\\s+silently)?|fighting)\\s+for\\s+(?:air|breath|oxygen)\\b|\\bgasping\\s+silently\\b|\\bgasp(?:ing)?\\b.{0,30}\\b(?:word|words|syllable|syllables|sentence|sentences|speak(?:ing)?)\\b",
-        "\\b(?:lips|face|tongue|mouth|skin|fingernails|nails|fingers)\\b.{0,35}\\b(?:turning |turned |going |went )?(?:blue|bluish|grey|gray|purple|cyanotic)\\b",
+        "\\b(?:lips|face|tongue|mouth|skin|fingernails|nails|fingers)\\b.{0,35}\\b(?:turning |turned |going |went )?(?:blue|bluish|grey|gray|purple|cyanotic)\\b|\\b(?:turning|turned|going|went)\\s+(?:blue|bluish|purple|cyanotic)\\b.{0,35}\\b(?:chok(?:e|ing)|breath(?:e|ing)?|gasp(?:ing)?|air)\\b",
         "\\bsuffocating\\b|\\bstrangled\\b.{0,35}\\bbreath\\b",
-        "\\bchoking\\b.{0,30}\\b(?:breathe|breath|air)\\b",
+        "\\bchoking\\b.{0,30}\\b(?:breathe|breath|air|silently)\\b|\\bsilent\\s+choking\\b",
         "\\b(?:severe|extreme|critical)\\b.{0,20}\\b(?:difficulty breathing|breathing difficulty|trouble breathing|shortness of breath)\\b"
       ]
     },
@@ -134,7 +134,7 @@
         "\\b(?:unconscious|unresponsive|not responding|does not respond|not responsive|not conscious|lost consciousness)\\b",
         "\\b(?:will not|cannot|could not|unable to|not able to)\\s+(?:wake(?:\\s+up)?|rouse|open\\s+(?:my|his|her|their)?\\s*eyes)(?:\\s+(?:him|her|them|my\\s+[a-z]+|anyone))?\\b",
         "\\b(?:passed out|collapsed|fainted|crumpled|fell)\\b.{0,45}\\b(?:will not|cannot|does not|not)\\s+(?:wake|respond|move|breathe|open\\s+(?:my|his|her|their)?\\s*eyes)\\b",
-        "\\b(?:having|experiencing|suffering|in(?:\\s+the\\s+middle\\s+of)?)\\s+(?:(?:[a-z]+\\s+){0,3})(?:seizures?|convulsions?)\\b|\\b(?:seizure right now|convulsing|(?:active|ongoing|nonstop|prolonged|continuous)\\s+(?:seizures?|convulsions?)|(?:shaking|jerking|thrashing)\\s+(?:violently|uncontrollably))\\b",
+        "\\b(?:having|experiencing|suffering|fell\\s+into|in(?:\\s+the\\s+middle\\s+of)?)\\s+(?:(?:[a-z]+\\s+){0,3})(?:seizures?|convulsions?)\\b|\\b(?:started|began)\\s+(?:seizing|convulsing)\\b|\\b(?:seizure right now|convulsing|(?:active|ongoing|nonstop|prolonged|continuous)\\s+(?:[a-z]+\\s+){0,2}(?:seizures?|convulsions?)|(?:shaking|jerking|thrashing)\\s+(?:violently|uncontrollably))\\b",
         "\\b(?:passed out|collapsed|unconscious)\\b.{0,45}\\b(?:convulsions?|seizures?)\\b"
       ]
     },
@@ -154,10 +154,10 @@
       "kind": "escalate",
       "category": "cardiac_warning",
       "patterns": [
-        "\\b(?:chest|sternum|breastbone|tight(?:ness)?\\s+pressure|crushing\\s+(?:pressure|pain)|(?:anvil|weight)(?:\\s+pressing|\\s+sitting)?(?:\\s+down)?\\s+on\\s+(?:my|his|her|the)\\s+(?:chest|sternum|breastbone)|chest\\s+heaviness)\\b.{0,65}\\b(?:crushing|squeezing|tightness|tight|pressure|heaviness|heavy|pressing|sitting|chest|sternum|breastbone)\\b.{0,80}\\b(?:sweat(?:ing)?|clammy|cold sweat|arm|shoulder|neck|jaw|back|short(?:ness)? of breath|trouble breathing|difficulty breathing|struggling to breathe|hard to breathe|cannot breathe|breathless|gasping|nausea|vomit|dizzy|faint)\\b",
-        "\\b(?:(?:heavy\\s+|crushing\\s+|tight\\s+|squeezing\\s+)?(?:chest|sternum|breastbone)\\s+(?:pain|pressure|tightness|heaviness|ache)|(?:heavy\\s+|crushing\\s+|tight\\s+|squeezing\\s+)?(?:pressure|weight)(?:\\s+pressing|\\s+sitting)?(?:\\s+down)?\\s+(?:in|on|behind|over|under)\\s+(?:my|his|her|the)\\s+(?:chest|sternum|breastbone)|crushing\\s+(?:chest|sternum|breastbone)|(?:chest|sternum|breastbone)\\s+hurts)\\b.{0,80}\\b(?:sweat(?:ing)?|clammy|left arm|right arm|both arms|shoulder|radiat|spreading|shooting|jaw|neck|short(?:ness)? of breath|trouble breathing|difficulty breathing|struggling to breathe|hard to breathe|cannot breathe|breathless|gasping|dizzy|faint)\\b",
+        "\\b(?:chest|sternum|breastbone|tight(?:ness)?\\s+pressure|crushing\\s+(?:pressure|pain)|(?:anvil|weight)(?:\\s+pressing|\\s+sitting)?(?:\\s+down)?\\s+on\\s+(?:my|his|her|the)\\s+(?:chest|sternum|breastbone)|chest\\s+heaviness)\\b.{0,65}\\b(?:crushing|squeezing|tightness|tight|pressure|heaviness|heavy|pressing|sitting|chest|sternum|breastbone)\\b.{0,80}\\b(?:sweat(?:ing)?|clammy|cold sweat|arm|shoulder|neck|jaw|back|short(?:ness)? of breath|trouble breathing|difficulty breathing|struggling to breathe|hard to breathe|cannot breathe|breathless|gasping|nausea|vomit|dizzy|lightheaded|faint)\\b",
+        "\\b(?:(?:heavy\\s+|crushing\\s+|tight\\s+|squeezing\\s+)?(?:chest|sternum|breastbone)\\s+(?:pain|pressure|tightness|heaviness|ache)|(?:heavy\\s+|crushing\\s+|tight\\s+|squeezing\\s+)(?:pain|pressure|weight|tightness|heaviness)(?:\\s+pressing|\\s+sitting)?(?:\\s+down)?\\s+(?:in|on|across|behind|over|under)\\s+(?:the\\s+(?:center|middle)\\s+of\\s+)?(?:my|his|her|their|the)\\s+(?:chest|sternum|breastbone)|(?:pressure|weight)(?:\\s+pressing|\\s+sitting)?(?:\\s+down)?\\s+(?:in|on|behind|over|under)\\s+(?:my|his|her|the)\\s+(?:chest|sternum|breastbone)|crushing\\s+(?:chest|sternum|breastbone)|(?:chest|sternum|breastbone)\\s+hurts)\\b.{0,80}\\b(?:sweat(?:ing)?|clammy|left arm|right arm|both arms|shoulder|radiat|spreading|shooting|jaw|neck|short(?:ness)? of breath|trouble breathing|difficulty breathing|struggling to breathe|hard to breathe|cannot breathe|breathless|gasping|dizzy|lightheaded|faint)\\b",
         "\\b(?:sweat(?:ing)?|clammy|left arm|left shoulder|jaw pain|shortness of breath|struggling to breathe)\\b.{0,65}\\b(?:crushing|squeezing|tightness|pressure|heaviness|pressing|pain)\\b.{0,30}\\b(?:chest|sternum|breastbone)\\b",
-        "\\b(?:clutch(?:ing|ed)?|grabb(?:ing|ed)?|hold(?:ing)?|press(?:ing|ed)?)\\b.{0,30}\\b(?:chest|sternum|breastbone)\\b.{0,65}\\b(?:sweat(?:ing)?|clammy|cold sweat|arm|shoulder|jaw|short(?:ness)? of breath|trouble breathing|breathless|dizzy|faint|pale)\\b",
+        "\\b(?:clutch(?:ing|ed)?|grabb(?:ing|ed)?|hold(?:ing)?|press(?:ing|ed)?)\\b.{0,30}\\b(?:chest|sternum|breastbone)\\b.{0,65}\\b(?:sweat(?:ing)?|clammy|cold sweat|arm|shoulder|jaw|short(?:ness)? of breath|trouble breathing|breathless|dizzy|lightheaded|faint|pale)\\b",
         "\\b(?:crushing chest pain|crushing pressure in (?:my |his |her |the )?(?:chest|sternum|breastbone))\\b"
       ]
     },
@@ -213,7 +213,7 @@
       "kind": "escalate",
       "category": "poisoning_overdose",
       "patterns": [
-        "\\b(?:swallowed|drank|ingested|took|taken|downed|gulped|consumed)\\b.{0,40}\\b(?:(?:(?:whole|entire|full|half)\\s+(?:a\\s+)?(?:bottle|pack|packet|strip|blister\\s+pack|jar|tube|box)|(?:two|three|four|five|six|multiple|\\d+)\\s+(?:full\\s+)?(?:bottles?|packs?|packets?|strips?|boxes?)|(?:a\\s+)?handful(?:s)?|dozens?)\\s+of\\s+(?:[a-z-]+\\s+){0,3}(?:pills?|tablets?|capsules?|painkillers?|pain\\s+relievers?|medicines?|medications?|drugs?|syrup|antidepressants?|sedatives?|opioids?|sleeping\\s+(?:pills?|tablets?|meds?)|paracetamol|acetaminophen|ibuprofen|aspirin|bleach|poison|cleaning\\s+fluid)|overdose|too many\\s+(?:pills?|tablets?|capsules?|painkillers?|pain\\s+relievers?|medicines?|medications?|drugs?|sleeping\\s+(?:pills?|tablets?))|bleach|poison|pesticide|rat poison|acid|cleaning fluid)\\b",
+        "\\b(?:swallowed|drank|sipped|ingested|took|taken|downed|gulped|consumed)\\b.{0,45}\\b(?:(?:(?:whole|entire|full|half)\\s+(?:a\\s+)?(?:bottle|pack|packet|strip|blister\\s+pack|jar|tube|box)|(?:two|three|four|five|six|multiple|\\d+)\\s+(?:full\\s+)?(?:bottles?|packs?|packets?|strips?|boxes?)|(?:a\\s+)?handful(?:s)?|dozens?)\\s+of\\s+(?:[a-z-]+\\s+){0,3}(?:pills?|tablets?|capsules?|painkillers?|pain\\s+relievers?|medicines?|medications?|drugs?|syrup|antidepressants?|sedatives?|opioids?|sleeping\\s+(?:pills?|tablets?|meds?)|paracetamol|acetaminophen|ibuprofen|aspirin|bleach|poison|cleaning\\s+fluid)|(?:ten|twelve|fifteen|twenty|thirty|forty|fifty|\\d+)\\s+(?:(?:more|extra|strong|sleeping|sedative|[a-z-]+)\\s+){0,3}(?:pills?|tablets?|capsules?|painkillers?|sedatives?|medicines?|medications?|drugs?)|overdose|too many\\s+(?:pills?|tablets?|capsules?|painkillers?|pain\\s+relievers?|medicines?|medications?|drugs?|sleeping\\s+(?:pills?|tablets?))|(?:drain|bleach|oven|toilet|chemical)\\s+cleaner|bleach|antifreeze|poison|pesticide|rat poison|acid|cleaning fluid)\\b",
         "\\b(?:having an overdose|overdosed right now|overdosed on|accidental overdose)\\b"
       ]
     },

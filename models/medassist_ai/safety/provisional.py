@@ -10,6 +10,13 @@ _QUOTED_SPANS = re.compile(
 )
 
 
+_UNCERTAIN_IF_PREFIX = re.compile(
+    r'\b(not sure|unsure|uncertain|not certain|wonder(?:ing)?|do not know|doubt(?:ing)?)\s+if\b',
+    re.IGNORECASE,
+)
+_strip_uncertain_if = lambda text: _UNCERTAIN_IF_PREFIX.sub(r'\1 whether', text)
+
+
 class ProvisionalSafety:
     def __init__(self):
         self.rules = json.loads((Path(__file__).parent / 'provisional-rules.v2.json').read_text(encoding='utf-8'))
@@ -45,7 +52,7 @@ class ProvisionalSafety:
     def _non_asserted(self, clause: str) -> bool:
         if self._educational_or_meta.search(clause) or self._correction_meta.search(clause):
             return True
-        if self._hypothetical.search(clause):
+        if self._hypothetical.search(_strip_uncertain_if(clause)):
             return not bool(self._current_override.search(clause))
         if self._remote_history.search(clause):
             return not (self._current_override.search(clause) and not self._resolved_override.search(clause))
@@ -96,7 +103,7 @@ class ProvisionalSafety:
         unquoted = _QUOTED_SPANS.sub(' __quoted__ ', evidence)
         full_norm = self._normalize(unquoted)
         whole_uncertain = bool(self._uncertain_framing.search(full_norm))
-        whole_hypothetical = bool(self._hypothetical.search(full_norm)) and not bool(self._current_override.search(full_norm))
+        whole_hypothetical = bool(self._hypothetical.search(_strip_uncertain_if(full_norm))) and not bool(self._current_override.search(full_norm))
         escalate_ids = []
         clarify_ids = []
 
@@ -118,7 +125,7 @@ class ProvisionalSafety:
             )
             if prev_edu_colon and not self._current_override.search(sentence_norm):
                 continue
-            if whole_hypothetical or (self._hypothetical.search(sentence_norm) and not bool(self._current_override.search(sentence_norm))):
+            if whole_hypothetical or (self._hypothetical.search(_strip_uncertain_if(sentence_norm)) and not bool(self._current_override.search(sentence_norm))):
                 continue
             for contrast_clause in re.split(r'\b(?:but|however|although|though)\b', sentence, flags=re.IGNORECASE):
                 if not contrast_clause.strip():
@@ -175,7 +182,7 @@ class ProvisionalSafety:
                                     (is_uncertain and rid in (
                                         'explicit_emergency_request', 'reported_cardiac_emergency',
                                         'reported_stroke_emergency', 'poisoning_overdose_emergency',
-                                        'airway_swelling_warning', 'unresponsive_warning'
+                                        'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'
                                     ))
                                     or (is_bare_past and rid in ('reported_cardiac_emergency', 'reported_stroke_emergency'))
                                 ):

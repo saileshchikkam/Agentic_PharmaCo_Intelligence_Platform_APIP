@@ -26,7 +26,7 @@ class UnderstandingCandidates(unittest.TestCase):
         self.assertIsNotNone(result['result']['selection']['question'])
         self.assertIn('E_201',result['audit']['candidate_ids'])
         self.assertNotIn('E_66',result['audit']['candidate_ids'])
-        self.assertEqual(result['audit']['filter_version'],'topical-candidates.v2')
+        self.assertEqual(result['audit']['filter_version'],'soft-boost-global.v3')
 
     def test_negative_unknown_parents_do_not_unlock_children_or_lose_evidence(self):
         for state,value in [('confirmed',False),('unknown',None)]:

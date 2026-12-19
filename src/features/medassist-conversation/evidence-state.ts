@@ -25,7 +25,8 @@ export function contextUpdates(text:string, requestId:string, vocabulary:Natural
   const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|this|those|these|it|they)\b.{0,45}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote)
     || /^(?:actually[,\s]*)?not me,\s*(?:my|his|her|another)\b/i.test(clause.quote)
     || (correctionLead && /^(?:that|this|those|these|it|they)\b.{0,45}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote));
-  const retract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch\s+(?:that|(?:the\s+)?[a-z]+)|i take that back|never mind(?:\s+(?:about|that|(?:the\s+)?[a-z]+))?|forget\s+(?:about\s+)?(?:that|(?:the\s+)?[a-z]+)|my mistake)\b/i.test(clause.quote)
+  const retract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|(?:i\s+)?take\s+(?:that\s+back|back\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))|never\s+mind(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))?|forget\s+(?:about\s+)?(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|my mistake)\b/i.test(clause.quote)
+    || /\binstead\s+of\b/i.test(clause.quote)
     || attributionCorrection
     || /^(?:actually|wait|sorry|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b)/i.test(clause.quote)
     || (correctionLead && (clause.negative || /^(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b|scratch that|i take that back|take that back|never mind)/i.test(clause.quote)));
@@ -36,7 +37,8 @@ export function contextUpdates(text:string, requestId:string, vocabulary:Natural
   if(!resolved&&!retract)continue;
   // Explicit old episodes must not silently cancel a separately current episode.
   if(/\b(?:last (?:year|month|week)|yesterday|childhood|used to)\b/i.test(clause.quote))continue;
-  let ids=languageConcepts.filter(c=>allowed.has(c.evidence_id)&&c.pattern.test(clause.quote)).map(c=>c.evidence_id);
+  const targetSlice=/\binstead\s+of\b/i.test(clause.quote) ? clause.quote.split(/\binstead\s+of\b/i).slice(1).join(' ') : clause.quote;
+  let ids=languageConcepts.filter(c=>allowed.has(c.evidence_id)&&c.pattern.test(targetSlice)).map(c=>c.evidence_id);
   const laterSameSentenceSpecificRetract = !ids.length && retract && clauses.slice(index+1).some((later, offset) => {
    const prevSlice = clauses[index + offset];
    if (/[.!?;]/.test(text.slice(prevSlice.end, later.start))) return false;

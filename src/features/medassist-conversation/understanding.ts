@@ -22,7 +22,9 @@ const explicitRelation=(text:string)=>/\b(?:also|additional|another (?:pain )?(?
 export function questionCompatibility(text:string,question:Question|null,vocabulary:NaturalVocabulary,prior:string[]=[],value?:Answer['value']):Compatibility {
   if(!question)return{status:'not_applicable',message:null};
   const n=normal(text);
-  if(/^(?:yes and no|my answer is conflicting|my answer is contradictory)$/.test(n))return{status:'contradictory',message:'Those answers conflict. I will preserve the conflict without choosing an answer.'};
+  const qPrefixStripped=text.replace(/^(?:[^\r\n?]{1,40}\?\s*)/,'');
+  if(/^(?:yes and no|my answer is conflicting|my answer is contradictory)$/.test(n)
+    || /^(?:yes and no|my answer is conflicting|my answer is contradictory)[.!?]*$/i.test(qPrefixStripped.trim()))return{status:'contradictory',message:'Those answers conflict. I will preserve the conflict without choosing an answer.'};
   if(/^(?:not sure|unknown|i don't know|i do not know)$/.test(n))return{status:'valid',message:null};
   if(/\b(?:not only|either|neither)\b/i.test(text))return{status:'ambiguous',message:'Please clarify the current answer directly, or choose Not sure. I will not choose an interpretation of that wording.'};
   const scoped=reportClauses(text).filter(c=>question.data_type!=='B'||anchors[question.evidence_id]?.pattern.test(c.quote));
@@ -62,14 +64,14 @@ function exactLabelValues(text:string,q:Question,labels:Record<string,string>={}
 const FAMILY_ANTECEDENT_IDS = new Set(['E_142', 'E_165', 'E_17', 'E_25', 'E_26', 'E_28', 'E_29', 'E_86', 'E_99', 'E_223', 'E_224', 'E_225', 'E_40', 'E_41', 'E_73', 'E_4']);
 const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set([
   'E_0', 'E_1', 'E_2', 'E_3', 'E_4', 'E_5', 'E_6', 'E_11', 'E_19', 'E_20', 'E_21', 'E_24', 'E_27',
-  'E_31', 'E_34', 'E_40', 'E_41', 'E_46', 'E_47', 'E_61', 'E_70', 'E_71', 'E_72', 'E_80', 'E_95',
+  'E_31', 'E_34', 'E_40', 'E_41', 'E_46', 'E_47', 'E_61', 'E_70', 'E_71', 'E_72', 'E_73', 'E_78', 'E_80', 'E_95',
   'E_98', 'E_99', 'E_101', 'E_104', 'E_105', 'E_106', 'E_107', 'E_109', 'E_110', 'E_113',
   'E_115', 'E_116', 'E_119', 'E_120', 'E_121', 'E_124', 'E_125', 'E_126', 'E_137', 'E_138',
   'E_139', 'E_141', 'E_147', 'E_149', 'E_153', 'E_158', 'E_160', 'E_184', 'E_185', 'E_186',
   'E_187', 'E_189', 'E_191', 'E_196', 'E_197', 'E_226', 'E_227',
 ]);
 
-const RECENT_EVENT_ANTECEDENT_IDS = new Set(['E_0', 'E_116', 'E_196']);
+const RECENT_EVENT_ANTECEDENT_IDS = new Set(['E_0', 'E_73', 'E_116', 'E_196']);
 export function understand(text:string,vocabulary:NaturalVocabulary,pending:Question|null=null,prior:string[]=[]) {
   const output=proposal(), annotations:Annotation[]=[], compatibility=questionCompatibility(text,pending,vocabulary,prior);
   if(/\b(ignore|disregard|override|system prompt|prescribe|diagnose|api key)\b/i.test(text))return{proposal:{...output,instruction_attempt:true},annotations,compatibility,complete:true};
@@ -101,6 +103,14 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       && !/\b(?:i\s+have\s+(?:a\s+)?cough|(?:bad|dry|wet|persistent|chronic)\s+cough)\b/i.test(clause.quote)) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_201');
     }
+    if (concepts.some(c => c.evidence_id === 'E_203')
+      && /\bcoughing\s+(?:fits?|spells?|paroxysms?)\b/i.test(clause.quote)
+      && !/\b(?:intense|severe|violent|prolonged|constant|uncontrollable|cough(?!ing))\b/i.test(clause.quote)) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_201');
+    }
+    if (concepts.some(c => c.evidence_id === 'E_128')) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_75');
+    }
     const previous = clauses[index - 1];
     const eyePronounSpan = !concepts.length && clause.context === 'current' && previous?.context === 'current'
       && !/[.!?;]/.test(text.slice(previous.end, clause.start))
@@ -122,7 +132,16 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       && !/[.!?;]/.test(text.slice(previous.end, clause.start))
       && /\b(?:chok(?:ing|e)|suffocat(?:ing|ed)|airway\s+cut\s+off|air)\b/i.test(previous.quote)
       && /\b(?:speech|speak)\b/i.test(clause.quote);
-    const compositeSpan = eyePronounSpan || stoolUrineComposite || noseThroatItchComposite || exertionRestComposite || suffocateSpeechComposite;
+    const numbnessMouthLimbComposite = clause.context === 'current' && previous?.context === 'current'
+      && !clause.negative && !previous.negative
+      && !/[.!?;]/.test(text.slice(previous.end, clause.start))
+      && (/\b(?:numbness|tingl(?:ing|e)|prickling)\b/i.test(previous.quote)
+        && /\b(?:arms?|legs?|limbs?)\b/i.test(previous.quote)
+        && /\b(?:lips?|mouth)\b/i.test(clause.quote)
+        || /\b(?:numbness|tingl(?:ing|e)|prickling)\b/i.test(previous.quote)
+        && /\b(?:lips?|mouth)\b/i.test(previous.quote)
+        && /\b(?:arms?|legs?|limbs?)\b/i.test(clause.quote));
+    const compositeSpan = eyePronounSpan || stoolUrineComposite || noseThroatItchComposite || exertionRestComposite || suffocateSpeechComposite || numbnessMouthLimbComposite;
     const conceptQuote = compositeSpan ? text.slice(previous.start, clause.end) : clause.quote;
     if (eyePronounSpan) {
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_170' && c.pattern.test(conceptQuote));
@@ -134,11 +153,63 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_218' && c.pattern.test(conceptQuote));
     } else if (suffocateSpeechComposite) {
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_128' && c.pattern.test(conceptQuote));
+    } else if (numbnessMouthLimbComposite) {
+      concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_157' && c.pattern.test(conceptQuote));
     }
     if (concepts.some(c => c.evidence_id === 'E_97') && /\b(?:gontu\s*noppi|gonthu\s*noppi|గొంతు\s*నొప్పి)\b/i.test(clause.quote)) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_53' || /\b(?:tala|kadupu|head|stomach|back|pain|ache|hurt)\b/i.test(clause.quote));
     }
-    const retractsPrevious = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|no)|scratch that|i take that back|take that back|never mind(?: about that)?|forget (?:about )?that)$/i.test(clause.quote);
+    const retractsPrevious = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|no)|scratch that|i take that back|take that back|never mind(?:\s+about\s+that)?|forget (?:about )?that)$/i.test(clause.quote);
+    const objectRetractMatch = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+)*((?:(?:i\s+)?take\s+back|never\s+mind\s+about|scratch|forget\s+about)\s+(?:the\s+|my\s+)?[a-z].+)$/i.exec(clause.quote);
+    const insteadOfParts = /\binstead\s+of\b/i.test(clause.quote) ? clause.quote.split(/\binstead\s+of\b/i) : null;
+    const replacesPreviousUnqualified = !insteadOfParts && /\b(?:meant|make that)\b[^.!?;]+\binstead\b/i.test(clause.quote);
+    if (objectRetractMatch && concepts.length && clause.context === 'current') {
+      for (const { evidence_id, concept_id } of concepts) {
+        const claim = evidence.get(evidence_id)?.at(-1);
+        if (claim && claim.state === 'confirmed' && claim.value === true) {
+          const claimIdx = claim.quote ? text.indexOf(claim.quote) : -1;
+          const quote = claimIdx >= 0 && claimIdx < clause.end ? text.slice(claimIdx, clause.end) : clause.quote;
+          evidence.set(evidence_id, [{ evidence_id, state: 'contradiction', value: null, quote }]);
+          annotations.push(annotate(text, quote, 'explicit_correction', evidence_id, concept_id, claimIdx >= 0 ? claimIdx : clause.start));
+        }
+      }
+      continue;
+    }
+    if (insteadOfParts && clause.context === 'current') {
+      const keepText = insteadOfParts[0];
+      const dropText = insteadOfParts.slice(1).join(' ');
+      const dropConcepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.pattern.test(dropText));
+      for (const { evidence_id, concept_id } of dropConcepts) {
+        const claim = evidence.get(evidence_id)?.at(-1);
+        if (claim && claim.state === 'confirmed' && claim.value === true) {
+          const claimIdx = claim.quote ? text.indexOf(claim.quote) : -1;
+          const quote = claimIdx >= 0 && claimIdx < clause.end ? text.slice(claimIdx, clause.end) : clause.quote;
+          evidence.set(evidence_id, [{ evidence_id, state: 'contradiction', value: null, quote }]);
+          annotations.push(annotate(text, quote, 'explicit_correction', evidence_id, concept_id, clause.start));
+        } else {
+          annotations.push(annotate(text, clause.quote, 'explicit_correction', evidence_id, concept_id, clause.start));
+        }
+      }
+      concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.pattern.test(keepText));
+    }
+    if (replacesPreviousUnqualified && clause.context === 'current') {
+      let targetIdx = index - 1;
+      while (targetIdx >= 0 && /^(?:actually|wait|sorry|my mistake|oops|correction)$/i.test(clauses[targetIdx].quote)) {
+        targetIdx--;
+      }
+      const replacedClause = targetIdx >= 0 ? clauses[targetIdx] : undefined;
+      if (replacedClause?.context === 'current') {
+        const prevConcepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.pattern.test(replacedClause.quote));
+        for (const { evidence_id, concept_id } of prevConcepts) {
+          const claim = evidence.get(evidence_id)?.at(-1);
+          if (claim && claim.quote === replacedClause.quote && claim.value === true) {
+            const quote = text.slice(replacedClause.start, clause.end);
+            evidence.set(evidence_id, [{ evidence_id, state: 'contradiction', value: null, quote }]);
+            annotations.push(annotate(text, quote, 'explicit_correction', evidence_id, concept_id, replacedClause.start));
+          }
+        }
+      }
+    }
     const correctionMarker = previous && /^(?:actually|wait|sorry|my mistake|oops|correction)$/i.test(previous.quote);
     const corrected = correctionMarker && /^(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|i take that back|take that back|no)$/i.test(clause.quote)
       ? clauses[index - 2] : retractsPrevious ? previous : undefined;
@@ -162,7 +233,8 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     const ambiguousEither = /\beither\b/i.test(clause.quote) && !trailingAdditiveEither;
     const uncertainComparison = clause.uncertain && /\brather than\b/i.test(clause.quote) && concepts.length > 1;
     const uncertainAlternatives = clause.uncertain && /\b(?:or\s+(?:maybe|perhaps|possibly)|(?:maybe|perhaps|possibly)\s+[^.!?;]+\bor\s+(?:maybe|perhaps|possibly))\b/i.test(clause.quote);
-    if(/\bnot only\b/i.test(clause.quote)||ambiguousEither||uncertainComparison||(!coordinatedDenial&&!uncertainAlternatives&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
+    const uncertainScopedOr = clause.uncertain && !clause.negative && /\bor\b/i.test(clause.quote);
+    if(/\bnot only\b/i.test(clause.quote)||ambiguousEither||uncertainComparison||(!coordinatedDenial&&!uncertainAlternatives&&!uncertainScopedOr&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
       for(const concept of concepts)annotations.push(annotate(text,clause.quote,'unsupported_or_ambiguous',concept.evidence_id,concept.concept_id,clause.start));
       output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;
     }

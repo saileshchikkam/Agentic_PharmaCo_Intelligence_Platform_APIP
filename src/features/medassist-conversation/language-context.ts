@@ -13,21 +13,22 @@ export const doubleNegAffirm = (text: string) => {
   return /\b(?:cannot|can't|couldn't|could not|never)\s+say\s+(?:that\s+)?(?:(?:i|we)\s+(?:have|had)|there\s+(?:is|are|was))\s+no\b/i.test(clean)
     || /\b(?:cannot|can't|do not|don't|did not|didn't|never)\s+(?:say|claim|deny)\b[^.!?;]{0,20}\b(?:(?:i|we)\s+(?:do not|don't|did not|didn't)\s+have|having)\b/i.test(clean)
     || /\b(?:do not|don't|cannot|can't|never)\s+deny\s+(?:having\s+|that\s+i\s+have\s+|any\s+)?\b/i.test(clean)
-    || /\b(?:i\s+(?:am|feel)|i'm|we\s+are)\s+(?:definitely\s+|certainly\s+|clearly\s+|still\s+|obviously\s+)?not\s+without\b/i.test(clean)
-    || /\b(?:definitely|certainly|clearly|still|obviously)\s+not\s+(?:free\s+of|without)\b/i.test(clean);
+    || /\b(?:i\s+(?:definitely|certainly|clearly|still|obviously)?\s*(?:am|feel)|i'm|we\s+(?:definitely|certainly|clearly|still|obviously)?\s*are)\s+(?:definitely\s+|certainly\s+|clearly\s+|still\s+|obviously\s+)?not\s+(?:free\s+of|without)\b/i.test(clean)
+    || /\b(?:definitely|certainly|clearly|still|obviously)\s+(?:(?:am|are|is)\s+)?not\s+(?:free\s+of|without)\b/i.test(clean);
 };
 export const stripMannerWithout = (text: string) =>
   text
     .replace(/\bnot\s+(?:been\s+)?able\s+to\s+(?:pass\s+(?:stools?|gas|wind)|open\s+(?:my\s+)?mouth|control\s+(?:the\s+)?direction\s+of\s+(?:my\s+)?eyes|keep\s+(?:my\s+)?eyes?\s+pointed)\b/gi, ' unable_pred ')
     .replace(/\bwithout\s+(?:trying(?:\s+to\s+diet)?|dieting|effort|exercising|changing\s+my\s+diet|stopping|interruption|pausing|taking\s+a\s+break|(?:affecting|harming|bothering|involving|reaching)\s+(?:me|myself|us))\b/gi, ' ')
-    .replace(/\b(?:zero|no)\s+(?:interest(?:\s+(?:in|to)\s+(?:eat|eating|food|dinner|lunch|breakfast|meals?))?|desire(?:\s+(?:for|to)\s+(?:eat|eating|food|dinner|lunch|breakfast))?)\b/gi, ' ');
+    .replace(/\b(?:zero|no)\s+(?:interest(?:\s+(?:in|to)\s+(?:eat|eating|food|dinner|lunch|breakfast|meals?))?|desire(?:\s+(?:for|to)\s+(?:eat|eating|food|dinner|lunch|breakfast))?|appetite(?:\s+left)?|hunger(?:\s+left)?)\b/gi, ' ');
 export const hasNegationCue = (text: string) => negationCue.test(stripMannerWithout(text));
 export const negatedResolution = (text:string) => /\b(?:hasn't|has not|haven't|have not|isn't|is not|aren't|are not|wasn't|was not|weren't|were not|didn't|did not)\s+(?:still\s+|ever\s+|yet\s+)?(?:stopped?|resolved?|gone(?:\s+away)?|go\s+away|cleared?(?:\s+up)?|over|subsided?|disappeared?|ended?|abated?|improved?|eas(?:e|ed|es|ing)|lessen(?:ed|ing)?|reliev(?:e|ed|ing)|lift(?:ed)?|let\s+up|faded?|vanish(?:ed)?|settled?(?:\s+down)?)\b/i.test(text.replaceAll('’',"'"));
 const resolvedCue = /\b(?:resolved|recovered|cleared up|no longer|stopped|gone now|(?:is|has) gone|went away|(?:is|are) over|not now|anymore|any more|disappeared|subsided|abated|faded|settled down)\b/i;
 export const reportsResolution = (text:string) => resolvedCue.test(text) && !negatedResolution(text);
 const pastCue = /\b(?:used to|last (?:year|month|week|night|winter|summer|spring|autumn|november|december|january|february|march|april|may|june|july|august|september|october)|as a (?:child|teenager|teen)|in childhood|in the past|previously|formerly|long ago|once had|history of|past history of|back in (?:19|20)\d\d|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|several|many|a few)\s+(?:years?|months?|weeks?|winters?|summers?|springs?|autumns?|decades?)\s+(?:ago|back|earlier))\b/i;
 const pastDate = /\b(?:yesterday|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/i;
-const ongoingRecencySpan = /\b(?:(?:over|for|during|within|throughout)\s+(?:the\s+)?(?:last|past)\s+(?:few\s+|several\s+|\d+\s+|one\s+|two\s+|three\s+|four\s+|five\s+|six\s+|seven\s+|eight\s+|nine\s+|ten\s+)?(?:hours?|days?|weeks?|months?)|over\s+recent\s+(?:days?|weeks?|months?))\b/i;
+const hasPerfectOrDidNeg = /\b(?:haven'?t|have not|hasn'?t|has not|didn'?t|did not)\b/i;
+const ongoingRecencySpan = /\b(?:(?:over|for|during|within|throughout|in)\s+(?:the\s+)?(?:last|past)\s+(?:few\s+|several\s+|\d+\s+|one\s+|two\s+|three\s+|four\s+|five\s+|six\s+|seven\s+|eight\s+|nine\s+|ten\s+)?(?:hours?|days?|weeks?|months?)|within\s+(?:the\s+)?last\s+(?:hour|day|week|month)|over\s+recent\s+(?:days?|weeks?|months?))\b/i;
 const continuing = /\b(?:since|still|throughout|now|today|currently|this morning|tonight|at the moment|(?:have|has) had|ongoing|keeps?|won['’]?t go away)\b/i;
 
 function initialClauses(sentence: string) {
@@ -94,7 +95,7 @@ function initialClauses(sentence: string) {
 }
 
 export function reportClauses(text:string) {
-  const result:{quote:string;start:number;end:number;context:ReportContext;correction:boolean;uncertain:boolean;negative:boolean;negationStart:number|null}[]=[];
+  const result:{quote:string;start:number;end:number;context:ReportContext;correction:boolean;uncertain:boolean;negative:boolean;negationStart:number|null;inheritedUncertainty?:boolean}[]=[];
   const quotations = [...text.matchAll(/"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|(?<!\w)'(?:[^'\r\n]|(?<=\w)'(?=\w))*'(?!\w)/g)];
   for (const sentence of text.matchAll(/(?:[^.!?;]|\.(?=\d))+/g)) {
     let subject:'target'|'other'='target', negationStart:number|null=null, listNegScope=false;
@@ -117,11 +118,12 @@ export function reportClauses(text:string) {
         previous.quote = text.slice(previous.start, end);
         continue;
       }
-      const firstPersonExposureOrCare = /\b(?:sex|sexual\s+(?:contact|intercourse)|intercourse)\b[^.!?;]{0,45}\bwith\b[^.!?;]{0,35}\bpartners?\b/i.test(normalized)
-        || /\b(?:i|we)\b[^.!?;]{0,50}\b(?:work|teach|care\s+for)\b[^.!?;]{0,50}\bdaycare\b/i.test(normalized)
+      const firstPersonExposureOrCare = /\b(?:sex|sexual\s+(?:contact|encounters?|intercourse)|intercourse)\b[^.!?;]{0,45}\bwith\b[^.!?;]{0,35}\bpartners?\b/i.test(normalized)
+        || /\b(?:work(?:ing)?|teach(?:ing)?|care\s+for|childcare\s+worker)\b[^.!?;]{0,55}\bdaycare\b/i.test(normalized)
         || /\b(?:\d+|four|five|six|seven|eight|nine|ten)\s+(?:people|relatives|family\s+members|roommates)\b[^.!?;]{0,25}\b(?:share|live(?:\s+together)?\s+in)[^.!?;]{0,25}\b(?:household|house|home|apartment)\b/i.test(normalized)
-        || /\b(?:exposed(?:\s+daily|\s+every\s+\w+)?\s+to|around|contact\s+with|passive\s+smok(?:ing|e)\s+from|secondhand\s+smoke\s+from)\b[^.!?;]{0,35}\b(?:roommate|housemate|flatmate|neighbor|neighbour|partner|coworker|colleague|cousin|friend|someone)\b/i.test(normalized)
-        || /\bbreastf(?:eed|eeding|ed)\b[^.!?;]{0,25}\b(?:child|children|baby|babies|infant|son|daughter|toddler|newborn)\b/i.test(normalized)
+        || /\b(?:exposed(?:\s+daily|\s+every\s+\w+)?\s+to|around|near|contact\s+with|passive\s+smok(?:ing|e)\s+from|secondhand\s+smoke\s+from)\b[^.!?;]{0,35}\b(?:roommate|housemate|flatmate|neighbor|neighbour|partner|coworker|colleague|cousin|friend|relative|someone)\b/i.test(normalized)
+        || /\b(?:breastf(?:eed|eeding|ed)|nurs(?:e|ed|ing))\b[^.!?;]{0,25}\b(?:child|children|baby|babies|infant|son|daughter|toddler|newborn)\b/i.test(normalized)
+        || /\bsleep\s+apnea\b[^.!?;]{0,25}\bwak(?:e|es|ing)\s+(?:my\s+)?(?:partner|spouse|husband|wife)\b/i.test(normalized)
         || /\b(?:compared\s+(?:with|to)|unlike)\s+(?:the\s+)?(?:[a-z]+\s+)?(?:friends?|peers?|coworkers?|colleagues?|neighbors?|neighbours?|people|population|others?)\b/i.test(normalized);
       const anatomicalTheyAnaphora = previous?.context === 'current'
         && !/[.!?;]/.test(text.slice(previous.end, start))
@@ -130,7 +132,7 @@ export function reportClauses(text:string) {
       const clinicianDiagnosticTeam = /\b(?:they|doctors?|clinicians?|physicians?|specialists?|neurologists?|gastroenterologists?|cardiologists?)\s+(?:diagnosed|confirmed|found|prescribed|managed|treated|admitted|told\s+me)\b/i.test(normalized)
         && !/\b(?:brothers?|sisters?|siblings?|relatives?|parents?|mothers?|moms?|mums?|fathers?|dads?|grandmothers?|grandfathers?|grandparents?|cousins?|nephews?|nieces?|friends?|sons?|daughters?|child|children|bab(?:y|ies)|infants?|toddlers?|kids?|twins?|wives|wife|husbands?|spouses?|partners?|roommates?|aunts?|uncles?|coworkers?|colleagues?|neighbors?|neighbours?|someone|somebody|he|she)\b/i.test(normalized);
       if(!firstPersonExposureOrCare && !anatomicalTheyAnaphora && !clinicianDiagnosticTeam && /\b(?:(?:my|a|an|the)\s+)?(?:(?:fictional|older|younger|elder|little|best|work)\s+){0,2}(?:brothers?|sisters?|siblings?|relatives?|parents?|mothers?|moms?|mums?|mamas?|fathers?|dads?|papas?|grandmothers?|grandfathers?|grandparents?|grandmas?|grandpas?|grandsons?|granddaughters?|cousins?|nephews?|nieces?|friends?|sons?|daughters?|child|children|bab(?:y|ies)|infants?|toddlers?|kids?|twins?|wives|wife|husbands?|spouses?|partners?|fiancee?s?|girlfriends?|boyfriends?|roommates?|flatmates?|classmates?|aunts?|uncles?|colleagues?|coworkers?|neighbours?|neighbors?|someone|somebody|another person|other person)(?:'s)?\b|\b(?:he|she|they|his|her|their)\b/.test(normalized))subject='other';
-      const witnessAboutI = /\b(?:notices?|noticed|says?|said|sees?|saw|tells?\s+me|told\s+me)\b[^.!?;]{0,30}\bi\b/i.test(normalized);
+      const witnessAboutI = /\b(?:notices?|noticed|notes?|noted|remarked|mentioned|commented|says?|said|sees?|saw|tells?\s+me|told\s+me)\b[^.!?;]{0,35}\b(?:i|my)\b/i.test(normalized);
       if(/^(?:actually\s+|while\s+|whereas\s+)?(?:(?:right )?now\s+|only\s+|personally\s+)?i(?:\s+myself)?\b|\bthe fictional (?:person|patient)\b|\b(?:while|whereas)\s+my\s+own\b/i.test(normalized) || witnessAboutI || firstPersonExposureOrCare || anatomicalTheyAnaphora || clinicianDiagnosticTeam)subject='target';
       if(/\bmy (?:own\s+)?(?:head|hed|tummy|stomach|abdomen|belly|back|lower back|belly|throat|nose|eyes?|feet|foot|chest|legs?|arms?|joints?|neck|ears?|skin|jaw|muscles?|ankles?|face|body|mouth|tongue|lips?|tooth|teeth|hands?|fingers?|wrists?|elbows?|shoulders?|hips?|knees?|thighs?|calves|calf|shins?|toes?|ribs?|side|pelvis|groin|voice|breathing|heart|scalp|vision|smell|taste|balance|appetite|sleep)\b/.test(normalized))subject='target';
       const reported = /\b(?:someone|somebody|a friend|friend|my \w+|he|she|they) (?:told me|texted me|said|wrote)\b/i.test(quote)
@@ -148,9 +150,17 @@ export function reportClauses(text:string) {
       const colonPair = /:\s*(?:yes|no|present|absent|none|positive|negative|true|false|confirmed|denied)\b/i.test(normalized);
       const colonAffirm = /:\s*(?:yes|present|positive|true|confirmed)\b/i.test(normalized);
       const independentAssertion = colonAffirm
-        || /\b(?:persists?|continues?|is present|are present|is still|are still|started|began)\b/i.test(normalized)
+        || /\b(?:persists?|continues?|remains?|is present|are present|is still|are still|started|began)\b/i.test(normalized)
+        || /^only\s+/i.test(normalized)
         || /^just (?:a |the )?/i.test(normalized) && languageConcepts.some(c=>c.pattern.test(normalized));
       const nextPartText = rawListParts[partIdx + 1]?.text.trim().toLowerCase() ?? '';
+      if (boundary === 'but' || boundary === ';' || freshSubject || independentAssertion || colonPair || (boundary === ',' && /^(?:though|although|whereas|yet|however)\b/i.test(normalized))) {
+        negationStart = null;
+        listNegScope = false;
+        if (boundary === ',' && /^(?:though|although|whereas|yet|however)\b/i.test(normalized)) {
+          sharedUncertainty = false;
+        }
+      }
       const carriesListNeg = listNegScope && (boundary === ',' || boundary === 'and') && !freshSubject && !independentAssertion && !colonPair && !uncertaintyCue.test(normalized);
       const orNeitherDisjunction = /\bor\s+neither\b/i.test(sentence[0].slice(part.index))
         && languageConcepts.filter(c => c.pattern.test(sentence[0].slice(part.index))).length > 1;
@@ -163,28 +173,21 @@ export function reportClauses(text:string) {
           listNegScope = false;
         }
       }
-      if (boundary === 'but' || boundary === ';' || freshSubject || independentAssertion || colonPair || (boundary === ',' && /^(?:though|although|whereas|yet|however)\b/i.test(normalized))) {
-        negationStart = null;
-        listNegScope = false;
-        if (boundary === ',' && /^(?:though|although|whereas|yet|however)\b/i.test(normalized)) {
-          sharedUncertainty = false;
-        }
-      }
       hypothetical ||= /^(?:what if|if|suppose|imagine|i would)\b/.test(normalized)
         || /\bwould\b.*\bif\b/.test(normalized);
       const future = /\b(?:tomorrow|next (?:day|week|month)|(?:might|may|will) (?:become|develop|get))\b/.test(normalized)
         && !/\b(?:until|since|already|now)\b/.test(normalized);
       const resolved = reportsResolution(normalized);
-      const sameDayRecent = /\b(?:today|since|for|still|now|just|recently|this morning|this afternoon|this evening|tonight|(?<!(?:years?|months?|weeks?|days?)\s+)earlier|(?:\d+|an|a\s+few|several|one|two|three|four|five|six|ten|fifteen|twenty|thirty|forty|fifty)\s+(?:seconds?|minutes?|mins?|hours?|hrs?)\s+ago|(?:once|twice|(?:two|three|four|five|several)\s+times)(?!\s+(?:a|per)\s+(?:year|month|week))|i have|i am)\b/i.test(normalized)
+      const sameDayRecent = /\b(?:today|since|for|still|now|just|recently|momentarily|briefly|at\s+midnight|this morning|this afternoon|this evening|tonight|(?<!(?:years?|months?|weeks?|days?)\s+)earlier|(?:\d+|an|a\s+few|several|one|two|three|four|five|six|ten|fifteen|twenty|thirty|forty|fifty)\s+(?:seconds?|minutes?|mins?|hours?|hrs?)\s+ago|(?:once|twice|(?:two|three|four|five|several)\s+times)(?!\s+(?:a|per)\s+(?:year|month|week))|i have|i am)\b/i.test(normalized)
         || ongoingRecencySpan.test(normalized);
       const continuesCurrent = continuing.test(normalized) || ongoingRecencySpan.test(normalized);
       const inheritedHistory = boundary === 'and' && previous?.context === 'historical_or_resolved'
         && !freshSubject && !continuesCurrent && !sameDayRecent;
       const historical=resolved || inheritedHistory || pastCue.test(normalized) && !continuesCurrent
-        || pastDate.test(normalized) && !continuesCurrent && !/\b(?:haven't|have not|didn't|did not)\b/.test(normalized)
+        || pastDate.test(normalized) && !continuesCurrent && !hasPerfectOrDidNeg.test(normalized)
         || /\b(?:coughed|was coughing|vomited|threw up|fainted|passed out|collapsed(?!\s+lung\b)|sweated|shivered|ached|swelled|bled)\b/i.test(normalized)&&!sameDayRecent
         || /\b(?:was|were|wasn't|weren't)\b/.test(normalized)&&!continuesCurrent&&!/\b(?:was|were)\s+about\s+to\s+die\b/i.test(normalized)
-        || /\bhad\b/.test(normalized)&&!continuesCurrent && !sameDayRecent && !/\b(?:feeling\s+like\s+(?:i\s+(?:am|was)\s+)?dying|sexual\s+contact)\b/i.test(normalized) && !/\b(?:haven't|have not|hasn't|has not|didn't|did not)\b/.test(normalized);
+        || /\bhad\b/.test(normalized)&&!continuesCurrent && !sameDayRecent && !/\b(?:feeling\s+like\s+(?:i\s+(?:am|was)\s+)?dying|sexual\s+(?:contact|encounters?)|(?:a\s+)?(?:brief|short)\s+(?:suffocating|choking)\s+episode)\b/i.test(normalized) && !hasPerfectOrDidNeg.test(normalized);
       const uncertain=uncertaintyCue.test(normalized);
       const inheritedUncertainty: boolean = sharedUncertainty && (boundary === 'and' || boundary === ',') && !uncertain
         && !/^(?:i|my|the fictional person|definitely|certainly)\b|\b(?:clearly|definitely|certainly)\b/i.test(normalized);
@@ -205,6 +208,20 @@ export function reportClauses(text:string) {
           if (!/[.!?;]/.test(text.slice(result[k].end, k === result.length - 1 ? start : result[k + 1].start)) &&
               result[k].context === 'current' && !result[k].negative) {
             result[k].context = 'historical_or_resolved';
+          }
+          if (/\b(?:but|however|while|whereas)\b/i.test(text.slice(firstClause === k ? result[k].start : result[k - 1].end, result[k].start))) break;
+        }
+      }
+      if (context === 'current' && result.length > firstClause && !languageConcepts.some(c => c.pattern.test(normalized))
+          && /^(?:now\s+)?(?:zero|no)\s+(?:issues?|problems?|symptoms?|episodes?)\s+(?:nowadays|these\s+days|currently|right\s+now|now)[.!?]*$/i.test(normalized)) {
+        for (let k = result.length - 1; k >= firstClause; k--) {
+          if (!/[.!?;]/.test(text.slice(result[k].end, k === result.length - 1 ? start : result[k + 1].start))
+              && result[k].context === 'historical_or_resolved' && !result[k].negative) {
+            result[k].context = 'current';
+            result[k].negative = true;
+            result[k].negationStart = result[k].start;
+            result[k].end = end;
+            result[k].quote = text.slice(result[k].start, end);
           }
           if (/\b(?:but|however|while|whereas)\b/i.test(text.slice(firstClause === k ? result[k].start : result[k - 1].end, result[k].start))) break;
         }
@@ -233,28 +250,28 @@ export function reportClauses(text:string) {
         listNegScope = false;
       }
       sharedUncertainty = ((context === 'current' || orNeitherDisjunction) && uncertain) || inheritedUncertainty;
-      result.push({quote,start,end,context,negative,uncertain,negationStart,correction:correctionCue.test(sentence[0])});
+      result.push({quote,start,end,context,negative,uncertain,negationStart,correction:correctionCue.test(sentence[0]),inheritedUncertainty});
     }
   }
   // A short trailing uncertainty marker scopes the preceding symptom(s) in the
   // same sentence (when unhedged by explicit certainty), preserving source quotes.
   for(let i=1;i<result.length;i++){
     const marker=result[i], previous=result[i-1];
-    if(previous.context==='current' && marker.context==='current' &&
+    if((previous.context==='current' || (previous.context==='non_asserted' && previous.inheritedUncertainty)) && marker.context==='current' &&
       !/^(?:actually|wait|sorry|my mistake|oops|correction)$/i.test(previous.quote) &&
       !languageConcepts.some(c=>c.pattern.test(marker.quote)) &&
-      /^(?:(?:but|and)\s+)?(?:i(?: am|'m)?\s+)?(?:honestly\s+)?(?:not sure|unsure|uncertain|cannot tell|can't tell|hard to (?:tell|say))(?:\s+at all)?$/i.test(marker.quote) &&
+      /^(?:(?:but|and)\s+)?(?:i(?: am|'m)?\s+)?(?:honestly\s+|really\s+|truly\s+)?(?:not sure|unsure|uncertain|cannot tell|can't tell|hard to (?:tell|say))(?:\s+at all)?$/i.test(marker.quote) &&
       (/^[?,\s]*(?:(?:but|and|or)\s*)?$/i.test(text.slice(previous.end,marker.start)) ||
         /\bor\b/i.test(previous.quote)&&/^[;\s]*$/i.test(text.slice(previous.end,marker.start)))){
       for(let k=i-1;k>=0;k--){
         const curr=result[k];
         const gap=text.slice(curr.end,k===i-1?marker.start:result[k+1].start);
-        if(curr.context!=='current' || (k<i-1 && /[.!?;]/.test(gap)) || (k===i-1 && /[.!;]/.test(gap)))break;
+        if((curr.context!=='current' && !(curr.context==='non_asserted' && curr.inheritedUncertainty)) || (k<i-1 && /[.!?;]/.test(gap)) || (k===i-1 && /[.!;]/.test(gap)))break;
         if(!/\b(?:definitely|certainly|clearly|actually)\b/i.test(curr.quote)){
-          curr.uncertain=true;curr.negative=false;curr.negationStart=null;
+          curr.context='current';curr.uncertain=true;curr.negative=false;curr.negationStart=null;
         }
       }
-      if(languageConcepts.filter(c=>c.pattern.test(previous.quote)).length===1){
+      if(languageConcepts.some(c=>c.pattern.test(previous.quote))){
         previous.end=marker.end;previous.quote=text.slice(previous.start,marker.end);
       }
       result.splice(i,1);i--;

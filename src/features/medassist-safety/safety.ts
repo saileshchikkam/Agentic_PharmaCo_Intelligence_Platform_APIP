@@ -56,11 +56,14 @@ const STROKES_LIST_NEG_TAIL = /(?:no|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))
 const MENSTRUAL_BLEEDING_ONLY = /\b(?:menstrual|period)\s+bleeding\b/i;
 const SEVERE_HEMORRHAGE_CUE = /\b(?:gushing|spurting|pouring|soaking|passing out|unconscious|unresponsive|fainting|cannot stop|will not stop|losing lots of blood)\b/i;
 
+const UNCERTAIN_IF_PREFIX = /\b(not sure|unsure|uncertain|not certain|wonder(?:ing)?|do not know|doubt(?:ing)?)\s+if\b/gi;
+const stripUncertainIf = (text: string) => text.replace(UNCERTAIN_IF_PREFIX, '$1 whether');
+
 function nonAssertedClause(clause: string): boolean {
   if (EDUCATIONAL_OR_META.test(clause) || CORRECTION_META.test(clause)) {
     return true;
   }
-  if (HYPOTHETICAL.test(clause)) {
+  if (HYPOTHETICAL.test(stripUncertainIf(clause))) {
     return !CURRENT_OVERRIDE.test(clause);
   }
   if (REMOTE_HISTORY.test(clause)) {
@@ -110,7 +113,7 @@ export function evaluateStatement(raw: string): SafetyDecision {
   const unquoted = raw.replace(QUOTED_SPANS, ' __quoted__ ');
   const fullNormalized = normalizeSafetyText(unquoted);
   const wholeUncertainContext = UNCERTAIN_FRAMING.test(fullNormalized);
-  const wholeHypothetical = HYPOTHETICAL.test(fullNormalized) && !CURRENT_OVERRIDE.test(fullNormalized);
+  const wholeHypothetical = HYPOTHETICAL.test(stripUncertainIf(fullNormalized)) && !CURRENT_OVERRIDE.test(fullNormalized);
   const escalateIds = new Set<string>();
   const clarifyIds = new Set<string>();
 
@@ -128,7 +131,7 @@ export function evaluateStatement(raw: string): SafetyDecision {
     educationalColonNext = sep.includes(':') && !/[.!?;]/.test(sep)
       && EDUCATIONAL_OR_META.test(sentenceNorm) && !CURRENT_OVERRIDE.test(sentenceNorm);
     if (prevWasEducationalColon && !CURRENT_OVERRIDE.test(sentenceNorm)) continue;
-    if (wholeHypothetical || (HYPOTHETICAL.test(sentenceNorm) && !CURRENT_OVERRIDE.test(sentenceNorm))) continue;
+    if (wholeHypothetical || (HYPOTHETICAL.test(stripUncertainIf(sentenceNorm)) && !CURRENT_OVERRIDE.test(sentenceNorm))) continue;
     for (const contrastClause of sentence.split(/\b(?:but|however|although|though)\b/i)) {
       if (!contrastClause.trim()) continue;
       const contrastNorm = normalizeSafetyText(contrastClause);
@@ -167,7 +170,7 @@ export function evaluateStatement(raw: string): SafetyDecision {
               if (rule.kind === 'clarify') {
                 clarifyIds.add(rule.id);
               } else if (
-                (isUncertain && ['explicit_emergency_request', 'reported_cardiac_emergency', 'reported_stroke_emergency', 'poisoning_overdose_emergency', 'airway_swelling_warning', 'unresponsive_warning'].includes(rule.id))
+                (isUncertain && ['explicit_emergency_request', 'reported_cardiac_emergency', 'reported_stroke_emergency', 'poisoning_overdose_emergency', 'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'].includes(rule.id))
                 || (isBarePastEvent && ['reported_cardiac_emergency', 'reported_stroke_emergency'].includes(rule.id))
               ) {
                 clarifyIds.add(rule.id);
