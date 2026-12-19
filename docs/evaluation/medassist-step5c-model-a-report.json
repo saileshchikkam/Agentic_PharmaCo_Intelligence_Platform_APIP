@@ -1,0 +1,102 @@
+{
+  "schema_version": "medassist.model-a-step5c-eval.v1",
+  "campaign_id": "campaign-2026-v1",
+  "model_selected": "selected_alpha_1e-5",
+  "cold_start_load_seconds": 8.057,
+  "locked_test_rows_opened": 0,
+  "clinical_diagnostic_claim": false,
+  "validation_sample": {
+    "partition": "validation",
+    "sampled_cases": 120,
+    "stride": 250,
+    "unconstrained_policy_20q": {
+      "macro_recall@5": 0.2938,
+      "macro_recall@8": 0.3984,
+      "macro_recall@10": 0.4595,
+      "macro_recall@20": 0.6787,
+      "useful_yield@10": 0.6192,
+      "useful_yield@20": 0.4583,
+      "repeated_or_redundant_questions": 0,
+      "quarantined_leaks": 0,
+      "terminations": {
+        "question_budget": 120
+      },
+      "latency_ms": {
+        "n_calls": 2400,
+        "median": 32.57,
+        "p95": 59.74,
+        "min": 9.91,
+        "max": 156.2
+      }
+    },
+    "conversational_natural_8q": {
+      "filter_version": "topical-candidates.v2",
+      "macro_recall@5": 0.1755,
+      "macro_recall@8": 0.2417,
+      "useful_yield@8": 0.3875,
+      "repeated_or_redundant_questions": 0,
+      "quarantined_leaks": 0,
+      "conditional_parent_unlocks": 23,
+      "conditional_children_asked": 234,
+      "conditional_ineligible_leaks": 0,
+      "terminations": {
+        "question_budget": 120
+      },
+      "latency_ms": {
+        "n_calls": 960,
+        "median": 29.14,
+        "p95": 66.56,
+        "min": 6.65,
+        "max": 261.15
+      }
+    }
+  },
+  "robustness_probes": {
+    "incomplete_all_unknown_5turns_ok": true,
+    "contradiction_halted_cleanly": true,
+    "explicit_negative_and_rerank_ok": true,
+    "user_stopped_clean": true
+  },
+  "official_full_validation_baselines_132448_rows": {
+    "lexical": {
+      "macro_recall@5": 0.010185,
+      "macro_recall@10": 0.027784,
+      "macro_recall@20": 0.039442,
+      "micro_recall@20": 0.04166,
+      "useful_yield@20": 0.025376,
+      "unknown_rate": 0.974624,
+      "repeat_rate": 0.0,
+      "invalid_rate": 0.0
+    },
+    "random-eligible": {
+      "macro_recall@5": 0.017355,
+      "macro_recall@10": 0.034726,
+      "macro_recall@20": 0.070668,
+      "micro_recall@20": 0.067432,
+      "useful_yield@20": 0.041074,
+      "unknown_rate": 0.952723,
+      "repeat_rate": 0.0,
+      "invalid_rate": 0.0
+    },
+    "training-frequency": {
+      "macro_recall@5": 0.343297,
+      "macro_recall@10": 0.474774,
+      "macro_recall@20": 0.595172,
+      "micro_recall@20": 0.614083,
+      "useful_yield@20": 0.374052,
+      "unknown_rate": 0.588495,
+      "repeat_rate": 0.0,
+      "invalid_rate": 0.0
+    },
+    "ranker": {
+      "macro_recall@5": 0.368879,
+      "macro_recall@10": 0.563544,
+      "macro_recall@20": 0.771866,
+      "micro_recall@20": 0.745379,
+      "useful_yield@20": 0.454027,
+      "unknown_rate": 0.525769,
+      "repeat_rate": 0.0,
+      "invalid_rate": 0.0
+    }
+  }
+}

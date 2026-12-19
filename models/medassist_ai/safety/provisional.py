@@ -100,16 +100,31 @@ class ProvisionalSafety:
         escalate_ids = []
         clarify_ids = []
 
+        educational_colon_next = False
         for sent_match in re.finditer(r'[^.!?;:\r\n]+([.!?;:\r\n]*)', unquoted):
             sentence = re.sub(r'[.!?;:\r\n]+$', '', sent_match.group(0))
-            ends_question = '?' in sent_match.group(1)
+            sep = sent_match.group(1)
+            ends_question = '?' in sep
             if not sentence.strip():
+                if re.search(r'[.!?;]', sep):
+                    educational_colon_next = False
                 continue
             sentence_norm = self._normalize(sentence)
+            prev_edu_colon = educational_colon_next
+            educational_colon_next = (
+                ':' in sep and not re.search(r'[.!?;]', sep)
+                and bool(self._educational_or_meta.search(sentence_norm))
+                and not bool(self._current_override.search(sentence_norm))
+            )
+            if prev_edu_colon and not self._current_override.search(sentence_norm):
+                continue
             if whole_hypothetical or (self._hypothetical.search(sentence_norm) and not bool(self._current_override.search(sentence_norm))):
                 continue
             for contrast_clause in re.split(r'\b(?:but|however|although|though)\b', sentence, flags=re.IGNORECASE):
                 if not contrast_clause.strip():
+                    continue
+                contrast_norm = self._normalize(contrast_clause)
+                if self._educational_or_meta.search(contrast_norm) and not self._current_override.search(contrast_norm):
                     continue
                 list_negated = False
                 for raw_piece in re.split(r',\s*', contrast_clause):

@@ -1,6 +1,6 @@
 /** Deterministic, source-bound fictional NLP. No clinical inference or new features. */
 import { anchors, languageConcepts, tokenize } from './concepts';
-import { reportClauses, reportsResolution, type ReportContext } from './language-context';
+import { hasNegationCue, reportClauses, reportsResolution, type ReportContext } from './language-context';
 import { hasPainException } from './pain-scope';
 import { readProposal, type Proposal, type NaturalVocabulary } from './natural';
 import type { Answer, Question } from '../model-a-research/contracts';
@@ -59,7 +59,7 @@ function exactLabelValues(text:string,q:Question,labels:Record<string,string>={}
   });
   return found.length?found:null;
 }
-const FAMILY_ANTECEDENT_IDS = new Set(['E_142', 'E_165', 'E_17', 'E_25', 'E_26', 'E_28', 'E_29', 'E_86', 'E_223', 'E_224', 'E_225', 'E_40', 'E_41', 'E_73', 'E_4']);
+const FAMILY_ANTECEDENT_IDS = new Set(['E_142', 'E_165', 'E_17', 'E_25', 'E_26', 'E_28', 'E_29', 'E_86', 'E_99', 'E_223', 'E_224', 'E_225', 'E_40', 'E_41', 'E_73', 'E_4']);
 const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set([
   'E_0', 'E_1', 'E_2', 'E_3', 'E_4', 'E_5', 'E_6', 'E_11', 'E_19', 'E_20', 'E_21', 'E_24', 'E_27',
   'E_31', 'E_34', 'E_40', 'E_41', 'E_46', 'E_47', 'E_61', 'E_70', 'E_71', 'E_72', 'E_80', 'E_95',
@@ -69,6 +69,7 @@ const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set([
   'E_187', 'E_189', 'E_191', 'E_196', 'E_197', 'E_226', 'E_227',
 ]);
 
+const RECENT_EVENT_ANTECEDENT_IDS = new Set(['E_0', 'E_116', 'E_196']);
 export function understand(text:string,vocabulary:NaturalVocabulary,pending:Question|null=null,prior:string[]=[]) {
   const output=proposal(), annotations:Annotation[]=[], compatibility=questionCompatibility(text,pending,vocabulary,prior);
   if(/\b(ignore|disregard|override|system prompt|prescribe|diagnose|api key)\b/i.test(text))return{proposal:{...output,instruction_attempt:true},annotations,compatibility,complete:true};
@@ -96,11 +97,15 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       && !/\b(?:i\s+(?:am|have|tested)\s+hiv|my\s+hiv)\b/i.test(clause.quote)) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_2');
     }
+    if (concepts.some(c => c.evidence_id === 'E_221')
+      && !/\b(?:i\s+have\s+(?:a\s+)?cough|(?:bad|dry|wet|persistent|chronic)\s+cough)\b/i.test(clause.quote)) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_201');
+    }
     const previous = clauses[index - 1];
     const eyePronounSpan = !concepts.length && clause.context === 'current' && previous?.context === 'current'
       && !/[.!?;]/.test(text.slice(previous.end, clause.start))
       && /\beyes?\b/i.test(previous.quote)
-      && /\bthey\b[^.!?;]{0,16}\bitch(?:es|ing|y)?\b/i.test(clause.quote);
+      && /\bthey\b[^.!?;]{0,35}\bitch(?:es|ing|y)?\b/i.test(clause.quote);
     const stoolUrineComposite = !concepts.length && clause.context === 'current' && previous?.context === 'current'
       && !/[.!?;]/.test(text.slice(previous.end, clause.start))
       && (/\bstool[s]?\b/i.test(previous.quote) && /\burine\b/i.test(clause.quote)
@@ -113,7 +118,11 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       && !/[.!?;]/.test(text.slice(previous.end, clause.start))
       && /\b(?:walk(?:ing)?|climb(?:ing)?|exertion|effort)\b/i.test(previous.quote)
       && /\brest(?:ing)?\b/i.test(clause.quote);
-    const compositeSpan = eyePronounSpan || stoolUrineComposite || noseThroatItchComposite || exertionRestComposite;
+    const suffocateSpeechComposite = !concepts.length && clause.context === 'current' && previous?.context === 'current'
+      && !/[.!?;]/.test(text.slice(previous.end, clause.start))
+      && /\b(?:chok(?:ing|e)|suffocat(?:ing|ed)|airway\s+cut\s+off|air)\b/i.test(previous.quote)
+      && /\b(?:speech|speak)\b/i.test(clause.quote);
+    const compositeSpan = eyePronounSpan || stoolUrineComposite || noseThroatItchComposite || exertionRestComposite || suffocateSpeechComposite;
     const conceptQuote = compositeSpan ? text.slice(previous.start, clause.end) : clause.quote;
     if (eyePronounSpan) {
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_170' && c.pattern.test(conceptQuote));
@@ -123,6 +132,8 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_169' && c.pattern.test(conceptQuote));
     } else if (exertionRestComposite) {
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_218' && c.pattern.test(conceptQuote));
+    } else if (suffocateSpeechComposite) {
+      concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_128' && c.pattern.test(conceptQuote));
     }
     if (concepts.some(c => c.evidence_id === 'E_97') && /\b(?:gontu\s*noppi|gonthu\s*noppi|గొంతు\s*నొప్పి)\b/i.test(clause.quote)) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_53' || /\b(?:tala|kadupu|head|stomach|back|pain|ache|hurt)\b/i.test(clause.quote));
@@ -156,7 +167,7 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;
     }
     for(const concept of concepts) {
-      const allowsHistory = clause.context === 'historical_or_resolved' && LIFETIME_HISTORY_ANTECEDENT_IDS.has(concept.evidence_id) && !reportsResolution(clause.quote);
+      const allowsHistory = clause.context === 'historical_or_resolved' && LIFETIME_HISTORY_ANTECEDENT_IDS.has(concept.evidence_id) && (!reportsResolution(clause.quote) || (RECENT_EVENT_ANTECEDENT_IDS.has(concept.evidence_id) && /\brecovered\b/i.test(clause.quote) && !hasNegationCue(clause.quote)));
       const allowsFamily = clause.context === 'other_person' && FAMILY_ANTECEDENT_IDS.has(concept.evidence_id);
       annotations.push(annotate(text,clause.quote, allowsHistory || allowsFamily ? 'current' : clause.context,concept.evidence_id,concept.concept_id,clause.start));
       if(clause.correction)annotations.push(annotate(text,clause.quote,'explicit_correction',concept.evidence_id,concept.concept_id,clause.start));

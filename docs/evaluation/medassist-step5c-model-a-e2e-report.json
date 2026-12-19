@@ -1,0 +1,105 @@
+{
+  "schema_version": "medassist.step5c-model-a-e2e.v1",
+  "executed_at": "2026-12-19T12:30:00.620Z",
+  "genuine_model_a_only": true,
+  "scripted_fallback_used": false,
+  "total_model_a_api_calls": 30,
+  "journeys_passed": 10,
+  "journeys_total": 10,
+  "results": [
+    {
+      "id": "S5C-E2E-01",
+      "status": "PASS",
+      "asked_ids": [
+        "E_181",
+        "E_97",
+        "E_77",
+        "E_50"
+      ],
+      "urgency": "medium",
+      "specialty": "pulmonology"
+    },
+    {
+      "id": "S5C-E2E-02",
+      "status": "PASS",
+      "asked_ids": [
+        "E_54",
+        "E_58",
+        "E_55",
+        "E_56"
+      ],
+      "urgency": "high",
+      "specialty": "gastroenterology"
+    },
+    {
+      "id": "S5C-E2E-03",
+      "status": "PASS",
+      "asked_ids": [
+        "E_54",
+        "E_56",
+        "E_55"
+      ],
+      "urgency": "medium",
+      "specialty": "gastroenterology"
+    },
+    {
+      "id": "S5C-E2E-04",
+      "status": "PASS",
+      "asked_ids": [
+        "E_130",
+        "E_133",
+        "E_135",
+        "E_132"
+      ],
+      "urgency": "medium",
+      "specialty": "dermatology"
+    },
+    {
+      "id": "S5C-E2E-05",
+      "status": "PASS",
+      "asked_ids": [
+        "E_152",
+        "E_82",
+        "E_154"
+      ],
+      "urgency": "medium",
+      "specialty": "dermatology"
+    },
+    {
+      "id": "S5C-E2E-06",
+      "status": "PASS",
+      "asked_ids": [
+        "E_181",
+        "E_124",
+        "E_77"
+      ],
+      "urgency": "high",
+      "specialty": "pulmonology"
+    },
+    {
+      "id": "S5C-E2E-07",
+      "status": "PASS",
+      "surviving": [
+        "E_91"
+      ],
+      "next_q": "E_50"
+    },
+    {
+      "id": "S5C-E2E-08",
+      "status": "PASS",
+      "hypothetical": "not_assessed",
+      "clarify_roundtrip": "PASS"
+    },
+    {
+      "id": "S5C-E2E-09",
+      "status": "PASS",
+      "stroke_anaphora": "escalate",
+      "classroom_physical": "escalate"
+    },
+    {
+      "id": "S5C-E2E-10",
+      "status": "PASS",
+      "contradiction_stop": "unresolved_contradiction"
+    }
+  ]
+}

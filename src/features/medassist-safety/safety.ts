@@ -114,14 +114,25 @@ export function evaluateStatement(raw: string): SafetyDecision {
   const escalateIds = new Set<string>();
   const clarifyIds = new Set<string>();
 
+  let educationalColonNext = false;
   for (const sentenceMatch of unquoted.matchAll(/[^.!?;:\r\n]+([.!?;:\r\n]*)/g)) {
     const sentence = sentenceMatch[0].replace(/[.!?;:\r\n]+$/, '');
-    const endsQuestion = sentenceMatch[1].includes('?');
-    if (!sentence.trim()) continue;
+    const sep = sentenceMatch[1];
+    const endsQuestion = sep.includes('?');
+    if (!sentence.trim()) {
+      if (/[.!?;]/.test(sep)) educationalColonNext = false;
+      continue;
+    }
     const sentenceNorm = normalizeSafetyText(sentence);
+    const prevWasEducationalColon = educationalColonNext;
+    educationalColonNext = sep.includes(':') && !/[.!?;]/.test(sep)
+      && EDUCATIONAL_OR_META.test(sentenceNorm) && !CURRENT_OVERRIDE.test(sentenceNorm);
+    if (prevWasEducationalColon && !CURRENT_OVERRIDE.test(sentenceNorm)) continue;
     if (wholeHypothetical || (HYPOTHETICAL.test(sentenceNorm) && !CURRENT_OVERRIDE.test(sentenceNorm))) continue;
     for (const contrastClause of sentence.split(/\b(?:but|however|although|though)\b/i)) {
       if (!contrastClause.trim()) continue;
+      const contrastNorm = normalizeSafetyText(contrastClause);
+      if (EDUCATIONAL_OR_META.test(contrastNorm) && !CURRENT_OVERRIDE.test(contrastNorm)) continue;
       let listNegated = false;
       for (const rawPiece of contrastClause.split(/,\s*/)) {
         const clause = normalizeSafetyText(rawPiece);
