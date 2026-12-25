@@ -18,6 +18,7 @@ import { parseNaturalSeverity } from '../medassist-severity/severity-understandi
 import { evaluateHybridUrgency } from '../medassist-severity/urgency-engine';
 import { evaluatePrecautionsAndSpecialty } from '../medassist-precautions';
 import { generateSimplifiedPrecautions } from '../medassist-precautions/simplified-precautions';
+import { generateSessionPdf } from './pdf-export';
 import { generatePrecautionsPdf, sanitizeSymptomForPatientPdf } from './PrecautionsPdfGenerator';
 import { EmergencyAssistanceDialog } from './EmergencyAssistanceDialog';
 import { HospitalDiscoveryDialog } from './HospitalDiscoveryDialog';
@@ -677,6 +678,64 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         return filename;
     };
+    const downloadSessionPdf = () => {
+        const qaPairs: Array<{ question: string; answer: string }> = [];
+        for (let i = 0; i < messages.length; i++) {
+            const msg = messages[i];
+            if (msg.role === 'MedAssist' && i > 0 && messages[i + 1]?.role === 'You') {
+                qaPairs.push({
+                    question: msg.text,
+                    answer: messages[i + 1].text,
+                });
+            }
+        }
+        const pdfBytes = generateSessionPdf({
+            sessionDate: new Date().toLocaleString(),
+            patientDescription: narratives[0] || description || 'Initial symptom description',
+            confirmedSymptoms: confirmedEvidenceIds.map(id => name(id)),
+            fictionalAge,
+            fictionalSex: sourceSex,
+            questionsAndAnswers: qaPairs,
+            patientSeverity,
+            symptomSeverities,
+            assessedUrgency: urgencyAssessment.status === 'assessed' ? urgencyAssessment.assessed_urgency : (emergency ? 'extreme' : null),
+            urgencyRationale: urgencyAssessment.navigation_requirements.rationale || (emergency ? `Emergency trigger: ${emergency.guidance}` : undefined),
+            emergencyOverride: !!urgencyAssessment.emergency_override || !!emergency,
+            emergencyTrigger: urgencyAssessment.emergency_trigger || emergency?.guidance,
+            riskFactors: urgencyAssessment.relevant_risk_factors,
+            recommendedSpecialty: {
+                primary: precautionGuidance.specialty_recommendation.primary_specialty_name || (emergency ? 'Emergency Medicine' : 'General Medicine'),
+                alternative: precautionGuidance.specialty_recommendation.alternative_specialty_name || undefined,
+                rationale: precautionGuidance.specialty_recommendation.rationale,
+            },
+            precautions: {
+                timeframe: emergency ? 'IMMEDIATE EMERGENCY: Call 112 / 108 immediately or proceed to the nearest 24x7 Emergency Department.' : precautionGuidance.urgency_guidance.recommended_timeframe,
+                whatToDo: Array.from(new Set([
+                    ...(emergency ? ['Call emergency services immediately (112 in India).', 'Stay in an upright seated position to maintain open airway.', 'Keep medical information accessible for ambulance responders.'] : []),
+                    ...precautionGuidance.urgency_guidance.immediate_actions,
+                    ...precautionGuidance.symptom_precautions.flatMap(p => p.guidance),
+                ])),
+                whatToAvoid: Array.from(new Set([
+                    ...(emergency ? ['Do NOT drive yourself to the emergency department.', 'Do NOT delay seeking emergency professional care.', 'Do NOT exert yourself or consume unverified medications.'] : []),
+                    ...precautionGuidance.urgency_guidance.what_to_avoid,
+                    ...precautionGuidance.symptom_precautions.flatMap(p => p.what_to_avoid),
+                ])),
+                warningSigns: Array.from(new Set([
+                    ...(emergency ? [`CRITICAL EMERGENCY TRIGGER: ${emergency.guidance || urgencyAssessment.emergency_trigger}`] : []),
+                    ...precautionGuidance.symptom_precautions.flatMap(p => p.warning_signs),
+                ])),
+            },
+        });
+        const blob = new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = emergency ? `medassist-emergency-session-${new Date().toISOString().slice(0, 10)}.pdf` : `medassist-session-${new Date().toISOString().slice(0, 10)}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
     return <section className="medassist-conversation" aria-labelledby="medassist-conversation-title">
     <header className="conversation-header">
       <span className="conversation-avatar material-symbols-outlined" aria-hidden="true">forum</span>
@@ -840,14 +899,24 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
           <p className="conversation-composer-help">{scripted ? 'Simulated · No Model A inference. ' : localLanguage?.provider === 'groq-cloud' && !contextStep ? 'Uncovered fictional wording may be sent to Groq. ' : ''}Enter to send · Shift+Enter for a new line. No real patient data.</p>
         </form>
         <div className="conversation-session">
+          <div className="conversation-actions conversation-session-left">
+            <M3Button
+              id="medassist-download-session-btn"
+              variant="tonal"
+              disabled={!finished && !emergencyOverrideActive}
+              onClick={downloadSessionPdf}
+            >
+              Download Session
+            </M3Button>
+          </div>
           {evidence && <details className="conversation-summary"><summary>Session summary</summary>
             {contextNotice && <p>{contextNotice}</p>}
             <p>{count} follow-up questions. Yes: {evidence.items.filter(i => i.status === 'observed_positive').length}; No: {evidence.items.filter(i => i.status === 'observed_negative').length}; Not sure: {evidence.items.filter(i => i.status === 'unknown').length}. Missing stays unspecified.</p>
             {!emergencyOverrideActive && question && <M3Button variant="text" disabled={busy || !!pendingRetry} onClick={() => answer('contradiction', null, 'My answer is conflicting; leave it unresolved')}>Report conflicting information and stop</M3Button>}
           </details>}
-          <div className="conversation-actions">
+          <div className="conversation-actions conversation-session-right">
             {!emergencyOverrideActive && !finished && request && <M3Button variant="text" disabled={busy || !!pendingRetry} onClick={stopInterview}>End interview</M3Button>}
-            <M3Button variant="text" onClick={restart}>Restart Session</M3Button>
+            <M3Button id="medassist-restart-session-btn" variant="text" onClick={restart}>Restart Session</M3Button>
           </div>
         </div>
       </div>

@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+- Restored the **Download Session** button below the MedAssist chat composer helper text aligned to the left (opposite right-aligned **Restart Session**) inside `.conversation-session` in [MedAssistConversation.tsx](src/features/medassist-conversation/MedAssistConversation.tsx) and [conversation.css](src/features/medassist-conversation/conversation.css), disabled until session completion and downloading the complete session report (`medassist-session-YYYY-MM-DD.pdf` via `generateSessionPdf`) without altering Precautions PDF, dialogs, sidebar, or Model A behavior.
+
 ### MedAssist — Session Completion, Emergency UX & Hospital Discovery Redesign
 
 - Redesigned the MedAssist session completion, assessment sidebar, emergency assistance, precautions delivery, and hospital discovery flows using accessible Material 3 modal components (`M3ModalDialog.tsx`, `session-dialogs-state.ts`, `EmergencyAssistanceDialog.tsx`, `HospitalDiscoveryDialog.tsx`, `PrecautionsDialog.tsx`, `SeverityAssessmentPanel.tsx`, `SessionCompletionAction.tsx`) without altering Step 7 NLU/safety logic, Model A weights, Model B disabled state, or ADR.

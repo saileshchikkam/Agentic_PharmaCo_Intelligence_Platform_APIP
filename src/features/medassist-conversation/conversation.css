@@ -36,8 +36,10 @@
 .conversation-question { padding: 8px 4px; }
 .conversation-emergency { border: 1px solid var(--md-sys-color-error); border-radius: 16px; padding: 12px; }
 .medassist-conversation fieldset { display: grid; gap: 8px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 12px; padding: 12px; }
-.conversation-session { flex: none; display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 4px; font-size: 12px; }
+.conversation-session { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; font-size: 12px; }
 .conversation-session .conversation-actions { margin: 0; }
+.conversation-session-left { justify-content: flex-start; }
+.conversation-session-right { justify-content: flex-end; margin-left: auto; }
 .conversation-summary { flex: 1; min-width: 140px; max-height: none; overflow: visible; }
 .medassist-conversation summary { cursor: pointer; min-height: 32px; padding-block: 4px; }
 .conversation-error { color: var(--md-sys-color-error); padding: 8px; border: 1px solid currentColor; border-radius: 12px; }

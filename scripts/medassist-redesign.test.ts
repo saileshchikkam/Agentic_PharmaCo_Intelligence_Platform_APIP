@@ -264,3 +264,14 @@ test('7. Emergency facility ranking excludes outpatient clinics during emergency
     'Outpatient clinics must never be ranked during emergency assessments',
   );
 });
+
+test('8. Footer restores Download Session left-aligned (enabled after completion) and Restart Session right-aligned', () => {
+  assert.match(convSrc, /id="medassist-download-session-btn"[\s\S]*variant="tonal"[\s\S]*disabled=\{!finished && !emergencyOverrideActive\}[\s\S]*onClick=\{downloadSessionPdf\}/);
+  assert.match(convSrc, /generateSessionPdf\(/);
+  const downloadIdx = convSrc.indexOf('id="medassist-download-session-btn"');
+  const restartIdx = convSrc.indexOf('id="medassist-restart-session-btn"');
+  const footerIdx = convSrc.indexOf('className="conversation-session"');
+  assert.ok(footerIdx !== -1 && downloadIdx > footerIdx && restartIdx > downloadIdx);
+  assert.match(cssSrc, /\.conversation-session-left\s*\{\s*justify-content:\s*flex-start;/);
+  assert.match(cssSrc, /\.conversation-session-right\s*\{\s*justify-content:\s*flex-end;\s*margin-left:\s*auto;/);
+});
