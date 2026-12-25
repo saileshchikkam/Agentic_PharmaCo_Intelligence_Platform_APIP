@@ -398,36 +398,38 @@ assert(navSrc.includes('[Simulated Research Fixture]'),
 
 // Check that no Google Maps API keys are hardcoded in client source files
 const clientSrc = fs.readFileSync(path.resolve('src/features/medassist-safety/HospitalNavigation.tsx'), 'utf8') +
+                  fs.readFileSync(path.resolve('src/features/medassist-conversation/HospitalDiscoveryDialog.tsx'), 'utf8') +
                   fs.readFileSync(path.resolve('src/features/medassist-conversation/MedAssistConversation.tsx'), 'utf8');
 assert(!/AIza[0-9A-Za-z-_]{35}/.test(clientSrc), 'FAIL: No Google Maps API key may be exposed in client code');
 
 console.log('✓ Gate 5 passed: Provider failure messaging, external search fallback, and zero client key exposure verified.\n');
 
 // ---------------------------------------------------------------------------
-// Gate 6: UI Placement & Session Lifecycle Gating
+// Gate 6: Dialog-Based Discovery Placement & Session Lifecycle Gating
 // ---------------------------------------------------------------------------
-console.log('Gate 6: Verifying UI Placement & Session Lifecycle Gating...');
+console.log('Gate 6: Verifying Dedicated HospitalDiscoveryDialog Gating & Restart Lifecycle...');
 
 const conversationSrc = fs.readFileSync(path.resolve('src/features/medassist-conversation/MedAssistConversation.tsx'), 'utf8');
+const dialogSrc = fs.readFileSync(path.resolve('src/features/medassist-conversation/HospitalDiscoveryDialog.tsx'), 'utf8');
 
-// Check that HospitalNavigation is placed AFTER Recommended Precautions
-const precautionsIndex = conversationSrc.indexOf('className="assessment-precautions-card"');
-const hospitalIndex = conversationSrc.indexOf('className="assessment-hospital-card"');
+// Check that inline sidebar & chat hospital forms are removed and replaced by HospitalDiscoveryDialog
+assert.equal(conversationSrc.indexOf('className="assessment-precautions-card"'), -1, 'FAIL: Inline sidebar precautions card must be removed');
+assert.equal(conversationSrc.indexOf('className="assessment-hospital-card"'), -1, 'FAIL: Inline sidebar hospital card must be removed');
+assert.match(conversationSrc, /<HospitalDiscoveryDialog\b[\s\S]*open=\{dialogsState\.activeDialog === 'hospitals'\}/,
+  'FAIL: Hospital discovery must be hosted in dedicated HospitalDiscoveryDialog gated on user action');
 
-assert(precautionsIndex !== -1, 'FAIL: Recommended Precautions card must exist');
-assert(hospitalIndex !== -1, 'FAIL: Assessment hospital card must exist');
-assert(hospitalIndex > precautionsIndex, 'FAIL: Hospital card must be placed AFTER Recommended Precautions box');
+assert(!dialogSrc.includes("'Central City'"), 'FAIL: Dialog must not contain fictional default location');
+assert(dialogSrc.includes('Use My Location'), 'FAIL: Dialog must provide "Use My Location" option');
+assert(dialogSrc.includes('City, Area or PIN Code'), 'FAIL: Dialog must provide manual location fallback');
+assert(dialogSrc.includes("const isLiveActive = discoveryResponse?.provider_status === 'live_api_active'"),
+  'FAIL: Dialog must check live_api_active before displaying facility cards');
 
-// Check that it is gated on session completion or emergency
-assert.match(conversationSrc, /\{\(finished\s*\|\|\s*!!emergency\s*\|\|\s*!!urgencyAssessment\.emergency_override\s*\|\|\s*showNavigation\)\s*&&\s*\(\s*<div className="assessment-hospital-card">/,
-  'FAIL: Hospital card must be conditionally rendered upon session completion or emergency');
+// Check that restart() resets dialog state and hospital dialog key uses session counter
+assert(conversationSrc.includes('key={`hospital-dialog-${session}`}'),
+  'FAIL: HospitalDiscoveryDialog must key on session to reset cleanly on restart');
+assert(conversationSrc.includes("dispatchDialog({ type: 'RESET' })"),
+  'FAIL: restart() must reset dialog lifecycle state');
 
-// Check that restart() clears navigation state
-assert(conversationSrc.includes('setNavigationSession(v => v + 1);'),
-  'FAIL: restart() must increment navigationSession to reset hospital navigation component');
-assert(conversationSrc.includes('setShowNavigation(false);'),
-  'FAIL: restart() must set showNavigation to false');
-
-console.log('✓ Gate 6 passed: UI placement after Recommended Precautions and restart lifecycle verified.\n');
+console.log('✓ Gate 6 passed: Dedicated HospitalDiscoveryDialog gating and restart lifecycle verified.\n');
 
 console.log('=== All Phase C2 Verification Gates Passed Successfully! ===');

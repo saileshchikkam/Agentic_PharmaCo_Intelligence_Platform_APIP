@@ -20,10 +20,10 @@ assert.match(cssContent, /\.conversation-messages\s*\{[^}]*overflow-y:\s*auto/,
   'FAIL: .conversation-messages must have overflow-y: auto');
 assert.match(cssContent, /\.conversation-layout\s*\{[^}]*align-items:\s*start/,
   'FAIL: .conversation-layout must have align-items: start to prevent RHS stretching chat');
-assert.match(cssContent, /\.conversation-assessment\s*\{[^}]*max-height:\s*clamp\(/,
-  'FAIL: .conversation-assessment must have bounded max-height');
-assert.match(cssContent, /\.conversation-assessment\s*\{[^}]*overflow-y:\s*auto/,
-  'FAIL: .conversation-assessment must have internal overflow-y: auto');
+assert.match(cssContent, /\.conversation-assessment\s*\{[^}]*max-height:\s*none/,
+  'FAIL: .conversation-assessment must eliminate desktop vertical scrolling constraint (max-height: none)');
+assert.match(cssContent, /\.conversation-assessment\s*\{[^}]*overflow:\s*visible/,
+  'FAIL: .conversation-assessment must allow clean two-card layout without internal vertical scrollbar (overflow: visible)');
 
 const tsxPath = path.resolve('src/features/medassist-conversation/MedAssistConversation.tsx');
 const tsxContent = fs.readFileSync(tsxPath, 'utf8');
@@ -43,37 +43,44 @@ console.log('✓ Gate 1 passed: Bounded chat scrolling and container heights ver
 // Gate 2: First Two Assessment Boxes Preserved
 // ---------------------------------------------------------------------------
 console.log('Gate 2: Verifying Preservation of First Two Assessment Boxes...');
-assert.match(tsxContent, /<h3 className="assessment-box-title">Your Reported Severity<\/h3>/,
-  'FAIL: Box 1 "Your Reported Severity" must exist');
-assert.match(tsxContent, /<h3 className="assessment-box-title">Symptom-Based Assessment<\/h3>/,
-  'FAIL: Box 2 "Symptom-Based Assessment" must exist');
-assert.match(tsxContent, /<SeverityLevelsList\s+selectedLevel=\{patientSeverity/,
-  'FAIL: Box 1 must use SeverityLevelsList with patientSeverity');
-assert.match(tsxContent, /<SeverityLevelsList\s+selectedLevel=\{urgencyAssessment\.status === 'assessed'/,
-  'FAIL: Box 2 must use SeverityLevelsList with urgencyAssessment.assessed_urgency');
-assert.match(tsxContent, /SEVERITY_LEVELS_META\s*=\s*\[/,
-  'FAIL: SEVERITY_LEVELS_META must be defined for 4 levels (low, medium, high, extreme)');
+const panelPath = path.resolve('src/features/medassist-conversation/SeverityAssessmentPanel.tsx');
+const panelContent = fs.readFileSync(panelPath, 'utf8');
+assert.match(panelContent, /<h3 className="assessment-box-title">Your Reported Severity<\/h3>/,
+  'FAIL: Box 1 "Your Reported Severity" must exist in SeverityAssessmentPanel');
+assert.match(panelContent, /<h3 className="assessment-box-title">Symptom-Based Assessment<\/h3>/,
+  'FAIL: Box 2 "Symptom-Based Assessment" must exist in SeverityAssessmentPanel');
+assert.match(panelContent, /<SeverityScaleList\s+selectedLevel=\{selectedReported\}/,
+  'FAIL: Box 1 must use SeverityScaleList with selectedReported');
+assert.match(panelContent, /<SeverityScaleList\s+selectedLevel=\{selectedAssessed\}/,
+  'FAIL: Box 2 must use SeverityScaleList with selectedAssessed');
+assert.match(panelContent, /SEVERITY_META\s*:\s*ReadonlyArray/,
+  'FAIL: SEVERITY_META must be defined for 4 levels (low, medium, high, extreme)');
+assert.match(tsxContent, /<SeverityAssessmentPanel\b/,
+  'FAIL: MedAssistConversation must render SeverityAssessmentPanel');
 
-console.log('✓ Gate 2 passed: First two assessment boxes preserved intact.\n');
+console.log('✓ Gate 2 passed: First two assessment boxes preserved intact in SeverityAssessmentPanel.\n');
 
 // ---------------------------------------------------------------------------
-// Gate 3: Precaution Box Visibility & Session Lifecycle
+// Gate 3: Precautions Moved Out of Sidebar & Session Lifecycle
 // ---------------------------------------------------------------------------
-console.log('Gate 3: Verifying Precaution Box Conditional Visibility & Lifecycle...');
+console.log('Gate 3: Verifying Precautions Removed from Sidebar & Gated via Session Completion...');
 
-// Precaution box must only show when finished or emergency
 assert.match(tsxContent, /const\s+showPrecautions\s*=\s*finished\s*\|\|\s*!!emergency\s*\|\|\s*!!urgencyAssessment\.emergency_override;/,
-  'FAIL: showPrecautions must gate visibility on finished or emergency');
-assert.match(tsxContent, /\{showPrecautions\s*&&\s*\(\s*<div className="assessment-precautions-card">/,
-  'FAIL: Box 3 must be conditionally rendered only when showPrecautions is true');
+  'FAIL: showPrecautions must gate availability on finished or emergency');
+assert.doesNotMatch(tsxContent, /assessment-precautions-card/,
+  'FAIL: Congested inline sidebar precautions card must be removed in Step 8 redesign');
+assert.match(tsxContent, /<PrecautionsDialog\b/,
+  'FAIL: Medium/high/extreme precautions must open in dedicated PrecautionsDialog');
+assert.match(tsxContent, /<SessionCompletionAction\b/,
+  'FAIL: Completed sessions must expose single Precautions action via SessionCompletionAction');
 
-// In restart, check that timeline scrollTop is reset and results cleared
+// In restart, check that timeline scrollTop is reset and dialog state cleared
 assert.match(tsxContent, /function restart\(\)\s*\{[^}]*if\s*\(timeline\.current\)\s*timeline\.current\.scrollTop\s*=\s*0;/,
   'FAIL: restart() must reset scroll position to top');
 assert.match(tsxContent, /function restart\(\)\s*\{[^}]*isNearBottomRef\.current\s*=\s*true;/,
   'FAIL: restart() must reset isNearBottomRef');
 
-console.log('✓ Gate 3 passed: Precaution visibility strictly gated on session completion or emergency.\n');
+console.log('✓ Gate 3 passed: Precautions gated cleanly outside chat/sidebar and restart lifecycle verified.\n');
 
 // ---------------------------------------------------------------------------
 // Gate 4: Simplified Precaution Generation Verification
