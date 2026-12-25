@@ -11,25 +11,40 @@ export type ContextUpdate = {
  accepted_affected:boolean; held_sources:ProposalSource[]; reconciled_by?:string[];
 };
 /** Context changes are not new negative or UNKNOWN answers. */
-export function contextUpdates(text:string, requestId:string, vocabulary:NaturalVocabulary, pending:PendingProposal|null, accepted:Answer[]):ContextUpdate[]{
+ export function contextUpdates(text:string, requestId:string, vocabulary:NaturalVocabulary, pending:PendingProposal|null, accepted:Answer[]):ContextUpdate[]{
  const allowed=new Set(vocabulary.items.map(i=>i.evidence_id));
  const known=new Set([...accepted,...(pending?.sources.flatMap(s=>s.proposal.observations)??[])].map(i=>i.evidence_id));
  const updates:ContextUpdate[]=[];
  const clauses=reportClauses(text);
  let correctionLead=false;
+ let retractListScope=false;
  for(const [index, clause] of clauses.entries()){
   const prev=clauses[index-1];
-  if(prev&&/[.!?;]/.test(text.slice(prev.end,clause.start)))correctionLead=false;
+  const boundaryBetween = prev ? text.slice(prev.end, clause.start) : '';
+  if(prev&&/[.!?;]/.test(boundaryBetween)){correctionLead=false;retractListScope=false;}
+  if(/\b(?:but|however|although|though|yet)\b/i.test(boundaryBetween)
+    || /^(?:actually|wait|sorry|my mistake|oops|correction|but|however|i\s+(?:still\s+)?(?:have|feel|got)|no\b)/i.test(clause.quote)){
+   retractListScope=false;
+  }
   const standaloneLead=/^(?:actually|wait|sorry|my mistake|oops|correction)(?:\s+(?:actually|wait|sorry|no))?$/i.test(clause.quote);
-  if(standaloneLead){correctionLead=true;continue;}
+  if(standaloneLead){correctionLead=true;retractListScope=false;continue;}
   const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|this|those|these|it|they)\b.{0,45}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote)
     || /^(?:actually[,\s]*)?not me,\s*(?:my|his|her|another)\b/i.test(clause.quote)
     || (correctionLead && /^(?:that|this|those|these|it|they)\b.{0,45}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote));
-  const retract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|(?:i\s+)?take\s+(?:that\s+back|back\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))|never\s+mind(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))?|forget\s+(?:about\s+)?(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|my mistake)\b/i.test(clause.quote)
+  const explicitRetract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|(?:i\s+)?take\s+(?:that\s+back|back\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))|never\s+mind(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))?|forget\s+(?:about\s+)?(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|my mistake)\b/i.test(clause.quote)
     || /\binstead\s+of\b/i.test(clause.quote)
     || attributionCorrection
     || /^(?:actually|wait|sorry|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b)/i.test(clause.quote)
     || (correctionLead && (clause.negative || /^(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b|scratch that|i take that back|take that back|never mind)/i.test(clause.quote)));
+  const groupedRetractContinuation = retractListScope
+    && (!prev || !/[.!?;]/.test(boundaryBetween))
+    && languageConcepts.some(c => allowed.has(c.evidence_id) && known.has(c.evidence_id) && c.pattern.test(clause.quote));
+  const retract = explicitRetract || groupedRetractContinuation;
+  if (explicitRetract && /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:wait[,\s]+)?(?:(?:i\s+)?scratch|(?:i\s+)?take\s+back|never\s+mind\s+about|forget\s+about)\b/i.test(clause.quote)) {
+   retractListScope = true;
+  } else if (!groupedRetractContinuation) {
+   retractListScope = false;
+  }
   correctionLead=false;
   if(!['current','historical_or_resolved'].includes(clause.context) &&
     !(clause.context==='other_person' && attributionCorrection))continue;

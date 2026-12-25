@@ -87,7 +87,7 @@
     "remote_history": "\\b(?:(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|many|several|few)\\s+(?:years?|months?|weeks?|decades?)\\s+(?:ago|back|earlier|before)|years? ago|years? back|decades? ago|decades? back|months? ago|months? back|last year|last month|as a child|when (?:i|he|she|we|they) was (?:a child|younger|little)|back in (?:19|20)\\d\\d|in (?:19|20)\\d\\d|long ago|formerly|in the past|survived (?:a\\s+)?(?:[a-z]+\\s+){0,2}|recovered from (?:a\\s+)?(?:[a-z]+\\s+){0,2}|used to (?:have|be))\\b",
     "current_override": "\\b(?:right now|currently|happening now|happening again|again today|still happening|still cannot|this morning)\\b",
     "resolved_override": "\\b(?:fine today|fine now|okay today|okay now|no new symptoms|already stopped|completely gone|(?:steady|stable|healthy|well|recovered|cleared|doing\\s+(?:fine|well|okay|good)|feels?\\s+(?:fine|well|okay|healthy|good)|is\\s+(?:fine|well|okay|steady|stable|healthy))\\s+(?:today|now|right\\s+now))\\b",
-    "worry_framing": "\\b(?:worried about|scared of|afraid of|fear of|asking about|concerned about)\\b",
+    "worry_framing": "\\b(?:worried about|anxious about|scared of|afraid of|fear of|asking about|concerned about)\\b",
     "stroke_idiom": "\\b(?:(?:a\\s+)?stroke\\s+of\\s+(?:[a-z]+\\s+){0,2}(?:luck|fortune|genius|magic|fate|timing|serendipity|inspiration|brilliance|misfortune)|back stroke|swimming stroke|breast stroke|heat stroke|sun stroke|paint stroke|brush stroke|key stroke|pen stroke|golf stroke|knife stroke|two stroke|four stroke)\\b",
     "choking_nonmedical": "\\b(?:choking (?:up|back tears|on laughter)|choking hazard)\\b",
     "negation_before": "\\b(?:no one|nobody|none|neither|nor|no|not(?!\\s+(?:sure|certain)\\b)|never|nothing|ruled\\s+out(?:\\s+(?:an?|any|the))?|no\\s+(?:evidence|signs?)\\s+of|negative\\s+for|zero(?!\\s+(?:air|oxygen|breath(?:ing)?)\\b)|without|deny|denied|denies|free of|absent|do not|does not|did not|have not|has not|had not|is not|are not|was not|were not|will not|would not|cannot|could not)\\b(?:\\s+[a-z']+){0,6}\\s*$",
@@ -116,7 +116,7 @@
       "category": "severe_breathing",
       "patterns": [
         "\\b(?:cannot|unable to|not able to|hardly able to|barely able to|can barely|struggling(?:\\s+[a-z]+ly)?\\s+to|fighting(?:\\s+[a-z]+ly)?\\s+to)\\s+(?:breathe|breath|suck\\s+(?:in\\s+)?(?:any\\s+|enough\\s+|much\\s+|deep\\s+)?air(?:\\s+down|\\s+in|\\s+into\\s+(?:my|his|her|their|the)\\s+(?:lungs|chest))?|pull\\s+(?:in\\s+)?(?:any\\s+|enough\\s+|much\\s+|deep\\s+)?air(?:\\s+in|\\s+into\\s+(?:my|his|her|their|the)\\s+(?:lungs|chest))?|draw\\s+(?:in\\s+)?(?:any\\s+|enough\\s+|much\\s+|deep\\s+)?air(?:\\s+in|\\s+into\\s+(?:my|his|her|their|the)\\s+(?:lungs|chest))?|get\\s+(?:any\\s+|enough\\s+)?air(?:\\s+in|\\s+into\\s+(?:my|his|her|their|the)\\s+(?:lungs|chest))?|take\\s+(?:a\\s+)?(?:single|deep)?\\s*breath|catch\\s+(?:my|his|her|their|one|a)?\\s*breath|draw\\s+(?:a\\s+)?(?:deep|single)?\\s*breath)\\b",
-        "\\b(?:air|breath)\\s+(?:will not|cannot|does not|is not)\\s+(?:go|get|come|enter|reach)(?:ing)?\\s+(?:in|into)(?:\\s+(?:my|his|her|their|the))?\\s+(?:lungs|chest)\\b",
+        "\\b(?:air|breath)\\s+(?:will not|cannot|does not|is not)\\s+(?:(?:go|get|come)\\s+(?:in|into)|(?:enter|reach)(?:ing)?(?:\\s+(?:in|into))?)(?:\\s+(?:my|his|her|their|the))?\\s+(?:lungs|chest)\\b",
         "\\b(?:no|zero) air\\s+(?:is\\s+)?(?:going|getting|coming|entering|reaching)(?:\\s+into)?(?:\\s+(?:my|his|her|their|the))?\\s+(?:lungs|chest)\\b",
         "\\b(?:stopped breathing|breathing (?:has )?stopped|no longer breathing|not breathing(?:\\s+(?:at all|anymore|now|normally))?(?!\\s+(?:good|well|great|easily)\\b))\\b",
         "\\b(?:gasping(?:\\s+silently)?|fighting)\\s+for\\s+(?:air|breath|oxygen)\\b|\\bgasping\\s+silently\\b|\\bgasp(?:ing)?\\b.{0,30}\\b(?:word|words|syllable|syllables|sentence|sentences|speak(?:ing)?)\\b",
@@ -222,7 +222,7 @@
       "kind": "clarify",
       "category": "ambiguous_warning",
       "patterns": [
-        "\\b(?:overdose|too many pills|seizure|convulsion|collapsed(?!\\s+lung\\b)|collapse(?!d\\s+lung\\b)|passed out|fainted|fainting|chest pain|chest pressure|chest tightness)\\b|\\bcough(?:ing|ed)?\\s+(?:up\\s+)?(?:fresh\\s+|bright\\s+red\\s+|red\\s+)?blood\\b(?!\\s*(?:streaks?|specks?|spots?|droplets?|traces?))"
+        "\\b(?:overdose|too many pills|seizure|convulsion|collapsed(?!\\s+lung\\b)|collapse(?!d\\s+lung\\b)|passed out|fainted|fainting|chest pain|chest pressure|chest tightness)\\b|\\bcough(?:ing|ed)?\\s+(?:up\\s+)?(?:(?:fresh|bright|dark|red)\\s+)*blood\\b(?!\\s*(?:streaks?|specks?|spots?|droplets?|traces?))"
       ]
     }
   ],

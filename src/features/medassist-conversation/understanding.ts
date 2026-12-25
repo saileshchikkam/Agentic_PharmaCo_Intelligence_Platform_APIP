@@ -111,6 +111,9 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     if (concepts.some(c => c.evidence_id === 'E_128')) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_75');
     }
+    if (concepts.some(c => c.evidence_id === 'E_157')) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_177');
+    }
     const previous = clauses[index - 1];
     const eyePronounSpan = !concepts.length && clause.context === 'current' && previous?.context === 'current'
       && !/[.!?;]/.test(text.slice(previous.end, clause.start))
@@ -141,7 +144,12 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
         || /\b(?:numbness|tingl(?:ing|e)|prickling)\b/i.test(previous.quote)
         && /\b(?:lips?|mouth)\b/i.test(previous.quote)
         && /\b(?:arms?|legs?|limbs?)\b/i.test(clause.quote));
-    const compositeSpan = eyePronounSpan || stoolUrineComposite || noseThroatItchComposite || exertionRestComposite || suffocateSpeechComposite || numbnessMouthLimbComposite;
+    const eyelidDroopComposite = !concepts.length && clause.context === 'current' && previous?.context === 'current'
+      && !clause.negative && !previous.negative
+      && !/[.!?;]/.test(text.slice(previous.end, clause.start))
+      && /\beyelids?\b/i.test(previous.quote)
+      && /\bdroop(?:y|ing|s)?\b/i.test(clause.quote);
+    const compositeSpan = eyePronounSpan || stoolUrineComposite || noseThroatItchComposite || exertionRestComposite || suffocateSpeechComposite || numbnessMouthLimbComposite || eyelidDroopComposite;
     const conceptQuote = compositeSpan ? text.slice(previous.start, clause.end) : clause.quote;
     if (eyePronounSpan) {
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_170' && c.pattern.test(conceptQuote));
@@ -155,9 +163,18 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_128' && c.pattern.test(conceptQuote));
     } else if (numbnessMouthLimbComposite) {
       concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_157' && c.pattern.test(conceptQuote));
+    } else if (eyelidDroopComposite) {
+      concepts = languageConcepts.filter(c => allowed.has(c.evidence_id) && c.evidence_id === 'E_172' && c.pattern.test(conceptQuote));
     }
-    if (concepts.some(c => c.evidence_id === 'E_97') && /\b(?:gontu\s*noppi|gonthu\s*noppi|గొంతు\s*నొప్పి)\b/i.test(clause.quote)) {
-      concepts = concepts.filter(c => c.evidence_id !== 'E_53' || /\b(?:tala|kadupu|head|stomach|back|pain|ache|hurt)\b/i.test(clause.quote));
+    if (compositeSpan && previous) {
+      for (let uIdx = output.unmapped.length - 1; uIdx >= 0; uIdx--) {
+        if (output.unmapped[uIdx].quote === previous.quote && output.unmapped[uIdx].kind === 'ambiguous') {
+          output.unmapped.splice(uIdx, 1);
+        }
+      }
+    }
+    if (concepts.some(c => c.evidence_id === 'E_97') && /(?:^|[^\p{L}\p{N}])(?:gontu\s*noppi|gonthu\s*noppi|గొంతు\s*నొప్పి)(?=$|[^\p{L}\p{N}])/iu.test(clause.quote)) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_53' || /(?:^|[^\p{L}\p{N}])(?:tala|thala|kadupu|head|stomach|back|pain|ache|hurt|తల|కడుపు)(?=$|[^\p{L}\p{N}])/iu.test(clause.quote));
     }
     const retractsPrevious = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|no)|scratch that|i take that back|take that back|never mind(?:\s+about\s+that)?|forget (?:about )?that)$/i.test(clause.quote);
     const objectRetractMatch = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+)*((?:(?:i\s+)?take\s+back|never\s+mind\s+about|scratch|forget\s+about)\s+(?:the\s+|my\s+)?[a-z].+)$/i.exec(clause.quote);
@@ -233,7 +250,7 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     const ambiguousEither = /\beither\b/i.test(clause.quote) && !trailingAdditiveEither;
     const uncertainComparison = clause.uncertain && /\brather than\b/i.test(clause.quote) && concepts.length > 1;
     const uncertainAlternatives = clause.uncertain && /\b(?:or\s+(?:maybe|perhaps|possibly)|(?:maybe|perhaps|possibly)\s+[^.!?;]+\bor\s+(?:maybe|perhaps|possibly))\b/i.test(clause.quote);
-    const uncertainScopedOr = clause.uncertain && !clause.negative && /\bor\b/i.test(clause.quote);
+    const uncertainScopedOr = !!clause.trailingUncertain && !clause.negative && /\bor\b/i.test(clause.quote);
     if(/\bnot only\b/i.test(clause.quote)||ambiguousEither||uncertainComparison||(!coordinatedDenial&&!uncertainAlternatives&&!uncertainScopedOr&&/\b(?:or|neither)\b/i.test(clause.quote)&&concepts.length>1)){
       for(const concept of concepts)annotations.push(annotate(text,clause.quote,'unsupported_or_ambiguous',concept.evidence_id,concept.concept_id,clause.start));
       output.unmapped.push({quote:clause.quote,kind:'ambiguous'});continue;
@@ -347,7 +364,56 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
   const clearAbstention=annotations.some(a=>!['current','unsupported_or_ambiguous'].includes(a.context))||pending!==null
     || /\b(?:not only|either|neither)\b/i.test(text)||/\bor\b/i.test(text)&&annotations.some(a=>a.evidence_id!==null)
     || /\b(?:runny nose|nasal discharge|feel(?:ing)? sick|shortness of breath|difficulty breathing|lump|tumou?r|cancer|ankle feels odd|bright lights)\b/i.test(text);
-  return{proposal:checked??proposal(),annotations,compatibility,complete:!!checked&&(!!output.observations.length||clearAbstention),validation_failed:!checked};
+  const clarification_candidates = pending || !checked ? [] : suggestClarificationCandidates(checked.unmapped, vocabulary, checked.observations);
+  return{proposal:checked??proposal(),annotations,compatibility,complete:!!checked&&(!!output.observations.length||clearAbstention),validation_failed:!checked,clarification_candidates};
+}
+const SEMANTIC_STOP=new Set(['do','you','have','has','had','are','is','am','was','were','be','a','an','the','or','and','but','in','on','at','to','of','for','with','from','my','your','his','her','feel','feeling','any','last','past','right','now']);
+const stemTok=(t:string)=>t.length<=3?t:t.endsWith('ies')&&t.length>4?t.slice(0,-3)+'y':t.endsWith('ing')&&t.length>5?t.slice(0,-3):t.endsWith('ed')&&t.length>4?t.slice(0,-2):t.endsWith('s')&&!t.endsWith('ss')&&t.length>3?t.slice(0,-1):t;
+function semanticFeatures(text:string){
+  const m=new Map<string,number>();
+  for(const w of text.toLowerCase().replace(/[^a-z0-9\s]+/g,' ').split(/\s+/).filter(x=>x.length>=2&&!SEMANTIC_STOP.has(x))){
+    const s=stemTok(w);m.set('w:'+s,(m.get('w:'+s)??0)+1);
+    for(let i=0;i<=s.length-4;i++){const g='c:'+s.slice(i,i+4);m.set(g,(m.get(g)??0)+0.35);}
+  }
+  return m;
+}
+let cachedIndex: { key: string; docs: { evidence_id: string; label: string; vec: Map<string, number>; norm: number }[]; idf: Map<string, number> } | null = null;
+function suggestClarificationCandidates(unmapped: Proposal['unmapped'], vocabulary: NaturalVocabulary, existing: Proposal['observations']) {
+  const ambiguousQuotes = unmapped.filter(u => u.kind === 'ambiguous').map(u => u.quote);
+  if (!ambiguousQuotes.length) return [];
+  const boolItems = vocabulary.items.filter(i => i.data_type === 'B');
+  const cacheKey = boolItems.map(i => i.evidence_id).join(',');
+  if (!cachedIndex || cachedIndex.key !== cacheKey) {
+    const rawDocs = boolItems.map(item => {
+      const c = languageConcepts.find(x => x.evidence_id === item.evidence_id);
+      return { evidence_id: item.evidence_id, label: c?.canonical ?? item.evidence_id, feats: semanticFeatures([item.question_en, c?.canonical ?? '', ...(c?.synonyms ?? [])].join(' ')) };
+    });
+    const df = new Map<string, number>();
+    for (const d of rawDocs) for (const k of d.feats.keys()) df.set(k, (df.get(k) ?? 0) + 1);
+    const idf = new Map<string, number>();
+    for (const [k, count] of df) idf.set(k, Math.log((rawDocs.length + 1) / (count + 1)) + 1);
+    const docs = rawDocs.map(d => {
+      const vec = new Map<string, number>(); let sq = 0;
+      for (const [k, tf] of d.feats) { const w = tf * (idf.get(k) ?? 1); vec.set(k, w); sq += w * w; }
+      return { evidence_id: d.evidence_id, label: d.label, vec, norm: Math.sqrt(sq) || 1 };
+    });
+    cachedIndex = { key: cacheKey, docs, idf };
+  }
+  const already = new Set(existing.map(o => o.evidence_id));
+  const out: { quote: string; candidates: { evidence_id: string; label: string; score: number }[] }[] = [];
+  for (const quote of ambiguousQuotes.slice(0, 3)) {
+    const qf = semanticFeatures(quote), qv = new Map<string, number>(); let qSq = 0;
+    for (const [k, tf] of qf) { const w = tf * (cachedIndex.idf.get(k) ?? 1); qv.set(k, w); qSq += w * w; }
+    const qNorm = Math.sqrt(qSq) || 1;
+    const ranked = cachedIndex.docs
+      .filter(d => !already.has(d.evidence_id))
+      .map(d => { let dot = 0; for (const [k, w] of qv) { const dw = d.vec.get(k); if (dw) dot += w * dw; } return { evidence_id: d.evidence_id, label: d.label, score: Number((dot / (qNorm * d.norm)).toFixed(3)) }; })
+      .filter(r => r.score >= 0.16)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 2);
+    if (ranked.length) out.push({ quote, candidates: ranked });
+  }
+  return out;
 }
 /** Apply context gates even if an LLM supplies syntactically valid false positives. */
 export function constrainContext(raw:unknown,text:string,vocabulary:NaturalVocabulary,pending:Question|null,prior:string[]=[]):Proposal|null {

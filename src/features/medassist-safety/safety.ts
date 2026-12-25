@@ -151,7 +151,9 @@ export function evaluateStatement(raw: string): SafetyDecision {
         }
 
         const isUncertain = UNCERTAIN_FRAMING.test(clause) || (endsQuestion && wholeUncertainContext);
-        const isWorryOnly = WORRY_FRAMING.test(clause) && !/\b(?:having|experiencing|suffering)\b/i.test(clause);
+        const isWorryOnly = WORRY_FRAMING.test(clause)
+          && !/\b(?:i|he|she|they|we)\s+(?:am|are|is)\s+(?:currently\s+|now\s+)?(?:having|experiencing|suffering)\b/i.test(clause)
+          && !CURRENT_OVERRIDE.test(clause);
         const isBarePastEvent = PAST_CARDIAC_BARE.test(clause) && !CURRENT_OVERRIDE.test(clause);
 
         for (const rule of rules.rules) {

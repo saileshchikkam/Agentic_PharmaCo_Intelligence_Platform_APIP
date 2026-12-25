@@ -6,7 +6,7 @@ export type ReportContext = 'current' | 'historical_or_resolved' | 'other_person
 // Treat that narrow orthographic normalization as the same polarity marker while
 // preserving the original source text, offsets and evidence confirmation step.
 export const uncertaintyCue = /\b(?:not sure|unsure|uncertain|unknown|maybe|might|may (?:have|be)|perhaps|possible|possibly|could (?:it |this )?be|don['’]?t know|do not know|don not know|dont know|do nt know|dunno|no (?:idea|clue)|not a clue|think i|i think|not certain|not convinced|not 100% sure|feels? (?:a bit|kind of|sort of) like|(?:kind|sort) of feels?|wonder(?:ing)? (?:if|whether)|whether this (?:counts|is)|doubt(?:ing)? (?:if|whether)|hard to (?:tell|say)|can(?:not|['’]?t) (?:tell|decide)|my guess)\b/i;
-export const negationCue = /\b(?:no|not|neither|nor|none|nope|nah|nothing|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b)|without|deny|denied|denies|absent|free of|don['’]?t|haven['’]?t|hasn['’]?t|didn['’]?t|doesn['’]?t|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t|dont|havent|hasnt|didnt|doesnt|isnt|arent|wasnt|werent|ledu|kaadu|kaadhu)\b|(?<=^|[^\p{L}\p{N}])(?:లేదు|కాదు)(?=$|[^\p{L}\p{N}])/iu;
+export const negationCue = /\b(?:no|not|neither|nor|none|nope|nah|nothing|zero(?!\s+(?:air|oxygen|breath(?:ing)?|appetite(?:\s+left)?|hunger(?:\s+left)?|sensation)\b)|without|deny|denied|denies|absent|free of|don['’]?t|haven['’]?t|hasn['’]?t|didn['’]?t|doesn['’]?t|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t|dont|havent|hasnt|didnt|doesnt|isnt|arent|wasnt|werent|ledu|ledhu|kaadu|kaadhu)\b|(?<=^|[^\p{L}\p{N}])(?:లేదు|కాదు)(?=$|[^\p{L}\p{N}])/iu;
 export const correctionCue = /\b(?:actually|correction|i meant|instead|scratch that|take that back|wait\s+no|wait|my mistake|sorry)\b/i;
 export const doubleNegAffirm = (text: string) => {
   const clean = text.replaceAll('’', "'");
@@ -95,11 +95,13 @@ function initialClauses(sentence: string) {
 }
 
 export function reportClauses(text:string) {
-  const result:{quote:string;start:number;end:number;context:ReportContext;correction:boolean;uncertain:boolean;negative:boolean;negationStart:number|null;inheritedUncertainty?:boolean}[]=[];
+  const result:{quote:string;start:number;end:number;context:ReportContext;correction:boolean;uncertain:boolean;negative:boolean;negationStart:number|null;inheritedUncertainty?:boolean;trailingUncertain?:boolean}[]=[];
   const quotations = [...text.matchAll(/"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|(?<!\w)'(?:[^'\r\n]|(?<=\w)'(?=\w))*'(?!\w)/g)];
   for (const sentence of text.matchAll(/(?:[^.!?;]|\.(?=\d))+/g)) {
     let subject:'target'|'other'='target', negationStart:number|null=null, listNegScope=false;
     let hypothetical = false, sharedUncertainty = false, reportedSpeech = false;
+    const educationalSentence = /\b(?:what are(?:\s+the)?\s+(?:[a-z]+\s+){0,3}(?:warning\s+)?(?:symptoms|signs|features)\s+of|what is (?:a |the )?(?:definition|meaning)\s+of|textbook symptoms|can you explain)\b/i.test(sentence[0])
+      && !/\b(?:i\s+(?:have|feel|am|got)|my\s+(?:[a-z]+\s+){0,2}(?:hurts?|aches?|is|are|feels?)|right\s+now|currently)\b/i.test(sentence[0]);
     const firstClause = result.length;
     const rawListParts = initialClauses(sentence[0]);
     for(const [partIdx, part] of rawListParts.entries()) {
@@ -120,10 +122,11 @@ export function reportClauses(text:string) {
       }
       const firstPersonExposureOrCare = /\b(?:sex|sexual\s+(?:contact|encounters?|intercourse)|intercourse)\b[^.!?;]{0,45}\bwith\b[^.!?;]{0,35}\bpartners?\b/i.test(normalized)
         || /\b(?:work(?:ing)?|teach(?:ing)?|care\s+for|childcare\s+worker)\b[^.!?;]{0,55}\bdaycare\b/i.test(normalized)
-        || /\b(?:\d+|four|five|six|seven|eight|nine|ten)\s+(?:people|relatives|family\s+members|roommates)\b[^.!?;]{0,25}\b(?:share|live(?:\s+together)?\s+in)[^.!?;]{0,25}\b(?:household|house|home|apartment)\b/i.test(normalized)
-        || /\b(?:exposed(?:\s+daily|\s+every\s+\w+)?\s+to|around|near|contact\s+with|passive\s+smok(?:ing|e)\s+from|secondhand\s+smoke\s+from)\b[^.!?;]{0,35}\b(?:roommate|housemate|flatmate|neighbor|neighbour|partner|coworker|colleague|cousin|friend|relative|someone)\b/i.test(normalized)
+        || /\b(?:\d+|four|five|six|seven|eight|nine|ten)\s+(?:people|relatives|family\s+members|roommates)\b[^.!?;]{0,25}\b(?:share|live(?:\s+together)?\s+in)[^.!?;]{0,25}\b(?:household|house|home|apartment)\b|\b(?:shar(?:e|ing)|live(?:\s+together)?\s+in)\s+(?:one|a|the)?\s*(?:[a-z]+\s+){0,2}(?:house|home|household|apartment)\b[^.!?;]{0,25}\bwith\s+(?:\d+|four|five|six|seven|eight|nine|ten)\s+(?:people|relatives|family\s+members|roommates)\b/i.test(normalized)
+        || /\b(?:exposed(?:\s+daily|\s+every\s+\w+)?\s+to|around|near|contact\s+with|passive\s+smok(?:ing|e)\s+from|secondhand\s+smoke\s+from)\b[^.!?;]{0,35}\b(?:roommate|housemate|flatmate|neighbor|neighbour|partner|coworker|colleague|cousin|friend|relative|acquaintance|someone)\b/i.test(normalized)
         || /\b(?:breastf(?:eed|eeding|ed)|nurs(?:e|ed|ing))\b[^.!?;]{0,25}\b(?:child|children|baby|babies|infant|son|daughter|toddler|newborn)\b/i.test(normalized)
-        || /\bsleep\s+apnea\b[^.!?;]{0,25}\bwak(?:e|es|ing)\s+(?:my\s+)?(?:partner|spouse|husband|wife)\b/i.test(normalized)
+        || (/\b(?:expecting\s+(?:a\s+|my\s+|our\s+)?(?:(?:first|second|third|\d+\w*)\s+)?(?:baby|child)|pregnancy|gestation\s+week)\b/i.test(normalized) && !/\b(?:wife|sister|friend|cousin|she|her|daughter|niece|coworker|neighbor|someone)\b/i.test(normalized))
+        || /\bsleep\s+apnea\b[^.!?;]{0,35}\b(?:wak(?:e|es|ing)|disturb(?:s|ing)?|scare[sd]?|alarm(?:s|ed|ing)?)\s+(?:my\s+)?(?:partner|spouse|husband|wife)\b/i.test(normalized)
         || /\b(?:compared\s+(?:with|to)|unlike)\s+(?:the\s+)?(?:[a-z]+\s+)?(?:friends?|peers?|coworkers?|colleagues?|neighbors?|neighbours?|people|population|others?)\b/i.test(normalized);
       const anatomicalTheyAnaphora = previous?.context === 'current'
         && !/[.!?;]/.test(text.slice(previous.end, start))
@@ -131,9 +134,9 @@ export function reportClauses(text:string) {
         && /^they\s+(?:feel|look|are|seem|keep|remain|itch|water|ache|hurt|burn|throb|tingle|swell|get|improve|ease)\b/i.test(normalized);
       const clinicianDiagnosticTeam = /\b(?:they|doctors?|clinicians?|physicians?|specialists?|neurologists?|gastroenterologists?|cardiologists?)\s+(?:diagnosed|confirmed|found|prescribed|managed|treated|admitted|told\s+me)\b/i.test(normalized)
         && !/\b(?:brothers?|sisters?|siblings?|relatives?|parents?|mothers?|moms?|mums?|fathers?|dads?|grandmothers?|grandfathers?|grandparents?|cousins?|nephews?|nieces?|friends?|sons?|daughters?|child|children|bab(?:y|ies)|infants?|toddlers?|kids?|twins?|wives|wife|husbands?|spouses?|partners?|roommates?|aunts?|uncles?|coworkers?|colleagues?|neighbors?|neighbours?|someone|somebody|he|she)\b/i.test(normalized);
-      if(!firstPersonExposureOrCare && !anatomicalTheyAnaphora && !clinicianDiagnosticTeam && /\b(?:(?:my|a|an|the)\s+)?(?:(?:fictional|older|younger|elder|little|best|work)\s+){0,2}(?:brothers?|sisters?|siblings?|relatives?|parents?|mothers?|moms?|mums?|mamas?|fathers?|dads?|papas?|grandmothers?|grandfathers?|grandparents?|grandmas?|grandpas?|grandsons?|granddaughters?|cousins?|nephews?|nieces?|friends?|sons?|daughters?|child|children|bab(?:y|ies)|infants?|toddlers?|kids?|twins?|wives|wife|husbands?|spouses?|partners?|fiancee?s?|girlfriends?|boyfriends?|roommates?|flatmates?|classmates?|aunts?|uncles?|colleagues?|coworkers?|neighbours?|neighbors?|someone|somebody|another person|other person)(?:'s)?\b|\b(?:he|she|they|his|her|their)\b/.test(normalized))subject='other';
+      if(!firstPersonExposureOrCare && !anatomicalTheyAnaphora && !clinicianDiagnosticTeam && /\b(?:(?:my|a|an|the|our)\s+)?(?:(?:fictional|older|younger|elder|little|best|work|immediate)\s+){0,2}(?:brothers?|sisters?|siblings?|relatives?|parents?|mothers?|moms?|mums?|mamas?|fathers?|dads?|papas?|grandmothers?|grandfathers?|grandparents?|grandmas?|grandpas?|grandsons?|granddaughters?|cousins?|nephews?|nieces?|friends?|sons?|daughters?|child|children|bab(?:y|ies)|infants?|toddlers?|kids?|twins?|wives|wife|husbands?|spouses?|partners?|fiancee?s?|girlfriends?|boyfriends?|roommates?|housemates?|flatmates?|classmates?|acquaintances?|aunts?|uncles?|colleagues?|coworkers?|neighbours?|neighbors?|someone|somebody|another person|other person|family)(?:'s)?\b|\b(?:he|she|they|his|her|their)\b/.test(normalized))subject='other';
       const witnessAboutI = /\b(?:notices?|noticed|notes?|noted|remarked|mentioned|commented|says?|said|sees?|saw|tells?\s+me|told\s+me)\b[^.!?;]{0,35}\b(?:i|my)\b/i.test(normalized);
-      if(/^(?:actually\s+|while\s+|whereas\s+)?(?:(?:right )?now\s+|only\s+|personally\s+)?i(?:\s+myself)?\b|\bthe fictional (?:person|patient)\b|\b(?:while|whereas)\s+my\s+own\b/i.test(normalized) || witnessAboutI || firstPersonExposureOrCare || anatomicalTheyAnaphora || clinicianDiagnosticTeam)subject='target';
+      if(/^(?:actually\s+|while\s+|whereas\s+|though\s+|although\s+|yet\s+)?(?:(?:right )?now\s+|only\s+|personally\s+)?i(?:\s+myself)?\b|\bthe fictional (?:person|patient)\b|\b(?:while|whereas|though|although)\s+(?:personally\s+)?my\s+own\b/i.test(normalized) || witnessAboutI || firstPersonExposureOrCare || anatomicalTheyAnaphora || clinicianDiagnosticTeam)subject='target';
       if(/\bmy (?:own\s+)?(?:head|hed|tummy|stomach|abdomen|belly|back|lower back|belly|throat|nose|eyes?|feet|foot|chest|legs?|arms?|joints?|neck|ears?|skin|jaw|muscles?|ankles?|face|body|mouth|tongue|lips?|tooth|teeth|hands?|fingers?|wrists?|elbows?|shoulders?|hips?|knees?|thighs?|calves|calf|shins?|toes?|ribs?|side|pelvis|groin|voice|breathing|heart|scalp|vision|smell|taste|balance|appetite|sleep)\b/.test(normalized))subject='target';
       const reported = /\b(?:someone|somebody|a friend|friend|my \w+|he|she|they) (?:told me|texted me|said|wrote)\b/i.test(quote)
         && !witnessAboutI;
@@ -194,7 +197,7 @@ export function reportClauses(text:string) {
       const typoCorrectionMeta = /\b(?:(?:typed|wrote|written|entered|said|clicked|selected)\s+(?:[a-z']+\s+){0,5}(?:by mistake|incorrectly|by accident|wrong)|autocorrect\s+typed)\b/.test(normalized);
       const suspectedCondition = /\b(?:cancer|tumou?r|pneumonia|heart attack|stroke)\b/.test(normalized)
         && !/\b(?:history of|had\s+(?:a\s+)?(?:[a-z]+\s+){0,4}(?:stroke|heart attack|transient ischemic attack)|prior|previous|family history|recovered from|survived|active\s+(?:[a-z]+\s+)?cancer|chemotherapy|radiation|cancer (?:therapy|treatment)|(?:treated|hospitalized|admitted|managed)\s+(?:for|after)|diagnosed with)\b/i.test(normalized);
-      const context:ReportContext=quoted || inheritedUncertainty || ambiguousList || typoCorrectionMeta || (uncertain && orNeitherDisjunction) || (!doubleNegAffirm(normalized) && /\b(?:read about|article|website|definition|the word|tell me about|what is|can you explain|not free of|not without|wouldn't say|rather than)\b/.test(normalized))
+      const context:ReportContext=quoted || educationalSentence || inheritedUncertainty || ambiguousList || typoCorrectionMeta || (uncertain && orNeitherDisjunction) || (!doubleNegAffirm(normalized) && /\b(?:read about|article|website|definition|the word|tell me about|what is|can you explain|not free of|not without|wouldn't say|rather than)\b/.test(normalized))
         || /\b(?:apart from|except|other than)\b/.test(normalized)&&!hasPainException(normalized)?'non_asserted'
         :hypothetical || future?'hypothetical'
         : subject==='other'?'other_person'
@@ -236,7 +239,7 @@ export function reportClauses(text:string) {
       if (hasNegationCue(normalized) && !negatedResolution(normalized) && !hasPainException(normalized) && !isDoubleNeg) {
         negationStart = start;
         if (/\b(?:nothing(?:\s+else)?(?:\s+like)?|neither|without(?:\s+any)?|no\s+sign\s+of)\b/i.test(stripMannerWithout(normalized))
-          || (/^(?:no|zero)\b/i.test(normalized) && hasTrailingOrInList)) {
+          || ((/^(?:no|zero)\b/i.test(normalized) || /\b(?:(?:i|we)(?:\s+(?:currently|presently|right\s+now|now))?|(?:currently|presently|right\s+now|now))\s+(?:have|has|feel|got|experience|show)\s+(?:no|zero)\b/i.test(stripMannerWithout(normalized))) && hasTrailingOrInList)) {
           listNegScope = true;
         }
       } else if (isDoubleNeg) {
@@ -268,7 +271,7 @@ export function reportClauses(text:string) {
         const gap=text.slice(curr.end,k===i-1?marker.start:result[k+1].start);
         if((curr.context!=='current' && !(curr.context==='non_asserted' && curr.inheritedUncertainty)) || (k<i-1 && /[.!?;]/.test(gap)) || (k===i-1 && /[.!;]/.test(gap)))break;
         if(!/\b(?:definitely|certainly|clearly|actually)\b/i.test(curr.quote)){
-          curr.context='current';curr.uncertain=true;curr.negative=false;curr.negationStart=null;
+          curr.context='current';curr.uncertain=true;curr.negative=false;curr.negationStart=null;curr.trailingUncertain=true;
         }
       }
       if(languageConcepts.some(c=>c.pattern.test(previous.quote))){

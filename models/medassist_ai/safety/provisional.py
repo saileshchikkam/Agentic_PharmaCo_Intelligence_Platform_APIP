@@ -150,8 +150,10 @@ class ProvisionalSafety:
                         continue
 
                     is_uncertain = bool(self._uncertain_framing.search(clause)) or (ends_question and whole_uncertain)
-                    is_worry_only = bool(self._worry_framing.search(clause)) and not bool(
-                        re.search(r'\b(?:having|experiencing|suffering)\b', clause, re.I)
+                    is_worry_only = (
+                        bool(self._worry_framing.search(clause))
+                        and not bool(re.search(r'\b(?:i|he|she|they|we)\s+(?:am|are|is)\s+(?:currently\s+|now\s+)?(?:having|experiencing|suffering)\b', clause, re.I))
+                        and not bool(self._current_override.search(clause))
                     )
                     is_bare_past = bool(self._past_cardiac_bare.search(clause)) and not bool(
                         self._current_override.search(clause)

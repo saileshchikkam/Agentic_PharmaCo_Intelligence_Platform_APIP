@@ -362,6 +362,83 @@ for eid, (label, pattern, aliases) in new_anchors.items():
     else:
         all_aliases[eid] = list(dict.fromkeys(all_aliases[eid] + aliases))
 
+compositional_wording = {
+    # Morphosyntactic & word-order-flexible symptom rules (Step 7)
+    "E_181": r"\b(?:nose|nostrils?)\s+(?:(?:is|are|not|getting|feels?|keeps?|won['’]?t|will|stop|completely|totally|really)\s+){0,4}(?:blocked|plugged(?:\s+tight(?:ly)?)?|stufffed|stuffed(?:\s+up)?|congested|stuffy|leaking\s+water|dripping\s+(?:clear\s+)?water(?:y\s+mucus)?|running)\b|\b(?:completely|totally|really)?\s*(?:stuffed|congested|blocked)\s+nose\b",
+    "E_182": r"\b(?:green|yellow|greenish|yellowish)\s+(?:thick\s+)?(?:nasal\s+(?:discharge|mucus)|(?:discharge|mucus|phlegm)\s+(?:draining\s+|blowing\s+|coming\s+)?(?:out\s+)?(?:of|from)\s+(?:my|the|both)\s+(?:blocked\s+)?(?:nose|nostrils?))\b|\b(?:(?:nose|nostrils?)\s+(?:is\s+|are\s+)?|blowing\s+(?:out\s+)?)?(?:thick\s+)?(?:green|yellow|greenish|yellowish)\s+(?:nasal\s+)?(?:discharge|mucus|phlegm)\b[^.!?;]{0,30}\b(?:nose|nostrils?)\b",
+    "E_129": r"\b(?:blotchy|reddish|itchy)\s+(?:red\s+)?(?:itchy\s+)?(?:skin\s+)?spots?\b|\b(?:mildly|noticeably|slightly|very)?\s*red\s+skin\b",
+    "E_32": r"\bappetite\b[^.!?;]{0,20}\b(?:dropped|fell|poor|low|decreased)\b",
+    "E_170": r"\beyes?\s+(?:are\s+)?(?:itch(?:ing|es)?\s+(?:intensely|furiously|fiercely|severely|badly)|intensely\s+itchy)\b|\beyes?\b[^.!?;]{0,55}\b(?:severe|intense|unbearable|fierce(?:ly)?)\s*itch(?:ing|y)?\b|\b(?:severe|intense|unbearable|fierce)\b[^.!?;]{0,18}\bitch(?:ing|y)\b[^.!?;]{0,25}\beyes?\b|\beyes?\b[^.!?;]{0,30}\bthey\b[^.!?;]{0,25}\b(?:(?:itch(?:ing|es)?\s+(?:intensely|furiously|fiercely|severely|badly))|(?:(?:severe|intense|unbearable|fierce)\s+itch(?:ing|y)))\b",
+    "E_144": r"\bmuscles?\s+ache\s+(?:diffusely\s+)?all\s+over\b|\bdiffusely?\s+aching\s+muscles?\b",
+    "E_154": r"\b(?:skin|complexion|face)\b[^.!?;]{0,25}\b(?:looks?|is|seems?|appears?)?\s*(?:noticeably\s+|very\s+|unusually\s+)?paler?\b",
+    "E_179": r"\b(?:blood(?:\s+streaks?)?\b[^.!?;]{0,25}\b(?:in|inside|into|with)\s+(?:the\s+|my\s+)?(?:toilet\s+)?stool[s]?)\b",
+    "E_220": r"\b(?:(?:pain|soreness|ache|discomfort)\b[^.!?;]{0,30}\b(?:worse|increased|sharper|spikes?|sharpens?)\b[^.!?;]{0,25}\bbreath(?:ing|e)\s+in)\b",
+    "E_162": r"\b(?:(?:lost|dropped)\s+(?:(?:[0-9]+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:kg|kilos?|kilograms?|lbs?|pounds?)\s+|weight\s+)(?:(?:over|in)\s+(?:the\s+(?:past|last)\s+)?(?:one|1|two|2|three|3)\s+months?\s+)?(?:without\s+(?:trying(?:\s+to\s+diet)?|dieting)|involuntarily)|(?:lost|dropped)\s+weight\b[^.!?;]{0,30}\b(?:without\s+(?:trying(?:\s+to\s+diet)?|dieting)|involuntarily))\b",
+    "E_96": r"\b(?:gained|gaining|putting\s+on)\b[^.!?;]{0,25}\bweight\b|\bweight\b[^.!?;]{0,20}\b(?:gained|gaining|gain|went\s+up|increased)\b",
+    "E_218": r"\b(?:(?:worse|worsens?|increased|flare)\b[^.!?;]{0,25}\b(?:with|on)\s+(?:exercise|exertion|walking|stairs?|stair\s+exertion|effort)|(?:calm|ease|eases|ease\s+up|better|relieved)\b[^.!?;]{0,20}\bwhen\s+rest(?:ing)?|(?:better|calms?|eases?)\s+with\s+rest(?:ing)?|rest(?:ing)?\s+(?:quietly|seated))\b",
+    "E_216": r"\bmovement\s+(?:increases?|worsens?|sharpens?|intensifies)\b[^.!?;]{0,30}\b(?:pain|soreness|ache|discomfort)\b",
+    "E_215": r"\b(?:(?:worse|worsens?|gets?\s+worse|flare[sd]?)\b[^.!?;]{0,30}\bafter\s+(?:eating|finish(?:ing)?\s+(?:a\s+|my\s+)?(?:meals?|dinner|lunch|breakfast|food)|meals?|dinner|lunch|breakfast|food))\b",
+    "E_64": r"\b(?:out\s+of\s+breath|short\s+of\s+breath|winded|breathless)\b[^.!?;]{0,40}\bwalk(?:ing)?\b[^.!?;]{0,25}\b(?:across\s+(?:the\s+|a\s+|one\s+)?(?:bedroom|living\s+room|one\s+hallway|a\s+room|single\s+room|hallway|room)|few\s+steps)\b",
+    "E_156": r"\b(?:half\s+of\s+|one\s+side\s+of\s+)(?:my\s+)?face\b[^.!?;]{0,30}\b(?:weak|paralyzed|drooping|droopy)\b",
+    "E_83": r"\bfacial\s+muscles?\b[^.!?;]{0,35}\bweak\b|\bmuscles?\s+around\s+(?:my\s+|both\s+)?eyes?\b[^.!?;]{0,25}\bweak\b",
+    "E_90": r"\b(?:weakness\b[^.!?;]{0,30}\b(?:worse|worsens?|grows\s+worse|increases?)\b[^.!?;]{0,25}\b(?:fatigue|tiredness|exhaustion|stress))\b",
+    "E_88": r"\btoo\s+(?:tired|exhausted)\s+to\s+(?:do\s+(?:my\s+)?usual\s+activities|leave\s+bed|climb\s+out\s+of\s+bed)\b",
+    "E_65": r"\b(?:solid\s+)?food\b[^.!?;]{0,20}\b(?:gets?\s+)?(?:stuck|blocked|lodged)\b[^.!?;]{0,30}\b(?:swallow(?:ing)?|throat)\b",
+    "E_63": r"\b(?:words?|speech)\b[^.!?;]{0,25}\bslurred\b",
+    "E_52": r"\b(?:seeing|perceiving)\s+(?:two|double|overlapping)\s+(?:(?:two|double|overlapping)\s+)?images?\b",
+    "E_38": r"\b(?:pain|soreness|aching(?:\s+discomfort)?|discomfort|weakness)\b[^.!?;]{0,30}\b(?:my\s+(?:lower\s+|upper\s+)?)?jaw\b",
+    "E_172": r"\beyelids?\b[^.!?;]{0,35}\b(?:(?:heavy\s+and\s+)?droop(?:y|ing|s)?)\b",
+    "E_103": r"\bloss\s+of\s+(?:the\s+|my\s+)?sense\s+of\s+smell\b",
+    "E_180": r"\b(?:unable|cannot)\s+to\s+steer\b[^.!?;]{0,20}\b(?:eyes?|gaze|direction)\b",
+    "E_178": r"\b(?:(?:spontaneous|easy)\s+(?:dark\s+)?bruis(?:es|ing)|unusual\s+(?:[a-z]+\s+){0,2}(?:bleeding|bruis(?:es|ing)|nosebleeds?))\b",
+    "E_92": r"\b(?:flushed\s+)?red\s+cheeks?\b|\bflushed\s+red\s+cheeks?\b|\bcheeks?\b[^.!?;]{0,25}\b(?:red|flushed)\b",
+    "E_221": r"\b(?:pain|soreness|ache)\b[^.!?;]{0,35}\b(?:worse|worsens?|spikes?|flares?)\b[^.!?;]{0,35}\b(?:lifting|straining|coughing)\b",
+    "E_67": r"\b(?:wak(?:e|es|ing)|woke)\s+up\b[^.!?;]{0,40}\b(?:choking|gasping(?:\s+(?:desperately\s+)?for\s+(?:air|breath))?)\b[^.!?;]{0,40}\b(?:at\s+night|at\s+midnight|middle\s+of\s+the\s+night|around\s+\d+\s*am|nocturnal)\b",
+    "E_111": r"\b(?:felt|feel(?:ing)?)\s+like\s+(?:i\s+(?:was|am)\s+)?(?:about\s+to\s+)?(?:die|dying)\b",
+    "E_23": r"\bsleep\s+apnea(?:\s+(?:episodes?|pauses?))?\b",
+    "E_112": r"\b(?:whistling\s+)?wheez(?:e|ing)\b[^.!?;]{0,35}\b(?:right\s+)?after\s+(?:hard\s+|strong\s+)?cough(?:ing)?(?:\s+(?:spells?|fits?))?\b",
+    "E_164": r"\bheartbeat\b[^.!?;]{0,35}\b(?:disorganized|chaotic|erratic|irregular)\b",
+    "E_14": r"\b(?:chest|resting\s+chest)\s+(?:pain|ache|pressure|discomfort)\b[^.!?;]{0,42}\b(?:at\s+rest|lying\s+(?:completely\s+)?(?:still|motionless)|while\s+resting)\b",
+    "E_194": r"\bhigh[\s-]pitched\s+(?:squeaking\s+)?(?:inhalation\s+|inspiratory\s+|whistling\s+)?(?:sound|noise)\b[^.!?;]{0,25}\bbreath(?:ing|e)\s+in\b",
+    "E_8": r"\bdialysis\b",
+    # Antecedents compositional extensions
+    "E_41": r"\b(?:housemates?|roommates?|coworkers?|colleagues?|relatives?|someone)\b[^.!?;]{0,55}\b(?:(?:similar|identical)\s+(?:symptoms|illness)|same\s+(?:symptoms|illness))\b",
+    "E_167": r"\bexpecting\s+(?:my\s+|a\s+|our\s+)?(?:(?:first|second|third|\d+\w*)\s+)?(?:baby|child)\b|\bgestation\s+week\b",
+    "E_115": r"\bunprotected\s+(?:sex|sexual\s+encounters?|intercourse)\s+(?:with|across)\s+(?:more\s+than\s+one|multiple|two|three|four|several|[2-9]|\d+)\s+(?:new\s+)?partners?\b",
+    "E_25": r"\b(?:family(?:\s+members?)?|relatives?)\b[^.!?;]{0,35}\bcluster\s+headaches?\b",
+    "E_226": r"\b(?:more\s+)?prone(?:\s+than\s+peers)?\b[^.!?;]{0,30}\b(?:seasonal\s+|common\s+)?allergies\b",
+    "E_62": r"\bstimulant\s+(?:drugs?|medications?)\b",
+    "E_116": r"\b(?:had|caught)\s+a\s+(?:[a-z]+\s+){0,2}cold\b[^.!?;]{0,30}\b(?:[0-9]+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen)\s+(?:days?|nights?)\b",
+    "E_48": r"\bshar(?:e|ing)\s+(?:one|a)\s+(?:house|home|apartment)\b[^.!?;]{0,30}\b(?:four|five|six|seven|eight|nine|ten|[4-9]|\d{2})\s+(?:people|relatives|family\s+members|roommates)\b",
+    "E_227": r"\bimmune\s+system\b[^.!?;]{0,20}\bsuppressed\b",
+    "E_61": r"\bintravenous\s+(?:[a-z]+\s+)?drugs?\b",
+    "E_143": r"\b(?:jog|swim|run|exercise|workout)\b[^.!?;]{0,35}\b(?:4|four|five|5|6|six|seven|7)\s+(?:days|times|mornings?)\s+(?:(?:a|every)\s+week|weekly)\b",
+    "E_160": r"\b(?:born|arrived)\s+(?:[a-z0-9]+\s+weeks?\s+)?(?:premature(?:ly)?|early)\b|\bpremature\s+(?:\d+|two|three|four|five|six|several)\s+weeks\s+before\b",
+    "E_28": r"\bmyasthenia\s+gravis\b[^.!?;]{0,35}\b(?:family|mother|father|relatives?)\b",
+    "E_40": r"\b(?:beside|with|near|around|close\s+to)\s+(?:an?\s+)?(?:acquaintance|friend|relative|coworker|someone)\b[^.!?;]{0,40}\b(?:pertussis|whooping\s+cough)\b",
+    "E_209": r"\b(?:vaccinations?|immunizations?|vaccines?)\b[^.!?;]{0,25}\b(?:up\s+to\s+date|current)\b",
+    "E_35": r"\bdrink(?:ing)?\s+(?:[a-z]+\s+){0,3}(?:coffee|tea)(?:\s+or\s+(?:[a-z]+\s+){0,2}(?:coffee|tea))?\s+(?:every\s+morning|daily|regularly)\b",
+    "E_17": r"\b(?:asian|south\s+asian|east\s+asian)\s+(?:descent|heritage|origin|ancestry)\b",
+    "E_11": r"\b(?:breastfed|nursed)\b[^.!?;]{0,35}\b(?:more\s+than|over|past)\s+(?:9|nine|1[0-9]|2[0-9]|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+months\b",
+    "E_158": r"\bhormon(?:al|e)\s+(?:dysfunction|disorder)(?:\s+disorder)?\b",
+    "E_222": r"\bsecondhand\s+(?:cigarette\s+)?smoke\b",
+    "E_137": r"\blymph\s+node\s+(?:removal(?:\s+dissection)?|dissection)\b",
+    "E_29": r"\b(?:family|relatives?|parents?|siblings?)\b[^.!?;]{0,35}\bpsychiatric\s+(?:illness(?:es)?|disorders?)\b|\b(?:psychiatric|mental)\s+(?:illness(?:es)?|disorders?)\b[^.!?;]{0,35}\b(?:family|relatives?|parents?|siblings?)\b",
+    "E_73": r"\bcontact\b[^.!?;]{0,35}\b(?:anyone|someone|person)\s+infected\s+with\s+ebola\b",
+    "E_101": r"\b(?:hospitalized|hospital\s+admission|admitted(?:\s+to\s+(?:the\s+)?hospital(?:\s+ward)?)?)\b[^.!?;]{0,45}\bfor\s+(?:an?\s+)?(?:acute\s+|severe\s+)?asthma(?:\s+(?:attack|attacks|flare|flares|exacerbation|exacerbations))?\b",
+    "E_119": r"\bchronic\s+(?:recurring\s+)?sinusitis\b",
+    "E_120": r"\bpolyps?\s+(?:in|inside)\s+(?:my\s+|the\s+|both\s+)?(?:nose|nostrils?)\b",
+    "E_5": r"\bfluid\s+(?:accumulation|buildup)?\s*(?:in|around)\s+(?:my\s+|the\s+)?lungs?\b",
+    "E_224": r"\blung\s+cancer\b[^.!?;]{0,35}\b(?:family|parents?|mothers?|fathers?|grandmothers?|grandfathers?|siblings?|uncles?|aunts?)\b",
+}
+
+merged_wording = dict(existing_wording)
+for eid, wpat in compositional_wording.items():
+    if eid in merged_wording:
+        merged_wording[eid] = merged_wording[eid] + "|" + wpat
+    else:
+        merged_wording[eid] = wpat
+
 # Verify coverage
 missing_active = [eid for eid in items if eid not in quarantined_ids and eid not in all_anchors]
 print(f"Total mapped anchors: {len(all_anchors)}")
@@ -406,7 +483,7 @@ ts_lines.append("// Bounded lexical/grammar variants. Match original source dire
 ts_lines.append("// must never replace user text, move offsets or discard polarity/context words.")
 ts_lines.append("const wording: Record<string,RegExp> = {")
 
-for eid, wpat in sorted(existing_wording.items()):
+for eid, wpat in sorted(merged_wording.items()):
     ts_lines.append(f"  {eid}: /{wpat}/i,")
 
 ts_lines.append("};")
