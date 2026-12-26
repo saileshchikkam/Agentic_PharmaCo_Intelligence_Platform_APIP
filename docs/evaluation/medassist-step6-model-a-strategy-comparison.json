@@ -1,0 +1,77 @@
+{
+  "sampled_cases": 120,
+  "results": [
+    {
+      "strategy": "topical_candidates_v2",
+      "macro_recall@5": 0.1755,
+      "macro_recall@8": 0.2417,
+      "useful_yield@8": 0.3875,
+      "distinct_questions_used": 118,
+      "conditional_children_asked": 234,
+      "repeats": 0,
+      "quarantined_leaks": 0,
+      "ineligible_leaks": 0,
+      "median_ms": 6.97
+    },
+    {
+      "strategy": "unconstrained_eligible",
+      "macro_recall@5": 0.2938,
+      "macro_recall@8": 0.3984,
+      "useful_yield@8": 0.6781,
+      "distinct_questions_used": 90,
+      "conditional_children_asked": 459,
+      "repeats": 0,
+      "quarantined_leaks": 0,
+      "ineligible_leaks": 0,
+      "median_ms": 26.11
+    },
+    {
+      "strategy": "hybrid_2topical_6global",
+      "macro_recall@5": 0.2521,
+      "macro_recall@8": 0.4013,
+      "useful_yield@8": 0.6677,
+      "distinct_questions_used": 96,
+      "conditional_children_asked": 454,
+      "repeats": 0,
+      "quarantined_leaks": 0,
+      "ineligible_leaks": 0,
+      "median_ms": 23.86
+    },
+    {
+      "strategy": "soft_boost_0.25_global",
+      "macro_recall@5": 0.2923,
+      "macro_recall@8": 0.3952,
+      "useful_yield@8": 0.674,
+      "distinct_questions_used": 93,
+      "conditional_children_asked": 458,
+      "repeats": 0,
+      "quarantined_leaks": 0,
+      "ineligible_leaks": 0,
+      "median_ms": 23.59
+    },
+    {
+      "strategy": "soft_boost_0.50_global",
+      "macro_recall@5": 0.294,
+      "macro_recall@8": 0.4063,
+      "useful_yield@8": 0.6771,
+      "distinct_questions_used": 97,
+      "conditional_children_asked": 457,
+      "repeats": 0,
+      "quarantined_leaks": 0,
+      "ineligible_leaks": 0,
+      "median_ms": 29.75
+    },
+    {
+      "strategy": "soft_boost_neg_child_cap",
+      "macro_recall@5": 0.2938,
+      "macro_recall@8": 0.3984,
+      "useful_yield@8": 0.6781,
+      "distinct_questions_used": 90,
+      "conditional_children_asked": 459,
+      "repeats": 0,
+      "quarantined_leaks": 0,
+      "ineligible_leaks": 0,
+      "median_ms": 31.3
+    }
+  ]
+}

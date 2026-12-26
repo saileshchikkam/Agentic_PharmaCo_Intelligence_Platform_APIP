@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { M3Button, M3Checkbox, M3TextField } from '../../components/material/core';
 import { type Answer, type Context, type DemoResult, type Scalar } from '../model-a-research/contracts';
 import { readNaturalVocabulary, readNaturalResult, readProposal, proposalAddsInformation, evidenceLabel, questionText, finalSummary, type NaturalVocabulary, type NaturalRequest, type Proposal } from './natural';
@@ -7,13 +7,29 @@ import { understand, constrainContext, questionCompatibility, reportedDetails, t
 import { SubmissionLedger, friendlyError, readErrorCategory, retryAfterMs, transient, type ErrorCategory } from './reliability';
 import { ClarificationTracker, type FailureKind } from './clarification';
 import { parseQuickReply } from './replies';
-import { evaluateStatement, type SafetyDecision } from '../medassist-safety/safety';
-import HospitalNavigation from '../medassist-safety/HospitalNavigation';
-import { welcome, readFictionalAge, readSourceSex, contextUnknown, requestsNavigation, assessmentStatus, clarifyWording, clarifyPain } from './presentation';
+import { evaluateStatement, resolveSafetyClarification, type SafetyDecision } from '../medassist-safety/safety';
+import { welcome, readFictionalAge, readSourceSex, contextUnknown, requestsNavigation, clarifyWording, clarifyPain } from './presentation';
 import { runScriptedInterview, scriptedVocabulary } from './scripted';
 import { reviewProposal, type PendingProposal } from './pending-proposal';
 import { contextUpdates, holdPending, currentEvidence, reconcilePendingUpdates, acceptedUpdateBlocked, canConfirmPending, updateNotice, type ContextUpdate } from './evidence-state';
 import { captureOpenMentions, openMentionExport, reconcileOpenMentions, type OpenMentionRecord } from './open-symptom';
+import { SEVERITY_OPTIONS, type SeverityLevel } from '../medassist-severity/severity-contracts';
+import { parseNaturalSeverity } from '../medassist-severity/severity-understanding';
+import { evaluateHybridUrgency } from '../medassist-severity/urgency-engine';
+import { evaluatePrecautionsAndSpecialty } from '../medassist-precautions';
+import { generateSimplifiedPrecautions } from '../medassist-precautions/simplified-precautions';
+import { generateSessionPdf } from './pdf-export';
+import { generatePrecautionsPdf, sanitizeSymptomForPatientPdf } from './PrecautionsPdfGenerator';
+import { EmergencyAssistanceDialog } from './EmergencyAssistanceDialog';
+import { HospitalDiscoveryDialog } from './HospitalDiscoveryDialog';
+import { PrecautionsDialog } from './PrecautionsDialog';
+import { SeverityAssessmentPanel } from './SeverityAssessmentPanel';
+import { SessionCompletionAction } from './SessionCompletionAction';
+import {
+  createInitialSessionDialogsState,
+  sessionDialogsReducer,
+  shouldAutoOpenAssistanceOnCompletion,
+} from './session-dialogs-state';
 import './conversation.css';
 const api = '/api/research/model-a';
 type Message = {
@@ -30,8 +46,9 @@ const openMentionStatusText: Record<OpenMentionRecord['status'], string> = {
     other_person: 'Description about another person',
     hypothetical: 'Hypothetical or non-current description',
 };
+
 export default function MedAssistConversation() {
-    const [scripted, setScripted] = useState(true);
+    const [scripted, setScripted] = useState(false);
     return <Conversation key={String(scripted)} scripted={scripted} switchMode={() => setScripted(value => !value)}/>;
 }
 
@@ -39,9 +56,16 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
     const [vocabulary, setVocabulary] = useState<NaturalVocabulary | null>(scripted ? scriptedVocabulary : null);
     const [readinessError, setReadinessError] = useState('');
     const [retryAvailability, setRetryAvailability] = useState(0), [description, setDescription] = useState('');
-    const [contextStep, setContextStep] = useState<'age' | 'sex' | null>(null), [fictionalAge, setFictionalAge] = useState<number | null>(null);
-    const [contextUnavailable, setContextUnavailable] = useState(false), [showNavigation, setShowNavigation] = useState(false), [session, setSession] = useState(0);
-    const [assessmentOpen, setAssessmentOpen] = useState(() => window.matchMedia('(min-width:1000px)').matches);
+    const [contextStep, setContextStep] = useState<'age' | 'sex' | 'severity' | null>(null), [fictionalAge, setFictionalAge] = useState<number | null>(null);
+    const [sourceSex, setSourceSex] = useState<'M' | 'F' | null>(null);
+    const [patientSeverity, setPatientSeverity] = useState<SeverityLevel | null>(null);
+    const [symptomSeverities, setSymptomSeverities] = useState<Record<string, SeverityLevel>>({});
+    const [contextUnavailable, setContextUnavailable] = useState(false), [session, setSession] = useState(0);
+    const [dialogsState, dispatchDialog] = useReducer(
+        sessionDialogsReducer,
+        undefined,
+        createInitialSessionDialogsState,
+    );
     const [languageRetry, setLanguageRetry] = useState<string | null>(null), [candidate, setCandidate] = useState<PendingProposal | null>(null);
     const candidateObservations = candidate?.sources.flatMap(source => source.proposal.observations) ?? [];
     const candidateUnmapped = candidate?.sources.flatMap(source => source.proposal.unmapped) ?? [];
@@ -59,7 +83,7 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
         label: string;
     } | null>(null);
     const [localLanguage, setLocalLanguage] = useState<ReturnType<typeof readLanguageStatus>>(null);
-    const [emergency, setEmergency] = useState<SafetyDecision | null>(null), [navigationSession, setNavigationSession] = useState(0);
+    const [emergency, setEmergency] = useState<SafetyDecision | null>(null), [safetyClarification, setSafetyClarification] = useState<SafetyDecision | null>(null);
     const submissions = useRef(new SubmissionLedger()), confirmedCandidate = useRef<PendingProposal | null>(null);
     const [understandingRecords, setUnderstandingRecords] = useState<{request_id:string;text:string;question_id:string|null;annotations:Annotation[];details:ReturnType<typeof reportedDetails>;compatibility:string;confirmed:boolean;confirmed_evidence_ids?:string[];extraction_method?:string}[]>([]);
     const questionClarifications=useRef(new Map<string,number>());
@@ -67,10 +91,15 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
     const retryAt = useRef(0), invalidAttempts = useRef(new Map<string, number>());
     const clarification = useRef(new ClarificationTracker());
     const safetyLatch = useRef(false), abort = useRef<AbortController | null>(null), generation = useRef(0), inFlight = useRef(false);
-    const timeline = useRef<HTMLOListElement>(null), end = useRef<HTMLDivElement>(null), followLatest = useRef(true), questionHeading = useRef<HTMLHeadingElement>(null);
+    const timeline = useRef<HTMLOListElement>(null), end = useRef<HTMLLIElement>(null), followLatest = useRef(true), questionHeading = useRef<HTMLHeadingElement>(null);
+    const isNearBottomRef = useRef(true);
+    const handleMessagesScroll = () => {
+        const el = timeline.current;
+        if (!el) return;
+        isNearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight <= 100;
+    };
     const say = (text: string) => setMessages(c => [...c, { role: 'MedAssist', text }]);
     const name = evidenceLabel;
-    useEffect(() => { const q = window.matchMedia('(min-width:1000px)'), f = () => setAssessmentOpen(q.matches); q.addEventListener('change', f); return () => q.removeEventListener('change', f); }, []);
     useEffect(() => { const f = () => { followLatest.current = document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 200; }; window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
     useEffect(() => {
         if (scripted) return;
@@ -100,39 +129,71 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
     useEffect(() => () => { generation.current++; abort.current?.abort(); }, []);
     useEffect(() => { if (result || candidate)
         questionHeading.current?.focus({ preventScroll: true }); }, [result, candidate]);
-    useEffect(() => { if (emergency)
-        questionHeading.current?.focus(); }, [emergency]);
+    useEffect(() => { if (emergency || safetyClarification)
+        questionHeading.current?.focus(); }, [emergency, safetyClarification]);
     useEffect(() => {
-        const marker=end.current, log=timeline.current;
-        if(!marker||!log)return;
-        const reveal=()=>{if(!followLatest.current)return;const composer=marker.nextElementSibling;
-            marker.style.scrollMarginBottom=`${(composer?.getBoundingClientRect().height??0)+16}px`;
-            marker.scrollIntoView({block:'nearest',behavior:'instant'});};
-        reveal();const resize=new ResizeObserver(reveal);resize.observe(log);
-        if(marker.nextElementSibling)resize.observe(marker.nextElementSibling);
-        return()=>resize.disconnect();
-    }, [messages, candidate, result, error, busy, contextStep, showNavigation]);
-    function restart() { keepChanges([]); setUnderstandingRecords([]); questionClarifications.current.clear(); submissions.current.reset(); localSubmissions.current.clear(); confirmedCandidate.current = null; retryAt.current = 0; invalidAttempts.current.clear(); clarification.current.reset(); generation.current++; abort.current?.abort(); inFlight.current = false; safetyLatch.current = false; followLatest.current = true; setSession(v => v + 1); setNavigationSession(v => v + 1); setContextStep(null); setFictionalAge(null); setContextUnavailable(false); setShowNavigation(false); setLanguageRetry(null); setEmergency(null); setRequest(null); setResult(null); setCandidate(null); setDescription(''); setMessages(greeting); setSelected([]); setBusy(false); setError(''); setPendingRetry(null); setQueued([]); setUnmapped([]); setOpenMentions([]); setNarratives([]); setCount(0); setConfirmedProposals([]); }
+        const log = timeline.current;
+        if (!log) return;
+        if (isNearBottomRef.current) {
+            log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
+        }
+    }, [messages, candidate, result, error, busy, contextStep, safetyClarification]);
+    function restart() { keepChanges([]); setUnderstandingRecords([]); questionClarifications.current.clear(); submissions.current.reset(); localSubmissions.current.clear(); confirmedCandidate.current = null; retryAt.current = 0; invalidAttempts.current.clear(); clarification.current.reset(); generation.current++; abort.current?.abort(); inFlight.current = false; safetyLatch.current = false; followLatest.current = true; isNearBottomRef.current = true; if (timeline.current) timeline.current.scrollTop = 0; setSession(v => v + 1); dispatchDialog({ type: 'RESET' }); setContextStep(null); setFictionalAge(null); setSourceSex(null); setPatientSeverity(null); setSymptomSeverities({}); setContextUnavailable(false); setLanguageRetry(null); setEmergency(null); setSafetyClarification(null); setRequest(null); setResult(null); setCandidate(null); setDescription(''); setMessages(greeting); setSelected([]); setBusy(false); setError(''); setPendingRetry(null); setQueued([]); setUnmapped([]); setOpenMentions([]); setNarratives([]); setCount(0); setConfirmedProposals([]); }
     function escalate(text: string) { const d = evaluateStatement(text); if (d.status !== 'escalate')
         return false; if (safetyLatch.current)
-        return true; safetyLatch.current = true; generation.current++; abort.current?.abort(); inFlight.current = false; setEmergency(d); setBusy(false); setError(''); setCandidate(null); setPendingRetry(null); setSelected([]); setDescription(''); setLanguageRetry(null); setContextStep(null); setMessages(c => [...c, { role: 'You', text }, { role: 'MedAssist', text: d.guidance! }]); return true; }
+        return true; safetyLatch.current = true; generation.current++; abort.current?.abort(); inFlight.current = false; setSafetyClarification(null); setEmergency(d); setBusy(false); setError(''); setCandidate(null); setPendingRetry(null); setSelected([]); setDescription(''); setLanguageRetry(null); setContextStep(null); setMessages(c => [...c, { role: 'You', text }, { role: 'MedAssist', text: d.guidance! }]); return true; }
+    function handleSafetyClarification(answerChoice: 'current' | 'non_current' | 'unsure', replyLabel: string) {
+        if (!safetyClarification || safetyLatch.current) return;
+        const resolved = resolveSafetyClarification(safetyClarification, answerChoice);
+        if (resolved.status === 'escalate') {
+            safetyLatch.current = true;
+            generation.current++;
+            abort.current?.abort();
+            inFlight.current = false;
+            setSafetyClarification(null);
+            setEmergency(resolved);
+            setBusy(false);
+            setError('');
+            setCandidate(null);
+            setPendingRetry(null);
+            setSelected([]);
+            setDescription('');
+            setLanguageRetry(null);
+            setContextStep(null);
+            setMessages(c => [...c, { role: 'You', text: replyLabel }, { role: 'MedAssist', text: resolved.guidance! }]);
+            return;
+        }
+        setSafetyClarification(null);
+        setDescription('');
+        setError('');
+        setMessages(c => [...c, { role: 'You', text: replyLabel }, { role: 'MedAssist', text: 'Thank you for clarifying. That statement was not recorded as a current emergency or symptom. You can describe any current fictional symptoms in your own words.' }]);
+    }
     async function describe(event?: React.FormEvent, retryText?: string) {
         event?.preventDefault();
         const text = (retryText ?? description).trim();
         followLatest.current = true;
-        if (escalate(text) || safetyLatch.current || inFlight.current || busy || pendingRetry || candidate?.alternative || !text)
+        isNearBottomRef.current = true;
+        if (escalate(text) || safetyLatch.current || safetyClarification || inFlight.current || busy || pendingRetry || candidate?.alternative || !text)
             return;
+        const safetyDecision = evaluateStatement(text);
+        if (safetyDecision.status === 'clarify') {
+            setSafetyClarification(safetyDecision);
+            setDescription('');
+            setError('');
+            setMessages(c => [...c, { role: 'You', text }, { role: 'MedAssist', text: safetyDecision.guidance! }]);
+            return;
+        }
         if (requestsNavigation(text)) {
             const key = 'navigation:' + text;
             if (localSubmissions.current.has(key)) return;
             localSubmissions.current.add(key);
-            setShowNavigation(true);
-            setMessages(c => [...c, { role: 'You', text }, { role: 'MedAssist', text: 'Choose a location-only Maps search below. I cannot verify a facility’s suitability or availability. Your symptoms are not sent to Maps.' }]);
+            dispatchDialog({ type: 'OPEN_HOSPITALS', at: new Date().toISOString() });
+            setMessages(c => [...c, { role: 'You', text }, { role: 'MedAssist', text: 'Opened nearby healthcare facility search. Your symptoms and conversation are never sent to external mapping services.' }]);
             setDescription('');
             return;
         }
-        if (scripted && acceptedUpdateBlocked(changesRef.current)) { say(updateNotice(changesRef.current)!);setDescription('');return; }
-        const hasContextChange = scripted && vocabulary && contextUpdates(text,'probe',vocabulary,candidate,acceptedAnswers()).length > 0;
+        if (acceptedUpdateBlocked(changesRef.current)) { say(updateNotice(changesRef.current)!);setDescription('');return; }
+        const hasContextChange = !!vocabulary && contextUpdates(text,'probe',vocabulary,candidate,acceptedAnswers()).length > 0;
         if (contextStep && !hasContextChange) {
             collectContext(text);
             return;
@@ -169,8 +230,15 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
             setUnderstandingRecords(old=>[...old,{request_id:submission.id,text,question_id:pendingQuestion?.evidence_id??null,annotations:analysis.annotations,details:reportedDetails(text),compatibility:analysis.compatibility.status,confirmed:false}]);
             const captured = captureOpenMentions({ text, requestId: submission.id, turn: narratives.length + 1, unmapped: analysis.proposal.unmapped });
             if (captured.length) setOpenMentions(existing => reconcileOpenMentions(existing, captured));
+            const parsedSev = parseNaturalSeverity(text);
+            if (parsedSev.overall && !parsedSev.is_other_person) {
+                setPatientSeverity(current => current ?? parsedSev.overall);
+                if (Object.keys(parsedSev.symptom_severities).length) {
+                    setSymptomSeverities(existing => ({ ...existing, ...parsedSev.symptom_severities }));
+                }
+            }
         }
-        if (scripted) {
+        if (vocabulary) {
             const changes=contextUpdates(text,submission.id,vocabulary,candidate,acceptedAnswers());
             if(changes.length){
                 const next=[...changesRef.current,...changes];
@@ -180,7 +248,13 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
                 say(updateNotice(next)!);
                 if(acceptedUpdateBlocked(next)){
                     if(request)setRequest({...request,stop:'unresolved_contradiction'});
-                    setResult(previous=>previous&&'scriptedEvidence' in previous?{...previous,selection:{...previous.selection,status:'abstained',question:null,reason:'unresolved_contradiction'}}:previous);
+                    setResult(previous => {
+                        if (!previous) return previous;
+                        if ('scriptedEvidence' in previous) {
+                            return { ...previous, selection: { ...previous.selection, status: 'abstained', question: null, reason: 'unresolved_contradiction' } };
+                        }
+                        return { ...previous, selection: { ...previous.selection, status: 'abstained', question: null, reason: 'unresolved_contradiction' } };
+                    });
                     submissions.current.finish(key,true,submission.id);
                     return;
                 }
@@ -315,7 +389,7 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
             setDescription('');
             const { question, reason } = update.selection;
             const evidence = 'scriptedEvidence' in update ? update.scriptedEvidence : update.handoff;
-            setMessages(old => [...old, { role: 'You', text: label }, { role: 'MedAssist', text: question ? questionText(question) : finalSummary(reason, evidence && scripted ? currentEvidence(evidence,changesRef.current) : evidence, unmapped, scripted ? new Set(changesRef.current.filter(c=>c.status==='unresolved').map(c=>c.evidence_id)).size : 0) }]);
+            setMessages(old => [...old, { role: 'You', text: label }, { role: 'MedAssist', text: question ? questionText(question) : finalSummary(reason, evidence ? currentEvidence(evidence,changesRef.current) : evidence, unmapped, new Set(changesRef.current.filter(c=>c.status==='unresolved').map(c=>c.evidence_id)).size) }]);
         }
         catch (error) {
             if (version === generation.current) {
@@ -337,6 +411,7 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
         if (!canConfirmPending(candidate,changesRef.current) || !candidate || confirmedCandidate.current === candidate || inFlight.current || busy || pendingRetry || safetyLatch.current)
             return;
         followLatest.current = true;
+        isNearBottomRef.current = true;
         confirmedCandidate.current = candidate;
         keepChanges(reconcilePendingUpdates(changesRef.current,candidate.sources));
         const acceptedIds = new Set(candidate.sources.map(source => source.requestId));
@@ -387,6 +462,8 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
         say('How old is this fictional person, in years? Please use fictional details only. I will not guess missing information.');
     }
     function collectContext(text: string) {
+        followLatest.current = true;
+        isNearBottomRef.current = true;
         if (safetyLatch.current || busy || pendingRetry)
             return;
         const key = 'context:' + contextStep + ':' + text;
@@ -413,13 +490,43 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
             setMessages(c => [...c, { role: 'You', text }, { role: 'MedAssist', text: 'For this limited fictional example, select female (F) or male (M). This does not determine gender. If neither entry can be provided, choose Not sure; I will not substitute one.' }]);
             return;
         }
-        const sex = readSourceSex(text);
-        if (!sex || fictionalAge === null) {
-            setError('Please choose F, M or Not sure.');
+        if (contextStep === 'sex') {
+            const sex = readSourceSex(text);
+            if (!sex || fictionalAge === null) {
+                setError('Please choose F, M or Not sure.');
+                return;
+            }
+            localSubmissions.current.add(key);
+            setSourceSex(sex);
+            setContextStep('severity');
+            setDescription('');
+            setError('');
+            setMessages(c => [...c, { role: 'You', text }, { role: 'MedAssist', text: 'How uncomfortable are your symptoms right now? You can select an option below or describe your symptoms in your own words.' }]);
             return;
         }
-        localSubmissions.current.add(key);
-        begin({ age: fictionalAge, source_sex: sex }, text);
+        if (contextStep === 'severity') {
+            const parsed = parseNaturalSeverity(text);
+            if (!parsed.overall && !contextUnknown(text)) {
+                setError('Please choose a discomfort level (Low, Medium, High, Extreme, Not sure) or describe it in your own words.');
+                return;
+            }
+            const chosen = parsed.overall ?? 'not_sure';
+            localSubmissions.current.add(key);
+            setPatientSeverity(chosen);
+            if (Object.keys(parsed.symptom_severities).length) {
+                setSymptomSeverities(existing => ({ ...existing, ...parsed.symptom_severities }));
+            }
+            setContextStep(null);
+            setDescription('');
+            setError('');
+            const opt = SEVERITY_OPTIONS.find(o => o.value === chosen);
+            const labelText = opt ? `${opt.label}: ${opt.description}` : text;
+            setMessages(c => [...c, { role: 'You', text: labelText }]);
+            if (fictionalAge !== null && sourceSex !== null) {
+                begin({ age: fictionalAge, source_sex: sourceSex }, 'Severity: ' + chosen);
+            }
+            return;
+        }
     }
     function begin(context: Context, label: string) { const initial = queued.find(a => a.state === 'confirmed' && a.value === true && vocabulary?.items.find(d => d.evidence_id === a.evidence_id)?.initial_allowed); if (initial)
         void send({ schema_version: 'medassist.natural-request.v1', fictional_only: true, context, initial, initial_disclosures: queued.filter(a => a.evidence_id !== initial.evidence_id), turns: [], stop: null }, label); }
@@ -437,7 +544,8 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
             }
         }
         followLatest.current=true;
-        if(scripted&&state!=='contradiction')keepChanges(reconcilePendingUpdates(changesRef.current,[{
+        isNearBottomRef.current=true;
+        if(state!=='contradiction')keepChanges(reconcilePendingUpdates(changesRef.current,[{
             requestId:'confirmed-turn:'+request.turns.length,
             proposal:{schema_version:'medassist.natural-extraction.v1',observations:[{evidence_id:q.evidence_id,state,value,quote:label}],unmapped:[],instruction_attempt:false},
         }]));
@@ -453,26 +561,87 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
     const optionLabel=(value:Scalar)=>vocabulary?.items.find(d=>d.evidence_id===result?.selection.question?.evidence_id)?.value_labels?.[String(value)]??displayValue(value);
     const question = result?.selection.question, finished = result?.selection.status === 'abstained';
     const acceptedEvidence = result && ('scriptedEvidence' in result ? result.scriptedEvidence : result.handoff);
-    const evidence = acceptedEvidence && scripted ? currentEvidence(acceptedEvidence,contextChanges) : acceptedEvidence;
-    const contextNotice = scripted ? updateNotice(contextChanges) : null;
-    const status = scripted ? 'Not assessed' : assessmentStatus({ started: !!request || !!contextStep, finished: !!finished, unavailable: contextUnavailable });
+    const evidence = acceptedEvidence ? currentEvidence(acceptedEvidence,contextChanges) : acceptedEvidence;
+    const contextNotice = updateNotice(contextChanges);
+    const heldEvidenceIds = new Set(contextChanges.filter(c => c.status === 'unresolved').map(c => c.evidence_id));
+    const confirmedEvidenceIds = acceptedAnswers().filter(a => a.state === 'confirmed' && a.value === true && !heldEvidenceIds.has(a.evidence_id)).map(a => a.evidence_id);
+    const urgencyAssessment = evaluateHybridUrgency({
+        confirmedSymptoms: confirmedEvidenceIds,
+        selfReportedSeverity: patientSeverity,
+        symptomSeverities,
+        age: fictionalAge,
+        sourceSex: sourceSex ?? undefined,
+        emergencyDetected: !!emergency,
+        emergencyTrigger: emergency?.guidance ?? undefined,
+        contradictionsPresent: acceptedAnswers().some(a => a.state === 'contradiction'),
+    });
+    const precautionGuidance = evaluatePrecautionsAndSpecialty(urgencyAssessment, {
+        age: fictionalAge,
+        isPregnant: false,
+    });
+    const showPrecautions = finished || !!emergency || !!urgencyAssessment.emergency_override;
+    const emergencyOverrideActive = !!emergency || !!urgencyAssessment.emergency_override || urgencyAssessment.assessed_urgency === 'extreme';
+    const simplifiedPrecautions = showPrecautions
+        ? generateSimplifiedPrecautions(urgencyAssessment, precautionGuidance, { age: fictionalAge })
+        : [];
+    const humanConfirmedSymptoms = confirmedEvidenceIds.map(id => sanitizeSymptomForPatientPdf(name(id))).filter(Boolean);
+
+    useEffect(() => {
+        if (!emergencyOverrideActive) return;
+        const triggerKey = `${session}:em:${emergency ? (emergency.matched_rule_ids.join(',') || emergency.guidance || 'safety') : (urgencyAssessment.emergency_trigger ?? urgencyAssessment.assessed_urgency ?? 'extreme')}`;
+        safetyLatch.current = true;
+        generation.current++;
+        abort.current?.abort();
+        inFlight.current = false;
+        setBusy(false);
+        dispatchDialog({
+            type: 'AUTO_OPEN_EMERGENCY',
+            key: triggerKey,
+            context: 'extreme',
+            at: new Date().toISOString(),
+        });
+    }, [emergencyOverrideActive, emergency, urgencyAssessment.emergency_trigger, urgencyAssessment.assessed_urgency, session]);
+
+    useEffect(() => {
+        const autoContext = shouldAutoOpenAssistanceOnCompletion(
+            urgencyAssessment.assessed_urgency ?? 'unable_to_assess',
+            !!finished,
+            emergencyOverrideActive,
+        );
+        if (!autoContext) return;
+        const completionKey = `${session}:done:${autoContext}:${confirmedEvidenceIds.join(',')}`;
+        dispatchDialog({
+            type: 'AUTO_OPEN_COMPLETION_ASSISTANCE',
+            key: completionKey,
+            context: autoContext,
+            at: new Date().toISOString(),
+        });
+    }, [finished, emergencyOverrideActive, urgencyAssessment.assessed_urgency, session, confirmedEvidenceIds]);
+
     const exportEvidence = () => {
         if (!evidence) return;
         const url = URL.createObjectURL(new Blob([JSON.stringify({
             schema_version: scripted ? 'medassist.scripted-conversation-export.v1' : 'medassist.conversation-export.v2',
             understanding_version:'medassist.understanding.v1', understanding_records:understandingRecords,
             question_clarifications:[...questionClarifications.current].map(([question_id,attempts])=>({question_id,attempts})),
-            evidence, ...(scripted?{
+            evidence, ...(contextChanges.length || scripted ? {
                 evidence_state_version:'medassist.evidence-state.v1',
                 accepted_evidence_history:acceptedEvidence,
                 confirmed_queued_disclosures:queued,
                 pending_proposals:candidate,
                 context_updates:contextChanges,
-                excluded_from_current:[...new Set(contextChanges.filter(c=>c.status==='unresolved').map(c=>c.evidence_id))],
+                excluded_from_current:[...heldEvidenceIds],
             }:{}), conversation: request, unresolved_concepts:clarification.current.snapshot(),
             evidence_usage: acceptedUpdateBlocked(contextChanges) ? 'blocked_context_update' : result?.selection.reason === 'unresolved_contradiction' ? 'blocked_unresolved_conflict' : 'fictional_only_no_clinical_assessment',
             narratives, user_confirmed_proposals: confirmedProposals, unmapped,
             open_symptom_mentions: openMentionExport(openMentions),
+            patient_reported_severity: patientSeverity,
+            symptom_specific_severities: symptomSeverities,
+            urgency_assessment: urgencyAssessment,
+            precaution_guidance: precautionGuidance,
+            specialty_recommendation: precautionGuidance.specialty_recommendation,
+            facility_navigation_contract: precautionGuidance.facility_navigation_contract,
+            dialog_audit_events: dialogsState.auditEvents,
             unresolved_conflict: result?.selection.reason === 'unresolved_contradiction', routine_questions_answered: count,
         }, null, 2)], { type: 'application/json' }));
         const link = document.createElement('a');
@@ -481,12 +650,110 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
+    const downloadPrecautionsPdf = (): string => {
+        const assessedLabel = emergencyOverrideActive
+            ? 'extreme'
+            : urgencyAssessment.assessed_urgency ?? 'unable_to_assess';
+        const refTag = `MA-${String(session + 1).padStart(3, '0')}-${assessedLabel.toUpperCase()}`;
+        const { bytes, filename } = generatePrecautionsPdf({
+            sessionDate: new Date().toLocaleDateString('en-CA'),
+            sessionReference: refTag,
+            age: fictionalAge,
+            biologicalSex: sourceSex,
+            reportedSeverity: patientSeverity,
+            assessedSeverity: assessedLabel,
+            emergencyOverride: emergencyOverrideActive,
+            confirmedSymptoms: humanConfirmedSymptoms,
+            precautions: simplifiedPrecautions,
+        });
+        const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        dispatchDialog({ type: 'RECORD_PDF_DOWNLOAD', context: assessedLabel, at: new Date().toISOString() });
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return filename;
+    };
+    const downloadSessionPdf = () => {
+        const qaPairs: Array<{ question: string; answer: string }> = [];
+        for (let i = 0; i < messages.length; i++) {
+            const msg = messages[i];
+            if (msg.role === 'MedAssist' && i > 0 && messages[i + 1]?.role === 'You') {
+                qaPairs.push({
+                    question: msg.text,
+                    answer: messages[i + 1].text,
+                });
+            }
+        }
+        const pdfBytes = generateSessionPdf({
+            sessionDate: new Date().toLocaleString(),
+            patientDescription: narratives[0] || description || 'Initial symptom description',
+            confirmedSymptoms: confirmedEvidenceIds.map(id => name(id)),
+            fictionalAge,
+            fictionalSex: sourceSex,
+            questionsAndAnswers: qaPairs,
+            patientSeverity,
+            symptomSeverities,
+            assessedUrgency: urgencyAssessment.status === 'assessed' ? urgencyAssessment.assessed_urgency : (emergency ? 'extreme' : null),
+            urgencyRationale: urgencyAssessment.navigation_requirements.rationale || (emergency ? `Emergency trigger: ${emergency.guidance}` : undefined),
+            emergencyOverride: !!urgencyAssessment.emergency_override || !!emergency,
+            emergencyTrigger: urgencyAssessment.emergency_trigger || emergency?.guidance,
+            riskFactors: urgencyAssessment.relevant_risk_factors,
+            recommendedSpecialty: {
+                primary: precautionGuidance.specialty_recommendation.primary_specialty_name || (emergency ? 'Emergency Medicine' : 'General Medicine'),
+                alternative: precautionGuidance.specialty_recommendation.alternative_specialty_name || undefined,
+                rationale: precautionGuidance.specialty_recommendation.rationale,
+            },
+            precautions: {
+                timeframe: emergency ? 'IMMEDIATE EMERGENCY: Call 112 / 108 immediately or proceed to the nearest 24x7 Emergency Department.' : precautionGuidance.urgency_guidance.recommended_timeframe,
+                whatToDo: Array.from(new Set([
+                    ...(emergency ? ['Call emergency services immediately (112 in India).', 'Stay in an upright seated position to maintain open airway.', 'Keep medical information accessible for ambulance responders.'] : []),
+                    ...precautionGuidance.urgency_guidance.immediate_actions,
+                    ...precautionGuidance.symptom_precautions.flatMap(p => p.guidance),
+                ])),
+                whatToAvoid: Array.from(new Set([
+                    ...(emergency ? ['Do NOT drive yourself to the emergency department.', 'Do NOT delay seeking emergency professional care.', 'Do NOT exert yourself or consume unverified medications.'] : []),
+                    ...precautionGuidance.urgency_guidance.what_to_avoid,
+                    ...precautionGuidance.symptom_precautions.flatMap(p => p.what_to_avoid),
+                ])),
+                warningSigns: Array.from(new Set([
+                    ...(emergency ? [`CRITICAL EMERGENCY TRIGGER: ${emergency.guidance || urgencyAssessment.emergency_trigger}`] : []),
+                    ...precautionGuidance.symptom_precautions.flatMap(p => p.warning_signs),
+                ])),
+            },
+        });
+        const blob = new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = emergency ? `medassist-emergency-session-${new Date().toISOString().slice(0, 10)}.pdf` : `medassist-session-${new Date().toISOString().slice(0, 10)}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
     return <section className="medassist-conversation" aria-labelledby="medassist-conversation-title">
     <header className="conversation-header">
       <span className="conversation-avatar material-symbols-outlined" aria-hidden="true">forum</span>
       <div><h1 id="medassist-conversation-title" tabIndex={-1}>MedAssist AI</h1>
-        <p className="conversation-service-status">{scripted ? 'SIMULATED' : 'Model A research'} · {emergency ? 'Emergency help' : busy ? 'Working…' : vocabulary ? 'Ready to listen' : readinessError ? 'Question service offline' : 'Checking question service…'}</p></div>
-      <M3Button variant="outlined" onClick={() => escalate('I need emergency help')}>Emergency help</M3Button>
+        <p className="conversation-service-status">{scripted ? 'SIMULATED' : 'Model A research'} · {emergencyOverrideActive ? 'Emergency assistance active' : busy ? 'Working…' : vocabulary ? 'Ready to listen' : readinessError ? 'Question service offline' : 'Checking question service…'}</p></div>
+      <M3Button
+        id="medassist-header-emergency-btn"
+        variant="outlined"
+        onClick={() =>
+          dispatchDialog({
+            type: 'OPEN_MANUAL_EMERGENCY_HELP',
+            context: emergencyOverrideActive ? 'extreme' : 'manual',
+            at: new Date().toISOString(),
+          })
+        }
+      >
+        Emergency help
+      </M3Button>
     </header>
     <aside className="conversation-notice" aria-label="Fictional demo limitations">
       {scripted && <p><strong>Fictional scripted research demo — Model A inference is not running.</strong> Try describing a fictional cough, headache, or nausea.</p>}
@@ -502,26 +769,67 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
     </aside>
     <div className="conversation-layout">
       <div className="conversation-workspace">
-        <ol ref={timeline} tabIndex={0} className="conversation-messages" role="log" aria-label="Fictional conversation" aria-live="polite" aria-relevant="additions">
+        <ol ref={timeline} onScroll={handleMessagesScroll} tabIndex={0} className="conversation-messages" role="log" aria-label="Fictional conversation" aria-live="polite" aria-relevant="additions">
           {messages.map((message, index) => <li key={session + ':' + index} className={'conversation-message conversation-' + (message.role === 'You' ? 'user' : 'assistant') + (index === 0 ? ' conversation-welcome' : '')}>
             <span className="conversation-speaker">{message.role === 'MedAssist' ? 'MedAssist AI' : 'You'}</span><p>{message.text}</p></li>)}
           <li className="conversation-turn">
-          {emergency && <section role="alert" aria-label="Emergency help" className="conversation-question conversation-emergency">
-            <h2 tabIndex={-1} ref={questionHeading}>Emergency help</h2><p>{emergency.guidance}</p>
-            <p><strong>For a real emergency only:</strong> <a href="tel:112">Call 112 in India</a>. Elsewhere use your local emergency number. Do not place test calls for fictional cases.</p>
-            <p>Provisional statement guard · not clinically validated. Ordinary questions and self-care are paused. Urgency remains unassessed.</p>
+          {emergencyOverrideActive && (
+            <section role="alert" aria-label="Emergency help" className="conversation-emergency-strip">
+              <div className="conversation-emergency-strip-row">
+                <p className="conversation-emergency-strip-text" tabIndex={-1} ref={questionHeading}>
+                  Immediate emergency assistance advised (112 / 108). Adaptive questioning is paused.
+                </p>
+                <div className="conversation-emergency-strip-actions">
+                  <M3Button
+                    id="medassist-reopen-emergency-btn"
+                    variant="filled"
+                    leadingIcon="emergency"
+                    onClick={() =>
+                      dispatchDialog({
+                        type: 'OPEN_MANUAL_EMERGENCY_HELP',
+                        context: 'extreme',
+                        at: new Date().toISOString(),
+                      })
+                    }
+                  >
+                    Emergency Assistance
+                  </M3Button>
+                  {humanConfirmedSymptoms.length > 0 && (
+                    <M3Button
+                      variant="outlined"
+                      onClick={() => dispatchDialog({ type: 'OPEN_PRECAUTIONS', at: new Date().toISOString() })}
+                    >
+                      Precautions
+                    </M3Button>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
+          {!emergencyOverrideActive && safetyClarification && <section role="region" aria-label="Emergency scope clarification" className="conversation-question conversation-emergency">
+            <h2 tabIndex={-1} ref={questionHeading}>Please clarify whether this is an emergency</h2>
+            <p>{safetyClarification.clarification_question ?? safetyClarification.guidance}</p>
+            <p>Ordinary questions and self-care are paused until you clarify. If unsure, choose immediate emergency help.</p>
+            <div className="conversation-actions">
+              <M3Button variant="filled" onClick={() => handleSafetyClarification('current', 'Yes — this is happening now to me or someone else')}>Yes, happening now</M3Button>
+              <M3Button variant="tonal" onClick={() => handleSafetyClarification('unsure', 'Not sure / need emergency advice')}>Not sure</M3Button>
+              <M3Button variant="outlined" onClick={() => handleSafetyClarification('non_current', 'No — past history, quote, typo, or general question')}>No — past, quote, or typo</M3Button>
+            </div>
           </section>}
           {error && <p role="alert" className="conversation-error">{error}</p>}
           {contextNotice && <p role="status" className="conversation-question">{contextNotice}</p>}
-          {!emergency && openMentions.length > 0 && <section className="conversation-question conversation-open-mentions" aria-labelledby="open-mentions-title">
+          {!emergencyOverrideActive && !safetyClarification && openMentions.length > 0 && <section className="conversation-question conversation-open-mentions" aria-labelledby="open-mentions-title">
             <h2 id="open-mentions-title">Additional descriptions</h2>
             <p>These are retained in this fictional session in the words provided. They are not structured research evidence and cannot enter Model A by themselves.</p>
             <ul>{openMentions.map(record => <li key={record.id}><strong>{openMentionStatusText[record.status]}:</strong> {record.mention.description}</li>)}</ul>
           </section>}
-          {!emergency && !vocabulary && <div className="conversation-question">
+          {!emergencyOverrideActive && !safetyClarification && !vocabulary && <div className="conversation-question">
             <p role={readinessError ? 'alert' : 'status'}>{readinessError || 'Checking local availability…'}</p>
-            {readinessError && <M3Button variant="outlined" onClick={() => { setReadinessError(''); setRetryAvailability(v => v + 1); }}>Retry availability</M3Button>}</div>}
-          {!emergency && vocabulary && candidate && !contextStep && !contextUnavailable && <div className="conversation-question">
+            {readinessError && <div className="conversation-actions">
+              <M3Button variant="outlined" onClick={() => { setReadinessError(''); setRetryAvailability(v => v + 1); }}>Retry availability</M3Button>
+              <M3Button variant="text" onClick={switchMode}>Switch to scripted demo</M3Button>
+            </div>}</div>}
+          {!emergencyOverrideActive && !safetyClarification && vocabulary && candidate && !contextStep && !contextUnavailable && <div className="conversation-question">
             <h2 ref={questionHeading} tabIndex={-1}>Confirm what you meant</h2><ul>{candidateObservations.map(a => <li key={a.evidence_id}>{name(a.evidence_id)}: {a.state === 'unknown' ? 'not sure' : a.state === 'contradiction' ? 'conflicting' : Array.isArray(a.value) ? a.value.map(displayValue).join(', ') || 'explicitly none' : displayValue(a.value! as Scalar)}</li>)}</ul>{candidateUnmapped.length > 0 && <p>Kept in your own words, without a structured answer: {candidateUnmapped.map(i => i.quote).join('; ')}</p>}
             <p>Does this reflect what you meant? Nothing here is accepted until you confirm.</p>
             {scripted && candidateObservations.some(item => item.evidence_id === 'E_53' && item.state === 'confirmed' && item.value === true) &&
@@ -539,12 +847,20 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
             <div className="conversation-actions"><M3Button disabled={busy || !!pendingRetry || !canConfirmPending(candidate,contextChanges)} onClick={confirmInitial}>Confirm these details</M3Button>
               <M3Button variant="text" disabled={busy || !!pendingRetry} onClick={() => { setCandidate(null); setMessages(current => [...current, { role: 'You', text: 'That mapping is not correct.' }, { role: 'MedAssist', text: 'Please correct the description in your own words. None of these proposed answers was recorded.' }]); }}>No / Not sure — correct this</M3Button></div>
           </div>}
-          {!emergency && contextStep === 'sex' && <div className="conversation-actions" aria-label="Fictional female or male answer">
+          {!emergencyOverrideActive && !safetyClarification && contextStep === 'sex' && <div className="conversation-actions" aria-label="Fictional female or male answer">
             <M3Button disabled={busy || !!pendingRetry} onClick={() => collectContext('F')}>F</M3Button>
             <M3Button variant="outlined" disabled={busy || !!pendingRetry} onClick={() => collectContext('M')}>M</M3Button>
             <M3Button variant="text" disabled={busy || !!pendingRetry} onClick={() => collectContext('Not sure')}>Not sure</M3Button>
           </div>}
-          {!emergency && result && !candidate && <section aria-labelledby="conversation-question-title" aria-busy={busy}>
+          {!emergencyOverrideActive && !safetyClarification && contextStep === 'severity' && <div className="conversation-question severity-selection-card">
+            <h2>How uncomfortable are your symptoms right now?</h2>
+            <div className="severity-options-grid" role="group" aria-label="Symptom discomfort level">
+              {SEVERITY_OPTIONS.map(opt => <M3Button key={opt.value} variant={opt.value === 'extreme' ? 'filled' : opt.value === 'high' ? 'tonal' : 'outlined'} disabled={busy || !!pendingRetry} onClick={() => collectContext(opt.label)}>
+                <strong>{opt.label}</strong> — {opt.description}
+              </M3Button>)}
+            </div>
+          </div>}
+          {!emergency && result && !candidate && !urgencyAssessment.emergency_override && urgencyAssessment.assessed_urgency !== 'extreme' && <section aria-labelledby="conversation-question-title" aria-busy={busy}>
             <h2 id="conversation-question-title" className="conversation-sr-only" tabIndex={-1} ref={questionHeading}>{finished ? 'Fictional interview finished' : 'Reply to the latest question'}</h2>
             {question && <><div className="conversation-actions">
               {question.data_type === 'B' && <><M3Button disabled={busy || !!pendingRetry} onClick={() => answer('confirmed', true, 'Yes')}>Yes</M3Button><M3Button variant="outlined" disabled={busy || !!pendingRetry} onClick={() => answer('confirmed', false, 'No')}>No</M3Button></>}
@@ -556,46 +872,95 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
             </fieldset>}
             <div className="conversation-actions"><M3Button variant="tonal" disabled={busy || !!pendingRetry} onClick={() => answer('unknown', null, 'Not sure')}>Not sure</M3Button></div></>}
           </section>}
-          {(showNavigation || emergency) && <HospitalNavigation key={navigationSession + ':' + !!emergency} emergency={!!emergency}/>}
-          {!emergency && busy && <div role="status" className="conversation-typing"><span aria-hidden="true">•••</span> Working on your message…</div>}
-          {pendingRetry && !emergency && <M3Button variant="outlined" disabled={busy} onClick={() => void send(pendingRetry.next, pendingRetry.label)}>Retry last action</M3Button>}
-          {languageRetry && !emergency && <M3Button variant="outlined" disabled={busy} onClick={() => void describe(undefined, languageRetry)}>Retry description</M3Button>}
-          {finished && <p role="status">No diagnosis, urgency result or care advice was produced.</p>}
+          {!emergencyOverrideActive && busy && <div role="status" className="conversation-typing"><span aria-hidden="true">•••</span> Working on your message…</div>}
+          {pendingRetry && !emergencyOverrideActive && <M3Button variant="outlined" disabled={busy} onClick={() => void send(pendingRetry.next, pendingRetry.label)}>Retry last action</M3Button>}
+          {languageRetry && !emergencyOverrideActive && <M3Button variant="outlined" disabled={busy} onClick={() => void describe(undefined, languageRetry)}>Retry description</M3Button>}
+          {finished && !emergencyOverrideActive && (
+            <SessionCompletionAction
+              assessedUrgency={urgencyAssessment.assessed_urgency ?? 'unable_to_assess'}
+              emergencyOverride={emergencyOverrideActive}
+              onDownloadLowSeverityPdf={downloadPrecautionsPdf}
+              onOpenPrecautionsDialog={() =>
+                dispatchDialog({ type: 'OPEN_PRECAUTIONS', at: new Date().toISOString() })
+              }
+            />
+          )}
           </li>
+          <li ref={end} aria-hidden="true" style={{ listStyle: 'none', height: '1px', margin: 0, padding: 0 }} />
         </ol>
-        <div ref={end} aria-hidden="true"/>
         <form onSubmit={describe} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
         event.preventDefault();
         void describe();
     } }} className="conversation-input" aria-label="Describe a fictional symptom">
-          <M3TextField id="fictional-description" type="textarea" rows={2} label={contextStep === 'age' ? 'Fictional age in years' : contextStep === 'sex' ? 'Fictional female or male entry' : request ? 'Your answer' : 'Fictional symptom description'} placeholder={request ? 'Reply in your own words, or use an answer button' : contextStep ? 'Use explicit fictional context only' : 'How is the fictional person feeling?'} value={description} maxLength={300} disabled={!!emergency} onChange={event => { if (!escalate(event.target.value) && !safetyLatch.current) {
+          <M3TextField id="fictional-description" type="textarea" rows={2} label={contextStep === 'age' ? 'Fictional age in years' : contextStep === 'sex' ? 'Fictional female or male entry' : contextStep === 'severity' ? 'Describe your discomfort, or choose an option' : request ? 'Your answer' : 'Fictional symptom description'} placeholder={request ? 'Reply in your own words, or use an answer button' : contextStep === 'severity' ? 'Select an option or describe your discomfort' : contextStep ? 'Use explicit fictional context only' : 'How is the fictional person feeling?'} value={description} maxLength={300} disabled={emergencyOverrideActive || !!safetyClarification} onChange={event => { if (!escalate(event.target.value) && !safetyLatch.current) {
         setDescription(event.target.value);
     } }}/>
-          <M3Button disabled={!!emergency || busy || !!pendingRetry || !!candidate?.alternative || !description.trim()} onClick={() => void describe()}>{request ? 'Send answer' : 'Send description'}</M3Button>
+          <M3Button disabled={emergencyOverrideActive || !!safetyClarification || busy || !!pendingRetry || !!candidate?.alternative || !description.trim()} onClick={() => void describe()}>{request ? 'Send answer' : 'Send description'}</M3Button>
           <p className="conversation-composer-help">{scripted ? 'Simulated · No Model A inference. ' : localLanguage?.provider === 'groq-cloud' && !contextStep ? 'Uncovered fictional wording may be sent to Groq. ' : ''}Enter to send · Shift+Enter for a new line. No real patient data.</p>
         </form>
         <div className="conversation-session">
+          <div className="conversation-actions conversation-session-left">
+            <M3Button
+              id="medassist-download-session-btn"
+              variant="tonal"
+              disabled={!finished && !emergencyOverrideActive}
+              onClick={downloadSessionPdf}
+            >
+              Download Session
+            </M3Button>
+          </div>
           {evidence && <details className="conversation-summary"><summary>Session summary</summary>
             {contextNotice && <p>{contextNotice}</p>}
             <p>{count} follow-up questions. Yes: {evidence.items.filter(i => i.status === 'observed_positive').length}; No: {evidence.items.filter(i => i.status === 'observed_negative').length}; Not sure: {evidence.items.filter(i => i.status === 'unknown').length}. Missing stays unspecified.</p>
-            <M3Button variant="text" onClick={exportEvidence}>Download session</M3Button>
-            {!emergency && question && <M3Button variant="text" disabled={busy || !!pendingRetry} onClick={() => answer('contradiction', null, 'My answer is conflicting; leave it unresolved')}>Report conflicting information and stop</M3Button>}
+            {!emergencyOverrideActive && question && <M3Button variant="text" disabled={busy || !!pendingRetry} onClick={() => answer('contradiction', null, 'My answer is conflicting; leave it unresolved')}>Report conflicting information and stop</M3Button>}
           </details>}
-          <div className="conversation-actions">
-            {!emergency && !finished && request && <M3Button variant="text" disabled={busy || !!pendingRetry} onClick={stopInterview}>End interview</M3Button>}
-            <M3Button variant="text" onClick={restart}>Restart fictional interview</M3Button>
+          <div className="conversation-actions conversation-session-right">
+            {!emergencyOverrideActive && !finished && request && <M3Button variant="text" disabled={busy || !!pendingRetry} onClick={stopInterview}>End interview</M3Button>}
+            <M3Button id="medassist-restart-session-btn" variant="text" onClick={restart}>Restart Session</M3Button>
           </div>
         </div>
       </div>
-      <aside className="conversation-assessment" aria-label="Assessment status">
-        <details open={assessmentOpen} onToggle={event => setAssessmentOpen(event.currentTarget.open)} className="assessment-details"><summary>Assessment status · {status}</summary>
-          <p role="status">{status}</p>
-          <p>{request && !finished ? scripted ? `Scripted follow-up ${count + 1}. ` : `Question ${Math.min(count + 1, 8)} of up to 8. ` : ''}Urgency assessment is unavailable. Gathering answers does not establish severity.</p>
-          <ul aria-label="Unassessed severity categories">{['Low', 'Moderate', 'High', 'Very High'].map((level, index) => <li key={level} className={'severity-neutral severity-' + index}><span aria-hidden="true"/>{level}<small>{['Green', 'Yellow', 'Orange', 'Red'][index]} · not assessed</small></li>)}</ul>
-          <p>No category is selected. Future assessed levels require independent clinical validation and authorization.</p>
-          {emergency && <p className="assessment-warning">Independent emergency help is active. This is a provisional safety interruption, not a severity prediction.</p>}
-        </details>
-      </aside>
+      <SeverityAssessmentPanel
+        patientSeverity={patientSeverity}
+        assessedStatus={urgencyAssessment.status}
+        assessedUrgency={urgencyAssessment.assessed_urgency ?? 'unable_to_assess'}
+        emergencyOverride={emergencyOverrideActive}
+        interviewStarted={!!request || !!contextStep || narratives.length > 0}
+        interviewFinished={!!finished || emergencyOverrideActive}
+      />
     </div>
+    <EmergencyAssistanceDialog
+      open={dialogsState.activeDialog === 'emergency'}
+      context={dialogsState.emergencyContext}
+      hasSufficientPrecautions={humanConfirmedSymptoms.length > 0}
+      onClose={() => dispatchDialog({ type: 'CLOSE_DIALOG' })}
+      onOpenNearbyHospitals={() =>
+        dispatchDialog({ type: 'OPEN_HOSPITALS', at: new Date().toISOString() })
+      }
+      onOpenPrecautions={() =>
+        dispatchDialog({ type: 'OPEN_PRECAUTIONS', at: new Date().toISOString() })
+      }
+    />
+    <HospitalDiscoveryDialog
+      key={`hospital-dialog-${session}`}
+      open={dialogsState.activeDialog === 'hospitals'}
+      emergency={emergencyOverrideActive || dialogsState.emergencyContext === 'extreme'}
+      navigationContract={precautionGuidance.facility_navigation_contract}
+      onClose={() => dispatchDialog({ type: 'CLOSE_DIALOG' })}
+    />
+    <PrecautionsDialog
+      open={dialogsState.activeDialog === 'precautions'}
+      onClose={() => dispatchDialog({ type: 'CLOSE_DIALOG' })}
+      onDownloadPdf={downloadPrecautionsPdf}
+      confirmedSymptoms={humanConfirmedSymptoms}
+      reportedSeverity={patientSeverity}
+      assessedSeverity={
+        emergencyOverrideActive
+          ? 'extreme'
+          : urgencyAssessment.assessed_urgency ?? 'unable_to_assess'
+      }
+      emergencyOverride={emergencyOverrideActive}
+      precautions={simplifiedPrecautions}
+    />
   </section>;
 }

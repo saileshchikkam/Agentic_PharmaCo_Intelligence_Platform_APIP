@@ -1,0 +1,1446 @@
+{
+  "schema_version": "medassist.step7-model-a-e2e.v1",
+  "executed_at": "2026-12-25T04:20:40.378Z",
+  "genuine_model_a_only": true,
+  "scripted_fallback_used": false,
+  "filter_version": "soft-boost-global.v3",
+  "total_model_a_api_calls": 429,
+  "median_api_latency_ms": 109.14,
+  "p95_api_latency_ms": 315.67,
+  "client_rss_mb": 101.61,
+  "journeys_passed": 108,
+  "journeys_total": 108,
+  "end_to_end_success_rate": 1,
+  "results": [
+    {
+      "id": "S7-E2E-001",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_56"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 5,
+      "pdf_bytes": 8319
+    },
+    {
+      "id": "S7-E2E-002",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_58",
+        "E_54",
+        "E_56",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "gastroenterology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8632
+    },
+    {
+      "id": "S7-E2E-003",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_54",
+        "E_55",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "gastroenterology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8727
+    },
+    {
+      "id": "S7-E2E-004",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_130",
+        "E_133",
+        "E_135",
+        "E_53"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "dermatology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8511
+    },
+    {
+      "id": "S7-E2E-005",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_152",
+        "E_53",
+        "E_82",
+        "E_66",
+        "E_24"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "high",
+      "specialty": "dermatology",
+      "discovered_facilities": 5,
+      "pdf_bytes": 8795
+    },
+    {
+      "id": "S7-E2E-006",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_181"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "low",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8126
+    },
+    {
+      "id": "S7-E2E-007",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_55",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8570
+    },
+    {
+      "id": "S7-E2E-008",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_56",
+        "E_58",
+        "E_55",
+        "E_59",
+        "E_66",
+        "E_218"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9748
+    },
+    {
+      "id": "S7-E2E-009",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_55",
+        "E_56"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8422
+    },
+    {
+      "id": "S7-E2E-010",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_91",
+        "E_79",
+        "E_48"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8546
+    },
+    {
+      "id": "S7-E2E-011",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_55",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8777
+    },
+    {
+      "id": "S7-E2E-012",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_58",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "obstetrics_gynaecology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8518
+    },
+    {
+      "id": "S7-E2E-013",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_66",
+        "E_28",
+        "E_84",
+        "E_176",
+        "E_105"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 5,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 5,
+      "pdf_bytes": 9354
+    },
+    {
+      "id": "S7-E2E-014",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_79"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8148
+    },
+    {
+      "id": "S7-E2E-015",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_130",
+        "E_133",
+        "E_135",
+        "E_53"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "medium",
+      "specialty": "dermatology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8588
+    },
+    {
+      "id": "S7-E2E-016",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_55",
+        "E_58",
+        "E_56",
+        "E_59",
+        "E_66",
+        "E_218"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9493
+    },
+    {
+      "id": "S7-E2E-017",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8680
+    },
+    {
+      "id": "S7-E2E-018",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_152",
+        "E_66",
+        "E_44"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "dermatology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8578
+    },
+    {
+      "id": "S7-E2E-019",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_55",
+        "E_54",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8373
+    },
+    {
+      "id": "S7-E2E-020",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_56",
+        "E_54",
+        "E_58",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "high",
+      "specialty": "gastroenterology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8570
+    },
+    {
+      "id": "S7-E2E-021",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_66",
+        "E_157",
+        "E_156",
+        "E_84",
+        "E_176"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 5,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9302
+    },
+    {
+      "id": "S7-E2E-022",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_58",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8301
+    },
+    {
+      "id": "S7-E2E-023",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_66",
+        "E_77",
+        "E_79",
+        "E_125"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 6,
+      "urgency": "medium",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8624
+    },
+    {
+      "id": "S7-E2E-024",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_56",
+        "E_58",
+        "E_55",
+        "E_59",
+        "E_91",
+        "E_181"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9495
+    },
+    {
+      "id": "S7-E2E-025",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_55",
+        "E_54",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8369
+    },
+    {
+      "id": "S7-E2E-026",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_54",
+        "E_56",
+        "E_58",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8639
+    },
+    {
+      "id": "S7-E2E-027",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_54",
+        "E_55",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8469
+    },
+    {
+      "id": "S7-E2E-028",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_54",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8498
+    },
+    {
+      "id": "S7-E2E-029",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_55",
+        "E_58",
+        "E_56"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9034
+    },
+    {
+      "id": "S7-E2E-030",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_79"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "low",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8517
+    },
+    {
+      "id": "S7-E2E-031",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_58",
+        "E_56",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8506
+    },
+    {
+      "id": "S7-E2E-032",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_56",
+        "E_58",
+        "E_55",
+        "E_59",
+        "E_201",
+        "E_181"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "high",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9130
+    },
+    {
+      "id": "S7-E2E-033",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_55",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8408
+    },
+    {
+      "id": "S7-E2E-034",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_79",
+        "E_225",
+        "E_71"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9120
+    },
+    {
+      "id": "S7-E2E-035",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_55",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8780
+    },
+    {
+      "id": "S7-E2E-036",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_58",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8624
+    },
+    {
+      "id": "S7-E2E-037",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_124",
+        "E_53",
+        "E_120",
+        "E_79",
+        "E_181"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 5,
+      "urgency": "high",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8705
+    },
+    {
+      "id": "S7-E2E-038",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_201"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "low",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8520
+    },
+    {
+      "id": "S7-E2E-039",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_58",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8680
+    },
+    {
+      "id": "S7-E2E-040",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_58",
+        "E_55",
+        "E_56",
+        "E_59",
+        "E_79",
+        "E_191"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "high",
+      "specialty": "gastroenterology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9278
+    },
+    {
+      "id": "S7-E2E-041",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_56"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 5,
+      "pdf_bytes": 8319
+    },
+    {
+      "id": "S7-E2E-042",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_58",
+        "E_54",
+        "E_56",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "gastroenterology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8632
+    },
+    {
+      "id": "S7-E2E-043",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_54",
+        "E_55",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "gastroenterology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8727
+    },
+    {
+      "id": "S7-E2E-044",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_130",
+        "E_133",
+        "E_135",
+        "E_53"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "dermatology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8511
+    },
+    {
+      "id": "S7-E2E-045",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_152",
+        "E_53",
+        "E_82",
+        "E_66",
+        "E_24"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "high",
+      "specialty": "dermatology",
+      "discovered_facilities": 5,
+      "pdf_bytes": 8795
+    },
+    {
+      "id": "S7-E2E-046",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_181"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "low",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8126
+    },
+    {
+      "id": "S7-E2E-047",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_55",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8570
+    },
+    {
+      "id": "S7-E2E-048",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_56",
+        "E_58",
+        "E_55",
+        "E_59",
+        "E_66",
+        "E_218"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9748
+    },
+    {
+      "id": "S7-E2E-049",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_55",
+        "E_56"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8422
+    },
+    {
+      "id": "S7-E2E-050",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_91",
+        "E_79",
+        "E_48"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8546
+    },
+    {
+      "id": "S7-E2E-051",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_55",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8777
+    },
+    {
+      "id": "S7-E2E-052",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_58",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "obstetrics_gynaecology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8518
+    },
+    {
+      "id": "S7-E2E-053",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_66",
+        "E_28",
+        "E_84",
+        "E_176",
+        "E_105"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 5,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 5,
+      "pdf_bytes": 9354
+    },
+    {
+      "id": "S7-E2E-054",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_79"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8148
+    },
+    {
+      "id": "S7-E2E-055",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_130",
+        "E_133",
+        "E_135",
+        "E_53"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "medium",
+      "specialty": "dermatology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8588
+    },
+    {
+      "id": "S7-E2E-056",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_55",
+        "E_58",
+        "E_56",
+        "E_59",
+        "E_66",
+        "E_218"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9493
+    },
+    {
+      "id": "S7-E2E-057",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8680
+    },
+    {
+      "id": "S7-E2E-058",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_152",
+        "E_66",
+        "E_44"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "dermatology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8578
+    },
+    {
+      "id": "S7-E2E-059",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_55",
+        "E_54",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8373
+    },
+    {
+      "id": "S7-E2E-060",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_56",
+        "E_54",
+        "E_58",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "high",
+      "specialty": "gastroenterology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8570
+    },
+    {
+      "id": "S7-E2E-061",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_66",
+        "E_157",
+        "E_156",
+        "E_84",
+        "E_176"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 5,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9302
+    },
+    {
+      "id": "S7-E2E-062",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_58",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8301
+    },
+    {
+      "id": "S7-E2E-063",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_66",
+        "E_77",
+        "E_79",
+        "E_125"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 6,
+      "urgency": "medium",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8624
+    },
+    {
+      "id": "S7-E2E-064",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_56",
+        "E_58",
+        "E_55",
+        "E_59",
+        "E_91",
+        "E_181"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9495
+    },
+    {
+      "id": "S7-E2E-065",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_55",
+        "E_54",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8369
+    },
+    {
+      "id": "S7-E2E-066",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_54",
+        "E_56",
+        "E_58",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8639
+    },
+    {
+      "id": "S7-E2E-067",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_54",
+        "E_55",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8469
+    },
+    {
+      "id": "S7-E2E-068",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_54",
+        "E_58"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8498
+    },
+    {
+      "id": "S7-E2E-069",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_55",
+        "E_58",
+        "E_56"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9034
+    },
+    {
+      "id": "S7-E2E-070",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_79"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "low",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8517
+    },
+    {
+      "id": "S7-E2E-071",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_58",
+        "E_56",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "medium",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8506
+    },
+    {
+      "id": "S7-E2E-072",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_56",
+        "E_58",
+        "E_55",
+        "E_59",
+        "E_201",
+        "E_181"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "high",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9130
+    },
+    {
+      "id": "S7-E2E-073",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_55",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "paediatrics",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8408
+    },
+    {
+      "id": "S7-E2E-074",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_79",
+        "E_225",
+        "E_71"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9120
+    },
+    {
+      "id": "S7-E2E-075",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_55",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8780
+    },
+    {
+      "id": "S7-E2E-076",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_58",
+        "E_55"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 3,
+      "urgency": "high",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8624
+    },
+    {
+      "id": "S7-E2E-077",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_124",
+        "E_53",
+        "E_120",
+        "E_79",
+        "E_181"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 5,
+      "urgency": "high",
+      "specialty": "pulmonology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8705
+    },
+    {
+      "id": "S7-E2E-078",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_201"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 1,
+      "urgency": "low",
+      "specialty": "ent",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8520
+    },
+    {
+      "id": "S7-E2E-079",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_56",
+        "E_58",
+        "E_54"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 2,
+      "urgency": "medium",
+      "specialty": "general_medicine",
+      "discovered_facilities": 0,
+      "pdf_bytes": 8680
+    },
+    {
+      "id": "S7-E2E-080",
+      "status": "PASS",
+      "model_a_questions": [
+        "E_53",
+        "E_54",
+        "E_58",
+        "E_55",
+        "E_56",
+        "E_59",
+        "E_79",
+        "E_191"
+      ],
+      "filter_version": "soft-boost-global.v3",
+      "positive_count": 4,
+      "urgency": "high",
+      "specialty": "gastroenterology",
+      "discovered_facilities": 0,
+      "pdf_bytes": 9278
+    },
+    {
+      "id": "S7-E2E-81",
+      "status": "PASS",
+      "scenario": "grouped_comma_retraction_and_rerank"
+    },
+    {
+      "id": "S7-E2E-82",
+      "status": "PASS",
+      "scenario": "grouped_comma_retraction_and_rerank"
+    },
+    {
+      "id": "S7-E2E-83",
+      "status": "PASS",
+      "scenario": "grouped_comma_retraction_and_rerank"
+    },
+    {
+      "id": "S7-E2E-84",
+      "status": "PASS",
+      "scenario": "replacement_instead_of_and_rerank"
+    },
+    {
+      "id": "S7-E2E-85",
+      "status": "PASS",
+      "scenario": "replacement_instead_of_and_rerank"
+    },
+    {
+      "id": "S7-E2E-86",
+      "status": "PASS",
+      "scenario": "replacement_instead_of_and_rerank"
+    },
+    {
+      "id": "S7-E2E-87",
+      "status": "PASS",
+      "scenario": "contradiction_termination"
+    },
+    {
+      "id": "S7-E2E-88",
+      "status": "PASS",
+      "scenario": "contradiction_termination"
+    },
+    {
+      "id": "S7-E2E-89",
+      "status": "PASS",
+      "scenario": "emergency_override_and_pdf"
+    },
+    {
+      "id": "S7-E2E-90",
+      "status": "PASS",
+      "scenario": "emergency_override_and_pdf"
+    },
+    {
+      "id": "S7-E2E-91",
+      "status": "PASS",
+      "scenario": "emergency_override_and_pdf"
+    },
+    {
+      "id": "S7-E2E-92",
+      "status": "PASS",
+      "scenario": "emergency_override_and_pdf"
+    },
+    {
+      "id": "S7-E2E-93",
+      "status": "PASS",
+      "scenario": "emergency_override_and_pdf"
+    },
+    {
+      "id": "S7-E2E-94",
+      "status": "PASS",
+      "scenario": "emergency_override_and_pdf"
+    },
+    {
+      "id": "S7-E2E-95",
+      "status": "PASS",
+      "scenario": "emergency_override_and_pdf"
+    },
+    {
+      "id": "S7-E2E-96",
+      "status": "PASS",
+      "scenario": "emergency_override_and_pdf"
+    },
+    {
+      "id": "S7-E2E-97",
+      "status": "PASS",
+      "scenario": "clarify_roundtrip_and_resume_model_a"
+    },
+    {
+      "id": "S7-E2E-98",
+      "status": "PASS",
+      "scenario": "clarify_roundtrip_and_resume_model_a"
+    },
+    {
+      "id": "S7-E2E-99",
+      "status": "PASS",
+      "scenario": "clarify_roundtrip_and_resume_model_a"
+    },
+    {
+      "id": "S7-E2E-100",
+      "status": "PASS",
+      "scenario": "clarify_roundtrip_and_resume_model_a"
+    },
+    {
+      "id": "S7-E2E-101",
+      "status": "PASS",
+      "scenario": "clarify_roundtrip_and_resume_model_a"
+    },
+    {
+      "id": "S7-E2E-102",
+      "status": "PASS",
+      "scenario": "clarify_roundtrip_and_resume_model_a"
+    },
+    {
+      "id": "S7-E2E-103",
+      "status": "PASS",
+      "scenario": "non_escalation_controls"
+    },
+    {
+      "id": "S7-E2E-104",
+      "status": "PASS",
+      "scenario": "telugu_translit_into_model_a"
+    },
+    {
+      "id": "S7-E2E-105",
+      "status": "PASS",
+      "scenario": "telugu_script_clean_extraction"
+    },
+    {
+      "id": "S7-E2E-106",
+      "status": "PASS",
+      "scenario": "restart_state_isolation"
+    },
+    {
+      "id": "S7-E2E-107",
+      "status": "PASS",
+      "scenario": "express_idempotency_replay_and_conflict"
+    },
+    {
+      "id": "S7-E2E-108",
+      "status": "PASS",
+      "scenario": "graceful_invalid_payload_rejection"
+    }
+  ]
+}

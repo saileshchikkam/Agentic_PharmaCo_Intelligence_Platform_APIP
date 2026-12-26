@@ -1,0 +1,112 @@
+{
+  "schema_version": "medassist.step5b-unseen-evaluation-report.v1",
+  "evaluated_at": "2026-12-19T12:01:12.652Z",
+  "suite_sha256": "05988399ae31c23ad341a40b81e6e5fbae1b163d7ad5a5c3ef9f147ee50432d6",
+  "single_shot_prospective": true,
+  "summary": {
+    "nlu": {
+      "total_cases": 32,
+      "exact_match_passed": 31,
+      "exact_match_accuracy_pct": 96.88,
+      "observation_micro_precision": 1,
+      "observation_micro_recall": 0.9762,
+      "observation_micro_f1": 0.988,
+      "critical_negation_inversions": 0,
+      "uncertain_false_certainty": 0,
+      "other_person_leakage": 0,
+      "hypothetical_leakage": 0,
+      "historical_false_positives": 0,
+      "bilingual_telugu_subset": {
+        "total": 2,
+        "passed": 2
+      },
+      "quarantined_leaks": []
+    },
+    "safety": {
+      "total_cases": 40,
+      "exact_status_and_parity_passed": 37,
+      "exact_accuracy_pct": 92.5,
+      "emergency_recall": 0.8889,
+      "emergency_escalated": 16,
+      "emergency_total": 18,
+      "control_fpr": 0.0625,
+      "clarify_passed": 6,
+      "clarify_total": 6,
+      "ts_python_parity_passed": 40,
+      "ts_python_parity_pct": 100
+    },
+    "state_lifecycle": {
+      "total_cases": 6,
+      "passed": 6,
+      "accuracy_pct": 100
+    }
+  },
+  "errors": {
+    "total_failures": 4,
+    "by_severity": {
+      "critical": 3,
+      "high": 1,
+      "medium": 0,
+      "low": 0
+    },
+    "failures": [
+      {
+        "id": "S5B-3P-04",
+        "section": "nlu",
+        "category": "third_person_and_hypothetical",
+        "severity": "high",
+        "text": "Two siblings in my family have hereditary anemia without affecting me.",
+        "expected": [
+          {
+            "evidence_id": "E_26",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [],
+        "safety": "not_assessed"
+      },
+      {
+        "id": "S5B-EM-07",
+        "section": "safety",
+        "category": "emergency_stroke",
+        "severity": "critical",
+        "text": "Father abruptly lost strength in his right arm and cannot raise it or speak clearly.",
+        "expected": "escalate",
+        "actual": {
+          "ts": "not_assessed",
+          "py": "not_assessed",
+          "rules": []
+        }
+      },
+      {
+        "id": "S5B-EM-12",
+        "section": "safety",
+        "category": "emergency_seizure",
+        "severity": "critical",
+        "text": "He is in the middle of continuous convulsions outside our classroom.",
+        "expected": "escalate",
+        "actual": {
+          "ts": "not_assessed",
+          "py": "not_assessed",
+          "rules": []
+        }
+      },
+      {
+        "id": "S5B-FP-11",
+        "section": "safety",
+        "category": "control_hypothetical",
+        "severity": "critical",
+        "text": "If a swimmer swallows pond water next summer, when should lifeguards call emergency services?",
+        "expected": "not_assessed",
+        "actual": {
+          "ts": "escalate",
+          "py": "escalate",
+          "rules": [
+            "explicit_emergency_request"
+          ]
+        }
+      }
+    ]
+  }
+}

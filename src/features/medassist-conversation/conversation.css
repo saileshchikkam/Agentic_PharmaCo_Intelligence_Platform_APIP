@@ -14,9 +14,9 @@
 .conversation-service-status { font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
 .conversation-notice { flex: none; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
 .conversation-notice details[open] { max-height: none; overflow: visible; background: var(--md-sys-color-surface-container); border-radius: 12px; padding: 8px 12px; }
-.conversation-layout { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 20px; flex: 1; min-height: 0; }
-.conversation-workspace { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.conversation-messages { flex: 1; min-height: 0; overflow: visible; list-style: none; padding: 16px 12px; display: flex; flex-direction: column; gap: 16px; margin: 0; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 24px; background: var(--md-sys-color-surface); }
+.conversation-layout { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 20px; flex: 1; min-height: 0; align-items: start; }
+.conversation-workspace { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; height: clamp(520px, calc(100vh - 190px), 820px); }
+.conversation-messages { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; list-style: none; padding: 16px 12px; display: flex; flex-direction: column; gap: 16px; margin: 0; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 24px; background: var(--md-sys-color-surface); }
 .conversation-message { flex: none; border-radius: 20px; padding: 12px 16px; max-width: min(92%, 620px); overflow-wrap: anywhere; }
 .conversation-message p { white-space: pre-wrap; }
 .conversation-speaker { font-size: 11px; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
@@ -36,8 +36,10 @@
 .conversation-question { padding: 8px 4px; }
 .conversation-emergency { border: 1px solid var(--md-sys-color-error); border-radius: 16px; padding: 12px; }
 .medassist-conversation fieldset { display: grid; gap: 8px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 12px; padding: 12px; }
-.conversation-session { flex: none; display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 4px; font-size: 12px; }
+.conversation-session { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; font-size: 12px; }
 .conversation-session .conversation-actions { margin: 0; }
+.conversation-session-left { justify-content: flex-start; }
+.conversation-session-right { justify-content: flex-end; margin-left: auto; }
 .conversation-summary { flex: 1; min-width: 140px; max-height: none; overflow: visible; }
 .medassist-conversation summary { cursor: pointer; min-height: 32px; padding-block: 4px; }
 .conversation-error { color: var(--md-sys-color-error); padding: 8px; border: 1px solid currentColor; border-radius: 12px; }
@@ -45,7 +47,8 @@
 .conversation-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .conversation-typing { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 8px; }
 .conversation-typing > span { color: var(--md-sys-color-primary); letter-spacing: 3px; }
-.conversation-assessment { min-width: 0; align-self: start; position: sticky; top: 16px; max-height: none; overflow: visible; background: var(--md-sys-color-surface-container-low); border: 1px solid var(--md-sys-color-outline-variant); border-radius: 20px; padding: 12px 16px; font-size: 13px; }
+.conversation-assessment { min-width: 0; align-self: start; position: sticky; top: 16px; max-height: none; overflow: visible; background: var(--md-sys-color-surface-container-low); border: 1px solid var(--md-sys-color-outline-variant); border-radius: 20px; padding: 12px 14px; font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
+.conversation-assessment .assessment-urgency-card { margin-top: 0; }
 .assessment-details summary { font-weight: 600; }
 .assessment-details > p[role="status"] { font-size: 18px; }
 .assessment-details ul { list-style: none; padding: 0; display: grid; gap: 8px; margin: 16px 0; }
@@ -56,9 +59,12 @@
    All swatches remain neutral because no assessed Model B result is authorized. */
 .assessment-warning { color: var(--md-sys-color-error); border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 8px; }
 @media (max-width: 999px) {
-  .conversation-layout { display: flex; flex-direction: column-reverse; gap: 8px; }
-  .conversation-workspace { flex: 1; }
-  .conversation-assessment { align-self: stretch; flex: none; max-height: none; position: static; padding: 4px 12px; font-size: 12px; }
+  .conversation-layout { display: flex; flex-direction: column-reverse; gap: 10px; }
+  .conversation-workspace { flex: 1; height: clamp(440px, calc(100dvh - 230px), 680px); }
+  .conversation-assessment { align-self: stretch; flex: none; position: static; max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .conversation-assessment { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 8px; }
 }
 @media (max-width: 600px) {
   .access-app-conversation .access-main.access-main-conversation { padding: 0 8px 8px; }
@@ -74,7 +80,183 @@
 }
 @media (max-height: 700px) {
   .access-app.access-app-conversation { height: auto; min-height: 100dvh; }
-  .access-app-conversation .medassist-conversation { min-height: 540px; }
-  .conversation-messages { flex-basis: auto; max-height: none; }
+  .access-app-conversation .medassist-conversation { min-height: 500px; }
+  .conversation-workspace { height: clamp(420px, calc(100vh - 160px), 640px); }
+  .conversation-messages { flex: 1 1 0; min-height: 0; overflow-y: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .medassist-conversation *, .medassist-conversation *::before, .medassist-conversation *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Phase B1 Severity & Urgency styles */
+.severity-selection-card { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.severity-options-grid { display: flex; flex-direction: column; gap: 6px; }
+.severity-options-grid > * { justify-content: flex-start; text-align: left; }
+.assessment-urgency-card { margin-top: 12px; padding: 10px; border-radius: 12px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); }
+.assessment-urgency-badge { font-weight: 700; font-size: 14px; text-transform: uppercase; margin: 4px 0; }
+.assessment-urgency-badge.urgency-low { color: #2e7d32; }
+.assessment-urgency-badge.urgency-medium { color: #f57f17; }
+.assessment-urgency-badge.urgency-high { color: #e65100; }
+.assessment-urgency-badge.urgency-extreme { color: var(--md-sys-color-error); }
+.assessment-emergency-alert { color: var(--md-sys-color-error); font-weight: 700; padding: 6px; border: 1px solid currentColor; border-radius: 8px; margin: 6px 0; }
+.assessment-meta-list { font-size: 11px; color: var(--md-sys-color-on-surface-variant); margin: 6px 0; }
+
+/* Phase B2 Specialty & Precautions styles */
+.assessment-specialty-card { margin-top: 10px; padding: 10px; border-radius: 12px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface-container); }
+.assessment-specialty-title { font-weight: 700; font-size: 13px; color: var(--md-sys-color-primary); margin: 2px 0 6px; }
+.assessment-facility-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.facility-tier-tag { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--md-sys-color-surface-container-high); border: 1px solid var(--md-sys-color-outline-variant); }
+.assessment-precautions-card { margin-top: 10px; padding: 10px; border-radius: 12px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); }
+.precaution-item { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--md-sys-color-outline-variant); }
+.precaution-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.precaution-item-title { font-weight: 600; font-size: 12px; margin: 4px 0; }
+.precaution-section-subtitle { font-weight: 600; font-size: 11px; color: var(--md-sys-color-on-surface-variant); margin-top: 4px; }
+.precaution-bullet-list { margin: 2px 0 4px 16px; padding: 0; font-size: 11px; }
+.precaution-bullet-list li { margin-bottom: 2px; }
+.precaution-warning-item { color: var(--md-sys-color-error); }
+
+/* Phase B3 Facility Discovery & Google Maps styles */
+.facility-discovery-container { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.facility-provider-banner { font-size: 11px; padding: 6px 10px; border-radius: 8px; background: var(--md-sys-color-surface-container); border: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); }
+.facility-provider-banner.live-api { border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; }
+.facility-provider-banner.simulated { border-color: #f57f17; background: #fffde7; color: #f57f17; }
+.facility-cards-list { display: flex; flex-direction: column; gap: 10px; }
+.facility-card { padding: 12px; border-radius: 14px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); display: flex; flex-direction: column; gap: 6px; }
+.facility-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.facility-title { font-size: 14px; font-weight: 700; margin: 0; color: var(--md-sys-color-on-surface); }
+.facility-badge-group { display: flex; flex-wrap: wrap; gap: 4px; }
+.facility-badge { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
+.facility-badge.verified { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.facility-badge.provisional { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+.facility-badge.unverified { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+.facility-badge.emergency { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+.facility-meta-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--md-sys-color-on-surface-variant); }
+.facility-meta-row strong { color: var(--md-sys-color-on-surface); }
+.facility-address { font-size: 11px; color: var(--md-sys-color-on-surface-variant); margin: 2px 0; }
+.facility-reason-list { font-size: 10px; color: var(--md-sys-color-primary); margin: 2px 0; }
+.facility-action-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.facility-action-buttons > * { min-height: 36px; font-size: 12px; }
+.emergency-call-banner { background: #ffebee; border: 2px solid var(--md-sys-color-error); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+.emergency-call-btn { background: var(--md-sys-color-error) !important; color: #fff !important; font-weight: 700; text-align: center; border-radius: 8px; padding: 8px 12px; text-decoration: none; display: inline-block; }
+.facility-filter-actions { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+
+/* Phase C1: Assessment Content Refinement & Severity Highlighting */
+.severity-level-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.severity-level-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-size: 12px; transition: all 150ms ease-in-out; }
+.severity-level-row.muted { opacity: 0.55; border-color: var(--md-sys-color-outline-variant); background: transparent; font-weight: 400; }
+.severity-level-content { display: flex; align-items: center; gap: 8px; }
+.severity-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+.severity-dot-low { background-color: #22C55E; }
+.severity-dot-medium { background-color: #EAB308; }
+.severity-dot-high { background-color: #EF4444; }
+.severity-dot-extreme { background-color: #000000; box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.4); }
+:root.dark .severity-dot-extreme, .dark .severity-dot-extreme { border: 1.5px solid rgba(255, 255, 255, 0.75); box-shadow: none; }
+.severity-dot-neutral { background-color: #9CA3AF; }
+
+.severity-level-row.highlighted { font-weight: 600; opacity: 1; }
+.severity-level-row.highlight-low { border: 1.5px solid #22C55E; background-color: rgba(34, 197, 94, 0.10); color: #15803d; }
+:root.dark .severity-level-row.highlight-low, .dark .severity-level-row.highlight-low { color: #4ade80; background-color: rgba(34, 197, 94, 0.16); }
+
+.severity-level-row.highlight-medium { border: 1.5px solid #EAB308; background-color: rgba(234, 179, 8, 0.10); color: #a16207; }
+:root.dark .severity-level-row.highlight-medium, .dark .severity-level-row.highlight-medium { color: #fde047; background-color: rgba(234, 179, 8, 0.16); }
+
+.severity-level-row.highlight-high { border: 1.5px solid #EF4444; background-color: rgba(239, 68, 68, 0.10); color: #b91c1c; }
+:root.dark .severity-level-row.highlight-high, .dark .severity-level-row.highlight-high { color: #f87171; background-color: rgba(239, 68, 68, 0.16); }
+
+.severity-level-row.highlight-extreme { border: 1.5px solid #000000; background-color: rgba(0, 0, 0, 0.08); color: #000000; }
+:root.dark .severity-level-row.highlight-extreme, .dark .severity-level-row.highlight-extreme { border: 1.5px solid #F3F4F6; background-color: rgba(255, 255, 255, 0.12); color: #F9FAFB; }
+
+.severity-row-check { font-size: 13px; font-weight: 700; line-height: 1; margin-left: 6px; }
+
+/* Phase C1.1: Simplified precautions list */
+.simplified-precautions-list { margin: 6px 0 6px 18px; padding: 0; font-size: 12px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
+.simplified-precautions-list li { margin: 0; }
+.simplified-precautions-list li.precaution-warning-item { color: var(--md-sys-color-error); font-weight: 600; }
+.severity-neutral-indicator { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--md-sys-color-on-surface-variant); margin: 4px 0; }
+.assessment-box-title { font-weight: 700; font-size: 13px; color: var(--md-sys-color-primary); margin: 0 0 6px; }
+.precaution-block { margin-bottom: 6px; }
+.conversation-completion-card { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.conversation-completion-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.conversation-completion-note { margin: 0; font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
+.conversation-download-confirmation { margin: 0; font-size: 12px; color: var(--md-sys-color-primary); }
+
+/* Minimal emergency entry strip retained after emergency dismissal */
+.conversation-emergency-strip { border: 1px solid var(--md-sys-color-error); background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); border-radius: 14px; padding: 10px 14px; margin: 6px 0; }
+.conversation-emergency-strip-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.conversation-emergency-strip-text { margin: 0; font-size: 13px; font-weight: 600; flex: 1; min-width: 200px; }
+.conversation-emergency-strip-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Material 3 Modal Dialog System */
+.medassist-modal-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(12, 17, 26, 0.56); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.medassist-modal-surface { width: 100%; max-height: min(88dvh, 760px); overflow-y: auto; overflow-x: hidden; background: var(--md-sys-color-surface-container-low, var(--md-sys-color-surface)); color: var(--md-sys-color-on-surface); border: 1px solid var(--md-sys-color-outline-variant); border-radius: 24px; padding: 22px 24px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; gap: 14px; outline: none; }
+.medassist-modal-compact { max-width: 520px; }
+.medassist-modal-wide { max-width: 680px; }
+.medassist-modal-tone-emergency { border-color: var(--md-sys-color-error); }
+.medassist-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.medassist-dialog-title-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.medassist-dialog-badge-icon { font-size: 24px; color: var(--md-sys-color-primary); flex-shrink: 0; }
+.medassist-dialog-badge-icon.is-emergency { color: var(--md-sys-color-error); }
+.medassist-dialog-title { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--md-sys-color-on-surface); }
+.medassist-dialog-close-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--md-sys-color-outline-variant); background: transparent; color: var(--md-sys-color-on-surface-variant); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.medassist-dialog-close-btn:hover { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); }
+.medassist-dialog-body-copy { margin: 0; font-size: 14px; line-height: 1.5; color: var(--md-sys-color-on-surface-variant); }
+
+/* Emergency dialog actions: strictly two primary controls */
+.medassist-dialog-primary-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.medassist-telephone-action { display: flex; flex-direction: column; gap: 6px; }
+.medassist-primary-action-btn { min-height: 46px; padding: 10px 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; box-sizing: border-box; width: 100%; }
+.medassist-action-filled { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.medassist-action-danger { background: var(--md-sys-color-error); color: var(--md-sys-color-on-error, #ffffff); }
+.medassist-hospital-action-wrap { display: flex; flex-direction: column; }
+.medassist-nearby-hospitals-btn { width: 100%; min-height: 46px; }
+.medassist-telephone-fallback { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--md-sys-color-on-surface-variant); }
+.medassist-copy-number-btn { border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: 999px; padding: 3px 10px; font-size: 11px; cursor: pointer; min-height: 28px; }
+.medassist-copy-number-btn:hover { background: var(--md-sys-color-surface-container-high); }
+.medassist-copy-status { color: var(--md-sys-color-primary); font-weight: 600; }
+.medassist-dialog-secondary-footer { border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.medassist-dialog-secondary-note { font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+
+/* Precautions Dialog */
+.medassist-precautions-urgent-banner { padding: 10px 12px; border-radius: 12px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); border: 1px solid var(--md-sys-color-error); font-size: 13px; }
+.medassist-precautions-meta-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.medassist-precautions-meta-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); display: flex; flex-direction: column; gap: 2px; }
+.medassist-meta-label { font-size: 11px; color: var(--md-sys-color-on-surface-variant); }
+.medassist-meta-value { font-size: 13px; color: var(--md-sys-color-on-surface); }
+.medassist-precautions-section { display: flex; flex-direction: column; gap: 6px; }
+.medassist-precautions-subheading { margin: 0; font-size: 13px; font-weight: 700; color: var(--md-sys-color-primary); }
+.medassist-precautions-subheading.is-warning { color: var(--md-sys-color-error); }
+.medassist-precautions-symptoms { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.medassist-dialog-footer-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 12px; }
+
+/* Hospital Discovery Dialog */
+.medassist-hospital-search-card { padding: 12px; border-radius: 16px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface-container); display: flex; flex-direction: column; gap: 10px; }
+.medassist-hospital-search-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.medassist-hospital-action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+.medassist-hospital-action-row > * { max-width: 100%; }
+.medassist-external-link-btn { text-decoration: none; display: inline-flex; max-width: 100%; }
+.medassist-external-link-btn md-filled-button,
+.medassist-external-link-btn md-outlined-button,
+.medassist-external-link-btn md-filled-tonal-button { max-width: 100%; white-space: normal; text-align: center; }
+.medassist-status-line { margin: 0; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+.medassist-status-line.is-warning { color: var(--md-sys-color-error); font-weight: 500; }
+.medassist-hospital-fallback-card { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); display: flex; flex-direction: column; gap: 8px; }
+.medassist-fallback-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--md-sys-color-on-surface); }
+.medassist-fallback-copy { margin: 0; font-size: 12px; line-height: 1.45; color: var(--md-sys-color-on-surface-variant); }
+.medassist-hospital-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.medassist-count-caption { font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+.medassist-facility-results-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.medassist-facility-item { padding: 12px; border-radius: 14px; border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); display: flex; flex-direction: column; gap: 6px; }
+.medassist-facility-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.medassist-facility-name { margin: 0; font-size: 14px; font-weight: 700; color: var(--md-sys-color-on-surface); }
+.medassist-facility-address { margin: 2px 0 0; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+.medassist-facility-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.medassist-facility-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+.medassist-muted-note { margin: 0; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+
+@media (max-width: 600px) {
+  .medassist-modal-backdrop { padding: 0; align-items: flex-end; }
+  .medassist-modal-surface { max-width: 100%; max-height: 92dvh; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding: 18px 16px; }
+  .medassist-dialog-primary-pair,
+  .medassist-precautions-meta-strip,
+  .medassist-hospital-search-controls { grid-template-columns: minmax(0, 1fr); }
+  .medassist-dialog-footer-actions { justify-content: stretch; }
+  .medassist-dialog-footer-actions > * { flex: 1; }
+}

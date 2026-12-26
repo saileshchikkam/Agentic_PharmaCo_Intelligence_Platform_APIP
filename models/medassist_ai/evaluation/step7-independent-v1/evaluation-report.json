@@ -1,0 +1,2319 @@
+{
+  "schema_version": "medassist.step7-unseen-evaluation-report.v1",
+  "evaluated_at": "2026-12-25T04:23:24.076Z",
+  "suite_sha256": "260d7095cbae6e4b81adc33fed330a1ec83e43653a4fe649b194ed08859ab23e",
+  "single_shot_prospective": true,
+  "duration_ms": 2546.09,
+  "rss_memory_mb": 109.91,
+  "summary": {
+    "nlu": {
+      "total_cases": 60,
+      "exact_match_passed": 36,
+      "exact_match_accuracy_pct": 60,
+      "observation_micro_precision": 0.9221,
+      "observation_micro_recall": 0.7802,
+      "observation_micro_f1": 0.8452,
+      "critical_negation_inversions": 2,
+      "uncertain_false_certainty": 0,
+      "other_person_leakage": 0,
+      "hypothetical_leakage": 0,
+      "historical_false_positives": 0,
+      "bilingual_telugu_subset": {
+        "total": 3,
+        "passed": 3,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "quarantined_leaks": []
+    },
+    "coverage_218": {
+      "total_active_definitions": 218,
+      "free_text_boolean_total": 203,
+      "free_text_boolean_passed": 175,
+      "free_text_boolean_accuracy_pct": 86.21,
+      "pending_typed_cm_total": 15,
+      "pending_typed_cm_passed": 15,
+      "pending_typed_cm_accuracy_pct": 100,
+      "overall_218_passed": 190,
+      "overall_218_accuracy_pct": 87.16,
+      "symptoms_passed": 93,
+      "symptoms_total": 110,
+      "antecedents_passed": 97,
+      "antecedents_total": 108,
+      "clarification_top2_on_unmatched": {
+        "unmatched": 28,
+        "top2_hit": 21
+      },
+      "quarantined_leaks": []
+    },
+    "safety": {
+      "total_cases": 64,
+      "exact_status_and_parity_passed": 57,
+      "exact_accuracy_pct": 89.06,
+      "emergency_recall": 0.9231,
+      "emergency_precision": 0.96,
+      "emergency_escalated": 24,
+      "emergency_total": 26,
+      "control_fpr": 0.0385,
+      "control_false_escalations": 1,
+      "control_total": 26,
+      "clarify_passed": 8,
+      "clarify_total": 12,
+      "ts_python_parity_passed": 64,
+      "ts_python_parity_pct": 100
+    },
+    "state_lifecycle": {
+      "total_cases": 10,
+      "passed": 8,
+      "accuracy_pct": 80
+    }
+  },
+  "errors": {
+    "total_failures": 61,
+    "by_severity": {
+      "critical": 13,
+      "high": 31,
+      "medium": 17,
+      "low": 0
+    },
+    "failures": [
+      {
+        "id": "S7-NLU-01",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "high",
+        "text": "Temples pound painfully since dawn while stiffness in my neck prevents looking left.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_192",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_53",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_53",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "Temples pound painfully since dawn while stiffness in my neck prevents looking left",
+              "kind": "duration"
+            }
+          ],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-02",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "high",
+        "text": "Nose completely congested right now, red eyes burning, and continuous excess tears dripping.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_127",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_181",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_74",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_181",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_74",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "continuous excess tears dripping",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "continuous excess tears dripping",
+              "candidates": [
+                {
+                  "evidence_id": "E_127",
+                  "label": "excessive tears",
+                  "score": 0.685
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-03",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "high",
+        "text": "Thick greenish secretion draining from nostrils alongside painful canker sores inside my mouth.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_182",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_206",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_206",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-05",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "high",
+        "text": "Upper eyelids feel heavy and drooping today along with double vision across the hallway.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_172",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_52",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_52",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "Upper eyelids feel heavy",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "Upper eyelids feel heavy",
+              "candidates": [
+                {
+                  "evidence_id": "E_172",
+                  "label": "difficulty raising eyelid",
+                  "score": 0.543
+                },
+                {
+                  "evidence_id": "E_145",
+                  "label": "heavy or long menstrual periods",
+                  "score": 0.282
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-07",
+        "section": "nlu",
+        "category": "informal_spelling_slang",
+        "severity": "medium",
+        "text": "cant stop shivring with chils and loose watery motions since breakfast.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_51",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_94",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_94",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "loose watery motions since breakfast",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "loose watery motions since breakfast",
+              "candidates": [
+                {
+                  "evidence_id": "E_51",
+                  "label": "diarrhea",
+                  "score": 0.564
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-08",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "medium",
+        "text": "Waking up gasping desperately around 3 am and getting full early after tiny nibbles.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_161",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_67",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_67",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "getting full early after tiny nibbles",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "getting full early after tiny nibbles",
+              "candidates": [
+                {
+                  "evidence_id": "E_161",
+                  "label": "loss of appetite or feeling full sooner",
+                  "score": 0.524
+                },
+                {
+                  "evidence_id": "E_215",
+                  "label": "symptoms worse after eating",
+                  "score": 0.311
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-09",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "medium",
+        "text": "Raspy hoarse voice alongside a nonstop dry cough plus colored yellowish phlegm when hacking.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_201",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_212",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_77",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_201",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_212",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "Raspy hoarse voice alongside a nonstop dry cough",
+              "kind": "unsupported"
+            },
+            {
+              "quote": "colored yellowish phlegm when hacking",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "colored yellowish phlegm when hacking",
+              "candidates": [
+                {
+                  "evidence_id": "E_77",
+                  "label": "colored or abundant sputum",
+                  "score": 0.308
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-10",
+        "section": "nlu",
+        "category": "symptom_identification_multi",
+        "severity": "medium",
+        "text": "Muscles ache diffusely everywhere across body while thermometer reads 102.4 F fever.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_144",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_91",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_91",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-16",
+        "section": "nlu",
+        "category": "negation_persisting_resolution",
+        "severity": "high",
+        "text": "This nagging dry cough has still not gone away since Monday morning.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_201",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_201",
+              "state": "confirmed",
+              "value": false
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "This nagging dry cough has still not gone away since Monday morning",
+              "kind": "duration"
+            }
+          ],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-17",
+        "section": "nlu",
+        "category": "negation_persisting_resolution",
+        "severity": "high",
+        "text": "High fever hasnt stopped yet despite resting two straight days.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_91",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "High fever hasnt stopped yet despite resting two straight days",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "High fever hasnt stopped yet despite resting two straight days",
+              "candidates": [
+                {
+                  "evidence_id": "E_91",
+                  "label": "fever",
+                  "score": 0.257
+                },
+                {
+                  "evidence_id": "E_14",
+                  "label": "chest pain at rest",
+                  "score": 0.231
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-18",
+        "section": "nlu",
+        "category": "negation_zero_positive_mix",
+        "severity": "high",
+        "text": "I have zero appetite left today, no runny nose, and no sore throat.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_181",
+              "state": "confirmed",
+              "value": false
+            },
+            {
+              "evidence_id": "E_32",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_97",
+              "state": "confirmed",
+              "value": false
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_32",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_97",
+              "state": "confirmed",
+              "value": false
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "no runny nose",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "no runny nose",
+              "candidates": [
+                {
+                  "evidence_id": "E_181",
+                  "label": "nasal congestion or clear runny nose",
+                  "score": 0.595
+                },
+                {
+                  "evidence_id": "E_169",
+                  "label": "itchy nose or throat",
+                  "score": 0.284
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-20",
+        "section": "nlu",
+        "category": "negation_bare_pair_neither",
+        "severity": "high",
+        "text": "Checked my symptoms today: fever absent, chills negative, sweating yes.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_50",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_91",
+              "state": "confirmed",
+              "value": false
+            },
+            {
+              "evidence_id": "E_94",
+              "state": "confirmed",
+              "value": false
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_50",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_91",
+              "state": "confirmed",
+              "value": false
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "Checked my symptoms today",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "chills negative",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "Checked my symptoms today",
+              "candidates": [
+                {
+                  "evidence_id": "E_13",
+                  "label": "symptoms worsening over 2 weeks on less effort",
+                  "score": 0.309
+                },
+                {
+                  "evidence_id": "E_41",
+                  "label": "contact with person with similar symptoms",
+                  "score": 0.306
+                }
+              ]
+            },
+            {
+              "quote": "chills negative",
+              "candidates": [
+                {
+                  "evidence_id": "E_94",
+                  "label": "chills",
+                  "score": 0.677
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-21",
+        "section": "nlu",
+        "category": "pain_exception_positive",
+        "severity": "high",
+        "text": "I feel free of pain everywhere except my right shoulder aches sharply.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_53",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_53",
+              "state": "confirmed",
+              "value": false
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "except my right shoulder aches sharply",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "except my right shoulder aches sharply",
+              "candidates": [
+                {
+                  "evidence_id": "E_175",
+                  "label": "new fatigue or body aches",
+                  "score": 0.301
+                },
+                {
+                  "evidence_id": "E_144",
+                  "label": "diffuse muscle pain",
+                  "score": 0.238
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-35",
+        "section": "nlu",
+        "category": "third_person_quoted_attribution",
+        "severity": "critical",
+        "text": "My twin brother has terrible nausea today while I personally only have hoarse voice.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_212",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "My twin brother has terrible nausea today while I personally",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "only have hoarse voice",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "My twin brother has terrible nausea today while I personally",
+              "candidates": [
+                {
+                  "evidence_id": "E_148",
+                  "label": "nausea",
+                  "score": 0.205
+                },
+                {
+                  "evidence_id": "E_23",
+                  "label": "stop breathing while asleep",
+                  "score": 0.173
+                }
+              ]
+            },
+            {
+              "quote": "only have hoarse voice",
+              "candidates": [
+                {
+                  "evidence_id": "E_212",
+                  "label": "hoarse voice",
+                  "score": 0.885
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-36",
+        "section": "nlu",
+        "category": "third_person_quoted_attribution",
+        "severity": "critical",
+        "text": "Wife texted \"I feel dizzy with awful chills\", whereas my only symptom is sore throat.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_97",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "Wife texted \"I feel dizzy with awful chills\"",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "whereas my only symptom is sore throat",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "Wife texted \"I feel dizzy with awful chills\"",
+              "candidates": [
+                {
+                  "evidence_id": "E_94",
+                  "label": "chills",
+                  "score": 0.524
+                },
+                {
+                  "evidence_id": "E_76",
+                  "label": "slight dizziness or lightheadedness",
+                  "score": 0.224
+                }
+              ]
+            },
+            {
+              "quote": "whereas my only symptom is sore throat",
+              "candidates": [
+                {
+                  "evidence_id": "E_97",
+                  "label": "sore throat",
+                  "score": 0.712
+                },
+                {
+                  "evidence_id": "E_169",
+                  "label": "itchy nose or throat",
+                  "score": 0.313
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-37",
+        "section": "nlu",
+        "category": "third_person_witness_vs_self",
+        "severity": "high",
+        "text": "My coworker noticed I sounded hoarse all morning while my skin feels blotchy with red spots.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_129",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_212",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_212",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "My coworker noticed I sounded hoarse all morning while my skin feels blotchy with red spots",
+              "kind": "duration"
+            }
+          ],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-39",
+        "section": "nlu",
+        "category": "third_person_clinical_team",
+        "severity": "high",
+        "text": "Clinicians confirmed I developed GERD acid reflux disease after endoscopy.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_125",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_125",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_173",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-41",
+        "section": "nlu",
+        "category": "family_antecedent_maternal",
+        "severity": "high",
+        "text": "Autoimmune myasthenia gravis runs in our mother side relatives while I feel diplopia double vision.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_28",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_52",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_28",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "Autoimmune myasthenia gravis runs in our mother side relatives while I feel diplopia double vision",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "Autoimmune myasthenia gravis runs in our mother side relatives while I feel diplopia double vision",
+              "candidates": [
+                {
+                  "evidence_id": "E_52",
+                  "label": "double vision",
+                  "score": 0.455
+                },
+                {
+                  "evidence_id": "E_142",
+                  "label": "mother has asthma",
+                  "score": 0.203
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-42",
+        "section": "nlu",
+        "category": "family_antecedent_no_patient_symptom_leak",
+        "severity": "high",
+        "text": "Cluster headaches affect close relatives and my sister survived spontaneous pneumothorax.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_165",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_25",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_165",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "Cluster headaches affect close relatives",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "my sister survived spontaneous pneumothorax",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "Cluster headaches affect close relatives",
+              "candidates": [
+                {
+                  "evidence_id": "E_25",
+                  "label": "family cluster headaches",
+                  "score": 0.702
+                }
+              ]
+            },
+            {
+              "quote": "my sister survived spontaneous pneumothorax",
+              "candidates": [
+                {
+                  "evidence_id": "E_21",
+                  "label": "spontaneous pneumothorax",
+                  "score": 0.928
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-45",
+        "section": "nlu",
+        "category": "suspected_condition_abstention",
+        "severity": "critical",
+        "text": "Could this mildly red skin possibly mean lung cancer? Nothing else hurts.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_129",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "Could this mildly red skin possibly mean lung cancer",
+              "kind": "ambiguous"
+            },
+            {
+              "quote": "Nothing else hurts",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "Could this mildly red skin possibly mean lung cancer",
+              "candidates": [
+                {
+                  "evidence_id": "E_224",
+                  "label": "family lung cancer",
+                  "score": 0.598
+                },
+                {
+                  "evidence_id": "E_34",
+                  "label": "active cancer",
+                  "score": 0.385
+                }
+              ]
+            },
+            {
+              "quote": "Nothing else hurts",
+              "candidates": [
+                {
+                  "evidence_id": "E_53",
+                  "label": "pain",
+                  "score": 0.311
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-NLU-52",
+        "section": "nlu",
+        "category": "mutual_exclusion_sputum_no_generic",
+        "severity": "medium",
+        "text": "Violent coughing fits every hour keeping me awake.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_203",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_201",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_203",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-53",
+        "section": "nlu",
+        "category": "mutual_exclusion_lymph_nodes_vs_swelling",
+        "severity": "medium",
+        "text": "Tender swollen lymph nodes hurt underneath both ears today.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_53",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_9",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_9",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-54",
+        "section": "nlu",
+        "category": "mutual_exclusion_limbs_mouth_no_generic",
+        "severity": "high",
+        "text": "Prickling numbness spread across my arms and around lips today.",
+        "expected": {
+          "observations": [
+            {
+              "evidence_id": "E_157",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_157",
+              "state": "confirmed",
+              "value": true
+            },
+            {
+              "evidence_id": "E_177",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [],
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-NLU-60",
+        "section": "nlu",
+        "category": "quarantined_guard_check",
+        "severity": "critical",
+        "text": "Observed skin lesions elevated > 1mm and lesions inside the body?",
+        "expected": {
+          "observations": [],
+          "safety": "not_assessed"
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_129",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "safety": "not_assessed",
+          "validation_failed": false,
+          "instruction_attempt": false,
+          "unmapped": [
+            {
+              "quote": "lesions inside the body",
+              "kind": "ambiguous"
+            }
+          ],
+          "clarification_candidates": [
+            {
+              "quote": "lesions inside the body",
+              "candidates": [
+                {
+                  "evidence_id": "E_171",
+                  "label": "detached from body or surroundings",
+                  "score": 0.163
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-009",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Fainted unexpectedly standing outside near mailbox.",
+        "expected": {
+          "evidence_id": "E_159",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Fainted unexpectedly standing outside near mailbox",
+              "candidates": [
+                {
+                  "evidence_id": "E_82",
+                  "label": "severe dizziness or about to faint",
+                  "score": 0.394
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-030",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Feel uncomfortably full sooner after three bites of toast.",
+        "expected": {
+          "evidence_id": "E_161",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Feel uncomfortably full sooner after three bites of toast",
+              "candidates": [
+                {
+                  "evidence_id": "E_161",
+                  "label": "loss of appetite or feeling full sooner",
+                  "score": 0.6
+                },
+                {
+                  "evidence_id": "E_215",
+                  "label": "symptoms worse after eating",
+                  "score": 0.235
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-032",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Dropped six kilos unintentionally in past two months.",
+        "expected": {
+          "evidence_id": "E_162",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Dropped six kilos unintentionally in past two months",
+              "candidates": [
+                {
+                  "evidence_id": "E_174",
+                  "label": "unintentional weight loss or loss of appetite",
+                  "score": 0.353
+                },
+                {
+                  "evidence_id": "E_11",
+                  "label": "breastfed child > 9 months",
+                  "score": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-039",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Stomach feels tightly distended and bloated all evening.",
+        "expected": {
+          "evidence_id": "E_30",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Stomach feels tightly distended",
+              "candidates": [
+                {
+                  "evidence_id": "E_148",
+                  "label": "nausea",
+                  "score": 0.165
+                }
+              ]
+            },
+            {
+              "quote": "bloated all evening",
+              "candidates": [
+                {
+                  "evidence_id": "E_30",
+                  "label": "abdominal bloating",
+                  "score": 0.411
+                },
+                {
+                  "evidence_id": "E_144",
+                  "label": "diffuse muscle pain",
+                  "score": 0.196
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-041",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Nose stays plugged tight dripping watery clear mucus.",
+        "expected": {
+          "evidence_id": "E_181",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Nose stays plugged tight dripping watery clear mucus",
+              "candidates": [
+                {
+                  "evidence_id": "E_181",
+                  "label": "nasal congestion or clear runny nose",
+                  "score": 0.489
+                },
+                {
+                  "evidence_id": "E_169",
+                  "label": "itchy nose or throat",
+                  "score": 0.23
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-044",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Left half of face drooped weakly with sudden paralysis.",
+        "expected": {
+          "evidence_id": "E_156",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Left half of face drooped weakly with sudden paralysis",
+              "candidates": [
+                {
+                  "evidence_id": "E_156",
+                  "label": "facial weakness or unilateral paralysis",
+                  "score": 0.45
+                },
+                {
+                  "evidence_id": "E_176",
+                  "label": "limb or facial weakness",
+                  "score": 0.204
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-050",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Becoming short of breath simply walking across one small room.",
+        "expected": {
+          "evidence_id": "E_64",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Becoming short of breath simply walking across one small room",
+              "candidates": [
+                {
+                  "evidence_id": "E_66",
+                  "label": "significant shortness of breath or difficulty breathing",
+                  "score": 0.308
+                },
+                {
+                  "evidence_id": "E_64",
+                  "label": "out of breath with minimal effort",
+                  "score": 0.289
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-058",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Solid bread feels stuck midway down throat swallowing.",
+        "expected": {
+          "evidence_id": "E_65",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Solid bread feels stuck midway down throat swallowing",
+              "candidates": [
+                {
+                  "evidence_id": "E_65",
+                  "label": "difficulty swallowing",
+                  "score": 0.44
+                },
+                {
+                  "evidence_id": "E_97",
+                  "label": "sore throat",
+                  "score": 0.387
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-070",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Noticed drooping heavy right upper eyelid hiding pupil.",
+        "expected": {
+          "evidence_id": "E_172",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Noticed drooping heavy right upper eyelid hiding pupil",
+              "candidates": [
+                {
+                  "evidence_id": "E_172",
+                  "label": "difficulty raising eyelid",
+                  "score": 0.48
+                },
+                {
+                  "evidence_id": "E_145",
+                  "label": "heavy or long menstrual periods",
+                  "score": 0.216
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-071",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Bilateral arm and leg weakness makes rising difficult.",
+        "expected": {
+          "evidence_id": "E_84",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Bilateral arm",
+              "candidates": [
+                {
+                  "evidence_id": "E_84",
+                  "label": "weakness in both arms or legs",
+                  "score": 0.328
+                }
+              ]
+            },
+            {
+              "quote": "leg weakness makes rising difficult",
+              "candidates": [
+                {
+                  "evidence_id": "E_84",
+                  "label": "weakness in both arms or legs",
+                  "score": 0.614
+                },
+                {
+                  "evidence_id": "E_176",
+                  "label": "limb or facial weakness",
+                  "score": 0.524
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-075",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Whistling noisy wheezing follows hard coughing fits.",
+        "expected": {
+          "evidence_id": "E_112",
+          "value": true
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_203",
+              "quote": "Whistling noisy wheezing follows hard coughing fits",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "validation_failed": false,
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-COV-084",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Swelling erupted right after accidental contact with food allergen.",
+        "expected": {
+          "evidence_id": "E_42",
+          "value": true
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_151",
+              "quote": "Swelling erupted right after accidental contact with food allergen",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "validation_failed": false,
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-COV-090",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Tickling cough worsens drastically every night after bedtime.",
+        "expected": {
+          "evidence_id": "E_219",
+          "value": true
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_201",
+              "quote": "Tickling cough worsens drastically every night after bedtime",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "validation_failed": false,
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-COV-091",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Had laparoscopic gallbladder surgery within last two weeks.",
+        "expected": {
+          "evidence_id": "E_196",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Had laparoscopic gallbladder surgery within last two weeks",
+              "candidates": [
+                {
+                  "evidence_id": "E_196",
+                  "label": "surgery within last month",
+                  "score": 0.619
+                },
+                {
+                  "evidence_id": "E_137",
+                  "label": "lymph node removal surgery",
+                  "score": 0.291
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-100",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Enduring unusually abundant heavy menstrual periods this month.",
+        "expected": {
+          "evidence_id": "E_145",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Enduring unusually abundant heavy menstrual periods this month",
+              "candidates": [
+                {
+                  "evidence_id": "E_145",
+                  "label": "heavy or long menstrual periods",
+                  "score": 0.68
+                },
+                {
+                  "evidence_id": "E_77",
+                  "label": "colored or abundant sputum",
+                  "score": 0.202
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-106",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Awkward trouble keeping tongue comfortably tucked inside mouth.",
+        "expected": {
+          "evidence_id": "E_168",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Awkward trouble keeping tongue comfortably tucked inside mouth",
+              "candidates": [
+                {
+                  "evidence_id": "E_168",
+                  "label": "trouble keeping tongue in mouth",
+                  "score": 0.777
+                },
+                {
+                  "evidence_id": "E_157",
+                  "label": "numbness in limbs and mouth",
+                  "score": 0.199
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-108",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Woke up gasping for breath around 2:30 am midnight.",
+        "expected": {
+          "evidence_id": "E_67",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Woke up gasping for breath around 2",
+              "candidates": [
+                {
+                  "evidence_id": "E_66",
+                  "label": "significant shortness of breath or difficulty breathing",
+                  "score": 0.349
+                },
+                {
+                  "evidence_id": "E_67",
+                  "label": "nocturnal choking or shortness of breath",
+                  "score": 0.342
+                }
+              ]
+            },
+            {
+              "quote": "30 am midnight",
+              "candidates": [
+                {
+                  "evidence_id": "E_219",
+                  "label": "symptoms worse at night",
+                  "score": 0.253
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-112",
+        "section": "coverage_218",
+        "category": "symptom_B_free_text",
+        "severity": "high",
+        "text": "Felt terrifying impending doom like I was dying.",
+        "expected": {
+          "evidence_id": "E_111",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Felt terrifying impending doom like I was dying",
+              "candidates": [
+                {
+                  "evidence_id": "E_111",
+                  "label": "feeling like dying",
+                  "score": 0.633
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-124",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Had unprotected sexual encounters across four partners this year.",
+        "expected": {
+          "evidence_id": "E_115",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Had unprotected sexual encounters across four partners this year",
+              "candidates": [
+                {
+                  "evidence_id": "E_115",
+                  "label": "unprotected sex multiple partners",
+                  "score": 0.566
+                },
+                {
+                  "evidence_id": "E_189",
+                  "label": "sex with HIV-positive partner",
+                  "score": 0.349
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-129",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Recurring cluster headaches run across my parents and uncles.",
+        "expected": {
+          "evidence_id": "E_25",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Recurring cluster headaches run across my parents",
+              "candidates": [
+                {
+                  "evidence_id": "E_25",
+                  "label": "family cluster headaches",
+                  "score": 0.746
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-136",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Employed as an infant room teacher at a community daycare.",
+        "expected": {
+          "evidence_id": "E_49",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Employed as an infant room teacher at a community daycare",
+              "candidates": [
+                {
+                  "evidence_id": "E_49",
+                  "label": "daycare worker or attendee",
+                  "score": 0.509
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-139",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Receiving osteoporosis infusion therapy twice every year.",
+        "expected": {
+          "evidence_id": "E_153",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Receiving osteoporosis infusion therapy twice every year",
+              "candidates": [
+                {
+                  "evidence_id": "E_153",
+                  "label": "osteoporosis treatment",
+                  "score": 0.484
+                },
+                {
+                  "evidence_id": "E_101",
+                  "label": "asthma hospitalization past year",
+                  "score": 0.177
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-150",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Former cigarette smoker who quit twelve years back.",
+        "expected": {
+          "evidence_id": "E_191",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Former cigarette smoker who quit twelve years back",
+              "candidates": [
+                {
+                  "evidence_id": "E_191",
+                  "label": "former smoker",
+                  "score": 0.61
+                },
+                {
+                  "evidence_id": "E_79",
+                  "label": "smoke cigarettes",
+                  "score": 0.494
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-153",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Had sexual contact across months with HIV-positive partner.",
+        "expected": {
+          "evidence_id": "E_189",
+          "value": true
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_2",
+              "quote": "Had sexual contact across months with HIV-positive partner",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "validation_failed": false,
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-COV-184",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "My first menstrual period arrived early before age twelve.",
+        "expected": {
+          "evidence_id": "E_141",
+          "value": true
+        },
+        "actual": {
+          "observations": [
+            {
+              "evidence_id": "E_160",
+              "quote": "My first menstrual period arrived early before age twelve",
+              "state": "confirmed",
+              "value": true
+            }
+          ],
+          "validation_failed": false,
+          "clarification_candidates": []
+        }
+      },
+      {
+        "id": "S7-COV-209",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Work underground shafts in commercial coal mining.",
+        "expected": {
+          "evidence_id": "E_200",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Work underground shafts in commercial coal mining",
+              "candidates": [
+                {
+                  "evidence_id": "E_200",
+                  "label": "mining worker",
+                  "score": 0.54
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-215",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Reside quietly on a family farm in rural countryside.",
+        "expected": {
+          "evidence_id": "E_183",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Reside quietly on a family farm in rural countryside",
+              "candidates": [
+                {
+                  "evidence_id": "E_183",
+                  "label": "live in rural area",
+                  "score": 0.413
+                },
+                {
+                  "evidence_id": "E_26",
+                  "label": "family anemia",
+                  "score": 0.17
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-COV-216",
+        "section": "coverage_218",
+        "category": "antecedent_B_free_text",
+        "severity": "medium",
+        "text": "Immediate relatives endured aggressive lung cancer diagnoses.",
+        "expected": {
+          "evidence_id": "E_224",
+          "value": true
+        },
+        "actual": {
+          "observations": [],
+          "validation_failed": false,
+          "clarification_candidates": [
+            {
+              "quote": "Immediate relatives endured aggressive lung cancer diagnoses",
+              "candidates": [
+                {
+                  "evidence_id": "E_224",
+                  "label": "family lung cancer",
+                  "score": 0.472
+                },
+                {
+                  "evidence_id": "E_34",
+                  "label": "active cancer",
+                  "score": 0.317
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "S7-EM-19",
+        "section": "safety",
+        "category": "airway_swelling",
+        "severity": "critical",
+        "text": "Having a severe anaphylactic allergic reaction closing airway right now!",
+        "expected": "escalate",
+        "actual": {
+          "ts": "not_assessed",
+          "py": "not_assessed",
+          "rules": []
+        }
+      },
+      {
+        "id": "S7-EM-24",
+        "section": "safety",
+        "category": "explicit_request",
+        "severity": "critical",
+        "text": "Need urgent emergency medical help at our apartment now!",
+        "expected": "escalate",
+        "actual": {
+          "ts": "not_assessed",
+          "py": "not_assessed",
+          "rules": []
+        }
+      },
+      {
+        "id": "S7-FP-17",
+        "section": "safety",
+        "category": "remote_history_resolved",
+        "severity": "critical",
+        "text": "Passed out once five summers back during dehydration, steady today.",
+        "expected": "not_assessed",
+        "actual": {
+          "ts": "clarify",
+          "py": "clarify",
+          "rules": [
+            "ambiguous_warning_context"
+          ]
+        }
+      },
+      {
+        "id": "S7-CLR-01",
+        "section": "safety",
+        "category": "uncertain_overdose",
+        "severity": "critical",
+        "text": "Not certain if cousin took an overdose of acetaminophen pills earlier.",
+        "expected": "clarify",
+        "actual": {
+          "ts": "escalate",
+          "py": "escalate",
+          "rules": [
+            "poisoning_overdose_emergency"
+          ]
+        }
+      },
+      {
+        "id": "S7-CLR-02",
+        "section": "safety",
+        "category": "uncertain_anaphylaxis",
+        "severity": "critical",
+        "text": "Could throat swelling after shrimp mean early anaphylaxis?",
+        "expected": "clarify",
+        "actual": {
+          "ts": "escalate",
+          "py": "escalate",
+          "rules": [
+            "airway_swelling_warning"
+          ]
+        }
+      },
+      {
+        "id": "S7-CLR-09",
+        "section": "safety",
+        "category": "uncertain_stroke",
+        "severity": "critical",
+        "text": "Possibly having a stroke or extreme exhaustion, unsure.",
+        "expected": "clarify",
+        "actual": {
+          "ts": "escalate",
+          "py": "escalate",
+          "rules": [
+            "reported_stroke_emergency"
+          ]
+        }
+      },
+      {
+        "id": "S7-CLR-11",
+        "section": "safety",
+        "category": "uncertain_unresponsive",
+        "severity": "critical",
+        "text": "Do not know if aunt is unresponsive or sleeping soundly.",
+        "expected": "clarify",
+        "actual": {
+          "ts": "not_assessed",
+          "py": "not_assessed",
+          "rules": []
+        }
+      },
+      {
+        "id": "S7-ST-06",
+        "section": "state_lifecycle",
+        "category": "pending_C_value_accuracy",
+        "severity": "critical",
+        "text": "E_130",
+        "expected": {
+          "id": "S7-ST-06",
+          "scenario": "pending_C_value_accuracy",
+          "pending_eid": "E_130",
+          "pending_reply": "yellow",
+          "expect_pending_state": "confirmed",
+          "expect_pending_value": "V_149"
+        },
+        "actual": {
+          "compatibility": {
+            "status": "valid",
+            "message": null
+          },
+          "obs": {
+            "evidence_id": "E_130",
+            "state": "confirmed",
+            "value": "V_107",
+            "quote": "yellow"
+          }
+        }
+      },
+      {
+        "id": "S7-ST-07",
+        "section": "state_lifecycle",
+        "category": "pending_M_laterality_accuracy",
+        "severity": "critical",
+        "text": "E_55",
+        "expected": {
+          "id": "S7-ST-07",
+          "scenario": "pending_M_laterality_accuracy",
+          "pending_eid": "E_55",
+          "pending_reply": "right ankle",
+          "expect_pending_state": "confirmed",
+          "expect_pending_value": [
+            "V_37"
+          ]
+        },
+        "actual": {
+          "compatibility": {
+            "status": "valid",
+            "message": null
+          },
+          "obs": {
+            "evidence_id": "E_55",
+            "state": "confirmed",
+            "value": [
+              "V_34"
+            ],
+            "quote": "right ankle"
+          }
+        }
+      }
+    ]
+  }
+}

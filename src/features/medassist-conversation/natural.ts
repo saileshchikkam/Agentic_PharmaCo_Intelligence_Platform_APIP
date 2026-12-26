@@ -1,5 +1,5 @@
 import { anchors, labelIsSupported } from './concepts';
-import { correctionCue, negationCue, negatedResolution, reportClauses, uncertaintyCue } from './language-context';
+import { correctionCue, doubleNegAffirm, hasNegationCue, negatedResolution, reportClauses, uncertaintyCue } from './language-context';
 import { hasPainException } from './pain-scope';
 /** Conversational transport and proposals, separate from the frozen research API. */
 import { readDemoResult, readRequest, type Answer, type Context, type DemoResult, type Question } from '../model-a-research/contracts';
@@ -42,7 +42,7 @@ export type NaturalResult = {
         hard_limit: 10;
     };
     audit: {
-        filter_version: 'topical-candidates.v1'|'topical-candidates.v2';
+        filter_version: 'topical-candidates.v1'|'topical-candidates.v2'|'soft-boost-global.v3';
         candidate_ids: string[];
         frozen_feature_encoding: true;
         clinical_validation: false;
@@ -70,7 +70,7 @@ export function readNaturalRequest(v: any): NaturalRequest | null {
 export function readNaturalResult(v: any): NaturalResult | null {
     if (!object(v) || v.schema_version !== 'medassist.natural-result.v1' || !readDemoResult(v.result) || !v.result.handoff
         || !Number.isInteger(v.progress?.answered) || v.progress.answered < 0 || v.progress.answered > 10 || v.progress.target !== 8 || v.progress.hard_limit !== 10
-        || !['topical-candidates.v1','topical-candidates.v2'].includes(v.audit?.filter_version) || v.audit.frozen_feature_encoding !== true || v.audit.clinical_validation !== false
+        || !['topical-candidates.v1','topical-candidates.v2','soft-boost-global.v3'].includes(v.audit?.filter_version) || v.audit.frozen_feature_encoding !== true || v.audit.clinical_validation !== false
         || !Array.isArray(v.audit.candidate_ids) || v.audit.candidate_ids.length > 223 || !v.audit.candidate_ids.every((id: any) => typeof id === 'string' && /^E_\d{1,3}$/.test(id)))
         return null;
     return v;
@@ -171,7 +171,7 @@ export function readProposal(raw: any, text: string, vocabulary: NaturalVocabula
                 return reject('SITE_SPECIFIC_PAIN_DENIAL');
             const uncertain = uncertaintyCue.test(item.quote);
             // Broad negation/contradiction checks fail closed; explicit confirmation still required.
-            const negative = negationCue.test(item.quote) && !negatedResolution(item.quote) && !(d.evidence_id==='E_53'&&hasPainException(item.quote))
+            const negative = hasNegationCue(item.quote) && !negatedResolution(item.quote) && !doubleNegAffirm(item.quote) && !(d.evidence_id==='E_53'&&hasPainException(item.quote))
                 || d.evidence_id==='E_66'&&/\b(?:can breathe normally|breathing normally)\b/i.test(item.quote);
             if (uncertain || item.value === true && negative
                 || item.value === false && !negative && !/^\s*no[.!]?\s*$/i.test(item.quote))

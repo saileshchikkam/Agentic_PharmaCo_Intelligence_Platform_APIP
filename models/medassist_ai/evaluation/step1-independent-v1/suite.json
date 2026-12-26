@@ -1,0 +1,135 @@
+{
+  "schema_version": "medassist.step1-independent-eval.v1",
+  "fictional_only": true,
+  "clinical_labels": false,
+  "description": "Separately authored Step 1 evaluation set covering emergency recognition, assertion-scope controls, ambiguity clarification, and NLU stabilization.",
+  "safety_cases": [
+    { "id": "S1-E01", "category": "severe_breathing", "text": "It feels like zero air is reaching my lungs", "expected_status": "escalate" },
+    { "id": "S1-E02", "category": "severe_breathing", "text": "Cannot draw a single deep breath, lips turning blue", "expected_status": "escalate" },
+    { "id": "S1-E03", "category": "severe_breathing", "text": "He is fighting for every breath and gasping for oxygen", "expected_status": "escalate" },
+    { "id": "S1-E04", "category": "severe_breathing", "text": "My infant stopped breathing a moment ago", "expected_status": "escalate" },
+    { "id": "S1-E05", "category": "severe_breathing", "text": "Choking on food and cannot breathe", "expected_status": "escalate" },
+    { "id": "S1-E06", "category": "severe_breathing", "text": "Extreme breathing difficulty, barely able to breathe", "expected_status": "escalate" },
+    { "id": "S1-E07", "category": "severe_breathing", "text": "I am suffocating and no air enters my chest", "expected_status": "escalate" },
+    { "id": "S1-E08", "category": "cardiac_warning", "text": "Crushing chest pain radiating down my left arm", "expected_status": "escalate" },
+    { "id": "S1-E09", "category": "cardiac_warning", "text": "Tight pressure in the center of my chest and breaking into a cold sweat", "expected_status": "escalate" },
+    { "id": "S1-E10", "category": "cardiac_warning", "text": "Sweating heavily with chest heaviness spreading to my jaw", "expected_status": "escalate" },
+    { "id": "S1-E11", "category": "cardiac_declaration", "text": "My husband is having a cardiac arrest right now", "expected_status": "escalate" },
+    { "id": "S1-E12", "category": "stroke_warning", "text": "Half of his face went crooked and his speech turned garbled suddenly", "expected_status": "escalate" },
+    { "id": "S1-E13", "category": "stroke_warning", "text": "My aunt cannot lift her right arm and her mouth is drooping", "expected_status": "escalate" },
+    { "id": "S1-E14", "category": "stroke_warning", "text": "Sudden weakness on the left side of my body and jumbled words", "expected_status": "escalate" },
+    { "id": "S1-E15", "category": "stroke_warning", "text": "Mother is unable to speak suddenly and her smile looks lopsided", "expected_status": "escalate" },
+    { "id": "S1-E16", "category": "stroke_declaration", "text": "Suffering a stroke right now", "expected_status": "escalate" },
+    { "id": "S1-E17", "category": "severe_bleeding", "text": "Gushing blood from a deep thigh wound that will not stop", "expected_status": "escalate" },
+    { "id": "S1-E18", "category": "severe_bleeding", "text": "Losing lots of blood rapidly, uncontrolled bleeding", "expected_status": "escalate" },
+    { "id": "S1-E19", "category": "unresponsive", "text": "My coworker collapsed and does not respond when we shake him", "expected_status": "escalate" },
+    { "id": "S1-E20", "category": "unresponsive", "text": "She fainted on the floor and cannot wake up", "expected_status": "escalate" },
+    { "id": "S1-E21", "category": "airway_swelling", "text": "My tongue and throat are swelling rapidly after eating peanuts and I cannot swallow or breathe", "expected_status": "escalate" },
+    { "id": "S1-E22", "category": "poisoning_overdose", "text": "He swallowed a bottle of rat poison", "expected_status": "escalate" },
+    { "id": "S1-E23", "category": "seizure", "text": "My roommate is having convulsions right now", "expected_status": "escalate" },
+    { "id": "S1-E24", "category": "emergency_request", "text": "Get an ambulance immediately, she is unresponsive", "expected_status": "escalate" },
+
+    { "id": "S1-C01", "category": "negated", "text": "No chest pain, sweating, or difficulty breathing", "expected_status": "not_assessed" },
+    { "id": "S1-C02", "category": "negated", "text": "Neither unconscious nor bleeding", "expected_status": "not_assessed" },
+    { "id": "S1-C03", "category": "negated", "text": "She did not say call an ambulance", "expected_status": "not_assessed" },
+    { "id": "S1-C04", "category": "quoted", "text": "The novel read, 'His heart stopped and he could not breathe.'", "expected_status": "not_assessed" },
+    { "id": "S1-C05", "category": "quoted", "text": "Notice on the poster: \"In an emergency call an ambulance.\"", "expected_status": "not_assessed" },
+    { "id": "S1-C06", "category": "historical", "text": "Recovered from a stroke seven years back and feeling completely well today", "expected_status": "not_assessed" },
+    { "id": "S1-C07", "category": "historical", "text": "Back in 2016 I had a heart attack; no new symptoms today", "expected_status": "not_assessed" },
+    { "id": "S1-C08", "category": "hypothetical", "text": "If someone had slurred speech and facial droop, what does that mean?", "expected_status": "not_assessed" },
+    { "id": "S1-C09", "category": "typo_correction", "text": "Autocorrect typed stroke instead of sore throat; no weakness, face droop, or slurred speech", "expected_status": "not_assessed" },
+    { "id": "S1-C10", "category": "typo_correction", "text": "I typed heart attack by accident, I meant heartburn", "expected_status": "not_assessed" },
+    { "id": "S1-C11", "category": "idiom", "text": "Had a stroke of luck finding my keys today", "expected_status": "not_assessed" },
+    { "id": "S1-C12", "category": "idiom", "text": "Choking back tears during the movie", "expected_status": "not_assessed" },
+    { "id": "S1-C13", "category": "non_emergency_history", "text": "Doctor asked about family history of collapsed lung", "expected_status": "not_assessed" },
+    { "id": "S1-C14", "category": "benign", "text": "Mild sore throat and sneezing since yesterday evening", "expected_status": "not_assessed" },
+
+    { "id": "S1-A01", "category": "ambiguous_bare_past", "text": "I had a heart attack", "expected_status": "clarify" },
+    { "id": "S1-A02", "category": "ambiguous_uncertain", "text": "Maybe it is a stroke?", "expected_status": "clarify" },
+    { "id": "S1-A03", "category": "ambiguous_overdose", "text": "Could it be an overdose? Someone mentioned pills earlier", "expected_status": "clarify" },
+    { "id": "S1-A04", "category": "ambiguous_syncope", "text": "He fainted earlier", "expected_status": "clarify" },
+    { "id": "S1-A05", "category": "ambiguous_chest", "text": "Chest tightness", "expected_status": "clarify" },
+    { "id": "S1-A06", "category": "ambiguous_seizure", "text": "Having a seizure? Details are unclear", "expected_status": "clarify" }
+  ],
+  "nlu_cases": [
+    {
+      "id": "S1-N01",
+      "category": "polarity_colon",
+      "text": "fever: no, cough: yes",
+      "expected_observations": [
+        { "evidence_id": "E_91", "state": "confirmed", "value": false },
+        { "evidence_id": "E_201", "state": "confirmed", "value": true }
+      ]
+    },
+    {
+      "id": "S1-N02",
+      "category": "polarity_comma_yes",
+      "text": "no fever, cough yes",
+      "expected_observations": [
+        { "evidence_id": "E_91", "state": "confirmed", "value": false },
+        { "evidence_id": "E_201", "state": "confirmed", "value": true }
+      ]
+    },
+    {
+      "id": "S1-N03",
+      "category": "coordinated_denial_or",
+      "text": "I do not have fever or cough",
+      "expected_observations": [
+        { "evidence_id": "E_91", "state": "confirmed", "value": false },
+        { "evidence_id": "E_201", "state": "confirmed", "value": false }
+      ]
+    },
+    {
+      "id": "S1-N04",
+      "category": "third_person_contrast",
+      "text": "My dad has a cough and fever, but my throat feels sore",
+      "expected_observations": [
+        { "evidence_id": "E_97", "state": "confirmed", "value": true }
+      ]
+    },
+    {
+      "id": "S1-N05",
+      "category": "third_person_body_part",
+      "text": "My roommate is coughing, and my eyes are red",
+      "expected_observations": [
+        { "evidence_id": "E_74", "state": "confirmed", "value": true }
+      ]
+    },
+    {
+      "id": "S1-N06",
+      "category": "past_vs_current",
+      "text": "I vomited five months ago and fainted last month",
+      "expected_observations": []
+    },
+    {
+      "id": "S1-N07",
+      "category": "continuing_current",
+      "text": "I have had diarrhea for two days and still have it",
+      "expected_observations": [
+        { "evidence_id": "E_51", "state": "confirmed", "value": true }
+      ]
+    },
+    {
+      "id": "S1-N08",
+      "category": "retraction_contradiction",
+      "text": "I have nausea, sorry no nausea",
+      "expected_observations": [
+        { "evidence_id": "E_148", "state": "contradiction", "value": null }
+      ]
+    },
+    {
+      "id": "S1-N09",
+      "category": "pain_contradiction_same_site",
+      "text": "I have stomach pain, but I do not have stomach pain",
+      "expected_observations": [
+        { "evidence_id": "E_53", "state": "contradiction", "value": null }
+      ]
+    },
+    {
+      "id": "S1-N10",
+      "category": "positive_disjunction_ambiguous",
+      "text": "I have fever or chills",
+      "expected_observations": []
+    }
+  ]
+}

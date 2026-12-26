@@ -59,7 +59,7 @@ Documented ADR checkpoint: [guided reporting checkpoint](docs/adr/09-adr-1a-chec
 
 APIP aims to make suspected adverse drug reaction (ADR) reporting simple for patients and useful for the professionals who review it. It connects medical assistance, guided reporting, and evidence-based professional review in one platform.
 
-**Historical development status (October / early November checkpoints):** the running app offers welcome, patient-home, sign-in, fictional ADR drafts and a development-only MedAssist conversation using sealed Model A for adaptive questions. Constrained deterministic English understanding and optional backend-only Groq extraction propose evidence for explicit confirmation. UNKNOWN, negatives, unmentioned evidence and source context stay distinct; up to eight topical follow-ups produce a versioned fictional export. Independent provisional safety rules and consent-based external Maps search are implemented, but known heart-attack/stroke declaration misses remain unresolved. Model B, diagnosis and personalized clinical precautions stay disabled. Fictional ADR drafts save to local accounts with revision checks; local signup, cookie sessions and SQLite profiles work in development. Cloud/clinical workflows remain pending. This is not clinically validated or production-ready. See the [checkpoint and limitations](models/medassist_ai/docs/checkpoint-2026-10-25.md) and [roadmap](docs/roadmap.md).
+**Current research and prototype status (updated 2026-12-25):** the running app offers welcome, patient-home, sign-in, fictional ADR drafts, and the development-only MedAssist research prototype ([Step 7 closure report](docs/evaluation/medassist-step7-closure-and-evaluation.md), [UX redesign verification](docs/evaluation/medassist-ux-redesign-and-verification.md)) integrating sealed Model A adaptive questioning (`soft-boost-global.v3`), 218-field evidence understanding with explicit user confirmation, provisional safety/emergency assistance dialogs (`tel:108` / `112`), modal Precautions & A4 PDF export, on-demand consent-based Maps facility discovery (`GOOGLE_MAPS_API_KEY` required for live lookup; Google Maps fallback otherwise), and complete session summary export (`Download Session`). Independent provisional safety rules remain unreviewed clinically, **Model B remains disabled (`unable_to_assess`)**, and MedAssist remains restricted to fictional research use. Fictional ADR drafts save to local accounts with revision checks; local signup, cookie sessions and SQLite profiles work in development while cloud/clinical workflows remain pending. This is an academic research prototype, not clinically validated or production-ready. See the [checkpoint and limitations](models/medassist_ai/docs/checkpoint-2026-10-25.md) and [roadmap](docs/roadmap.md).
 
 ## The product
 
@@ -109,6 +109,14 @@ With Bun available, the intended local workflow is:
 bun install --frozen-lockfile
 bun run dev
 ```
+
+For unified research-mode MedAssist local evaluation (starting both the Python Model A research adapter on port 8766 and APIP development server on port 3000 with automatic port detection and loopback health checks):
+
+```sh
+npm run dev:medassist
+```
+
+See the [MedAssist Deployment Architecture](docs/architecture/medassist-deployment-architecture.md) for production container topology, non-root sandboxing, fail-closed guards, and compliance with the INR 500/month planning ceiling.
 
 Development uses loopback port `3000`; legacy APIs default off and cannot run in production. `dev` and `start` explicitly select runtime modes. See [runtime configuration](docs/development.md#legacy-api-security-boundary). In the current checkout, the frozen Bun install, frontend lint, and production build passed on 2026-10-17; a clean-clone setup and deployment remain unverified. See [development setup](docs/development.md). The optional AI key is server-side, and the current startup script does not automatically load `.env`.
 
