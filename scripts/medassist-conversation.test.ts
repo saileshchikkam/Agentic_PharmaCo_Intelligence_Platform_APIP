@@ -48,9 +48,10 @@ test('normal chat never renders the evidence collection and keeps details option
   assert.match(chat, /<details><summary>Demo scope and privacy/);
   assert.match(chat, /readNaturalResult/); assert.match(chat, /selection.question/);
   assert.match(css, /max-width: 1160px/); assert.match(css, /height: auto/);
-  assert.match(css, /\.conversation-messages[^}]+overflow: visible/);
+  assert.match(css, /\.conversation-messages[^}]+overflow-y: auto/);
+  assert.match(css, /\.conversation-assessment[^}]+overflow: visible/);
   assert.match(css, /\.conversation-layout[^}]+grid-template-columns: minmax\(0,1fr\) 260px/);
-  assert.match(chat, /showNavigation \|\| emergency/);
+  assert.match(chat, /dialogsState\.activeDialog === 'hospitals'/);
 });
 
 test('verified vocabulary traverses the existing private proxy; bad metadata and production fail closed', async () => {

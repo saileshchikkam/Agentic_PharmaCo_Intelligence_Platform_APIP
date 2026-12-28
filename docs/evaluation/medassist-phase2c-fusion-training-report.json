@@ -1,24 +1,24 @@
 {
   "schema_version": "medassist.phase2c-fusion-training.v1",
-  "trained_at": "2026-12-28T12:23:22Z",
-  "total_seconds": 456.53,
-  "rss_memory_mb": 501.27,
+  "trained_at": "2026-12-28T15:11:52Z",
+  "total_seconds": 354.43,
+  "rss_memory_mb": 604.42,
   "selected_config": {
-    "model": "fusion_linear_svc_c0.8",
-    "dense_scale": 2.2,
-    "proto_alpha": 0.32,
+    "model": "fusion_linear_svc_c1.2",
+    "dense_scale": 2.8,
+    "proto_alpha": 0.25,
     "prob_th": 0.54,
     "oos_th": 0.44,
-    "val_exact_acc_pct": 92.46,
-    "val_micro_precision": 0.9545,
-    "val_micro_recall": 0.9635,
-    "val_micro_f1": 0.959,
+    "val_exact_acc_pct": 93.69,
+    "val_micro_precision": 0.967,
+    "val_micro_recall": 0.9658,
+    "val_micro_f1": 0.9664,
     "val_oos_fp": 1,
     "val_oos_fpr_pct": 3.12,
-    "score": 1.4871,
-    "train_s": 37.52
+    "score": 1.502,
+    "train_s": 39.24
   },
   "artifact_path": "models/medassist_ai/nlu/nlu-fusion.v1.json",
-  "artifact_size_mb": 9.81,
-  "nonzero_sparse_weights": 531377
+  "artifact_size_mb": 8.98,
+  "nonzero_sparse_weights": 476090
 }

@@ -11,7 +11,7 @@ _QUOTED_SPANS = re.compile(
 
 
 _UNCERTAIN_IF_PREFIX = re.compile(
-    r'\b(not sure|unsure|uncertain|not certain|wonder(?:ing)?|do not know|doubt(?:ing)?)\s+if\b',
+    r'\b(not\s+(?:really\s+|quite\s+)?sure|unsure|uncertain|not\s+(?:really\s+|quite\s+)?certain|wonder(?:ing)?|do not know|doubt(?:ing)?)\s+if\b',
     re.IGNORECASE,
 )
 _strip_uncertain_if = lambda text: _UNCERTAIN_IF_PREFIX.sub(r'\1 whether', text)

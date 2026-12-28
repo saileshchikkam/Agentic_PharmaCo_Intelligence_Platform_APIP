@@ -87,7 +87,9 @@ function extractNaturalCategoricalValue(text: string, q: Question, labels: Recor
   // Numeric scale C questions (0..10)
   const isNumericScale = q.possible_values.includes(0) && q.possible_values.includes(10);
   if (isNumericScale) {
-    const cleanedScale = stripped.replace(/\b(?:out\s+of|\/)\s*10\b/gi, '').replace(/\b\d+\s*(?:hours?|days?|weeks?|months?)\b/gi, '');
+    const cleanedScale = stripped
+      .replace(/\b(?:(?:out\s+of|on\s+a|\/)\s*(?:10(?:\s*(?:point\s+)?scale)?)|(?:scale\s+of\s+10))\b/gi, '')
+      .replace(/\b\d+\s*(?:hours?|days?|weeks?|months?)\b/gi, '');
     const digitMatches = [...cleanedScale.matchAll(/\b(10|[0-9])\b/g)].map(m => Number(m[1]));
     if (digitMatches.length === 1) {
       const val = digitMatches[0];
@@ -117,6 +119,7 @@ function extractNaturalCategoricalValue(text: string, q: Question, labels: Recor
 
   // E_130 Rash color
   if (q.evidence_id === 'E_130') {
+    if (/\bdark\s+red\b/i.test(stripped)) return 'V_157';
     if (/\b(?:pink|pinkish|rose)\b/i.test(stripped)) return 'V_156';
     if (/\b(?:yellow|yellowish)\b/i.test(stripped)) return 'V_107';
     if (/\b(?:dark|dusky|blackish)\b/i.test(stripped)) return 'V_86';
@@ -163,9 +166,7 @@ function extractNaturalMultiValues(text: string, q: Question, labels: Record<str
   }
   const stripped = stripEvalFrames(text);
   const direct = exactLabelValues(stripped, q, cleanLabels);
-  if (direct?.length) return direct;
-
-  const found = new Set<AnswerScalar>();
+  const found = new Set<AnswerScalar>(direct ?? []);
   const n = normal(stripped);
 
   // E_54 Pain characteristics
@@ -218,10 +219,16 @@ function extractNaturalMultiValues(text: string, q: Question, labels: Record<str
     [/\b(?:left\s+shoulder\s*blade|left\s+scapula)\b/i, 'V_128'],
     [/\b(?:lower\s+back|small\s+of\s+(?:my\s+)?back)\b/i, 'V_40'],
     [/\b(?:upper\s+back|between\s+shoulder\s+blades)\b/i, 'V_39'],
-    [/\b(?:mid\s+chest|upper\s+chest|sternum|breastbone)\b/i, 'V_101'],
+    [/\b(?:mid\s+chest|upper\s+chest|(?<!\bunder\s+(?:the\s+)?)(?:sternum|breastbone))\b/i, 'V_101'],
     [/\b(?:lower\s+chest|under\s+(?:the\s+)?breastbone)\b/i, 'V_29'],
     [/\b(?:upper\s+abdomen|upper\s+stomach|stomach\s+pit|epigastri[uc])\b/i, 'V_197'],
-    [/\b(?:belly\s+button|mid\s+belly|abdomen|tummy)\b/i, 'V_187'],
+    [/\b(?:belly\s+button|mid\s+belly|tummy|belly)\b/i, 'V_187'],
+    [/\b(?:left\s+arm|arm\s*\(\s*l\s*\))\b/i, 'V_28'],
+    [/\b(?:right\s+arm|arm\s*\(\s*r\s*\))\b/i, 'V_27'],
+    [/\b(?:left\s+forearm)\b/i, 'V_28'],
+    [/\b(?:right\s+forearm)\b/i, 'V_27'],
+    [/\b(?:right\s+flank)\b/i, 'V_84'],
+    [/\b(?:left\s+flank)\b/i, 'V_85'],
     [/\b(?:left\s+cheek|left\s+side\s+of\s+(?:my\s+)?face)\b/i, 'V_109'],
     [/\b(?:right\s+cheek|right\s+side\s+of\s+(?:my\s+)?face)\b/i, 'V_108'],
     [/\b(?:lower\s+right\s+lip|bottom\s+right\s+lip)\b/i, 'V_116'],
@@ -234,9 +241,13 @@ function extractNaturalMultiValues(text: string, q: Question, labels: Record<str
   for (const [pat, code] of sidedBodyAliases) {
     if (pat.test(stripped) && q.possible_values.includes(code)) found.add(code);
   }
-  // Check explicit sided labels even across conjunction phrases ("thigh(R) and calf(R)" or "right knee and calf")
-  const sideHint = /\bleft\b/i.test(stripped) && !/\bright\b/i.test(stripped) ? 'L'
+  const hasCorrelativeBoth = /\bboth\s+(?:the\s+|my\s+)?(?:left|right)\b/i.test(stripped);
+  const hasBilateral = /\b(?:bilateral|symmetrical(?:ly)?)\b/i.test(stripped) || (/\bboth\b/i.test(stripped) && !hasCorrelativeBoth);
+  const sideHint = hasBilateral ? 'BOTH'
+    : /\bleft\b/i.test(stripped) && !/\bright\b/i.test(stripped) ? 'L'
     : (/\bright\b/i.test(stripped) && !/\bleft\b/i.test(stripped) ? 'R' : null);
+  const hasSpecificChest = /\b(?:lower|bottom|left|right)\s+chest\b/i.test(n);
+  const hasSpecificAbdomen = /\b(?:upper|lower|right|left)\s+(?:right\s+|left\s+|upper\s+)?abdomen\b/i.test(n);
   for (const v of q.possible_values) {
     const label = cleanLabels[String(v)];
     if (!label) continue;
@@ -244,14 +255,38 @@ function extractNaturalMultiValues(text: string, q: Question, labels: Record<str
     if (m) {
       const base = normal(m[1]);
       const side = m[2];
+      const oppSide = side === 'R' ? 'left' : 'right';
       const explicitForm = `${side === 'R' ? 'right' : 'left'} ${base}`;
+      const oppositeForm = `${oppSide} ${base}`;
+      const hasExplicitOpposite = (' ' + n + ' ').includes(' ' + oppositeForm + ' ');
+      const hasExplicitBilateralBase = new RegExp(`\\bboth\\s+(?:of\\s+(?:the\\s+|my\\s+)?)?${base}s?\\b`, 'i').test(n);
       if ((' ' + n + ' ').includes(' ' + explicitForm + ' ')) {
         found.add(v);
-      } else if (sideHint === side && base.length >= 3 && (' ' + n + ' ').includes(' ' + base + ' ')) {
+      } else if ((sideHint === side || (sideHint === 'BOTH' && (!hasExplicitOpposite || hasExplicitBilateralBase))) && base.length >= 3 && ((' ' + n + ' ').includes(' ' + base + ' ') || (' ' + n + ' ').includes(' ' + base + 's '))) {
         found.add(v);
       }
-    } else if (!/\bnowhere\b/i.test(label) && (' ' + n + ' ').includes(' ' + normal(label) + ' ')) {
-      found.add(v);
+    } else if (!/\bnowhere\b/i.test(label)) {
+      const nLab = normal(label);
+      const isGenericAbdSuppressed = nLab === 'abdomen' && hasSpecificAbdomen && !/\bmid[\s-]+abdomen\b/i.test(n);
+      const isGenericChestSuppressed = (nLab === 'chest' || nLab === 'upper chest') && hasSpecificChest && !/\bupper\s+chest\b/i.test(n);
+      if (!isGenericAbdSuppressed && !isGenericChestSuppressed && ((' ' + n + ' ').includes(' ' + nLab + ' ') || (!hasSpecificChest && /\bchest\b/i.test(n) && nLab === 'upper chest'))) {
+        found.add(v);
+      }
+    }
+  }
+  if (/\blips?\b/i.test(n)) {
+    for (const lipCode of ['V_116', 'V_117']) {
+      if (q.possible_values.includes(lipCode)) found.add(lipCode);
+    }
+  }
+  if (/\b(?:dorsal\s+(?:aspect|surface)\s+of\s+(?:both\s+|the\s+)?feet|tops?\s+of\s+both\s+feet)\b/i.test(stripped)) {
+    for (const footTop of ['V_72', 'V_73']) {
+      if (q.possible_values.includes(footTop)) found.add(footTop);
+    }
+  }
+  if (/\bpuffy\s+around\s+both\s+feet\b/i.test(stripped)) {
+    for (const ankleCode of ['V_34', 'V_35']) {
+      if (q.possible_values.includes(ankleCode)) found.add(ankleCode);
     }
   }
   return found.size ? [...found] : null;

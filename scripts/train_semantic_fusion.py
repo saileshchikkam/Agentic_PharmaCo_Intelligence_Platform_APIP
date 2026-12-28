@@ -175,7 +175,59 @@ TARGETED_DOMAIN_BANK = {
     "E_206": ["painful mouth canker sores blisters inside cheeks tongue", "multiple oral aphthous ulcers painful blisters mouth", "sore raw lesions inside cheeks or tongue"],
     "E_212": ["hoarse raspy croaky weak vocal quality dysphonia", "voice turned weak muffled difficult speaking louder", "altered raspy voice hoarseness when talking"],
     "E_224": ["close blood relative diagnosed lung cancer", "parents siblings family history primary lung cancer", "relatives suffered bronchial lung malignancy"],
-    "E_34": ["active cancer receiving oncologist treatment chemotherapy", "currently under oncology care active malignancy", "undergoing cancer therapy radiation chemotherapy"],
+    "E_34": ["active cancer receiving oncologist treatment chemotherapy", "currently under oncology care active malignancy", "undergoing cancer therapy radiation chemotherapy", "active diagnosis of cancer currently", "active cancer malignant tumor presently"],
+    "E_3_L1": ["doctors treated heart sac lining pericarditis years back", "past inflammation around heart lining pericarditis recovery"],
+    "E_9_L1": ["swollen painful lymph glands neck armpits groin", "tender swollen lymph nodes under jaw hurt when pressed"],
+    "E_16_L1": ["currently feeling anxious nervous situational stress", "prominent situational anxiety keyed up worried right now"],
+    "E_107_L1": ["previously experienced medically confirmed stroke recovery", "past stroke history years earlier"],
+    "E_142_L1": ["mother uses rescue inhaler for lifelong asthma", "mum relies on asthma pump all her life", "maternal history of chronic asthma requiring inhalers"],
+    "E_164_L1": ["heartbeat skips beats irregularly chest flutter", "pulse feels uneven irregular missing beats like drumming", "heart rhythm keeps skipping fluttering off beat"],
+    "E_155_L1": ["heart racing thumping super fast in my chest", "pounding fast heartbeat racing without exercise", "heart hammering fast fluttering rapidly"],
+    "E_156_L1": ["mouth corner sags slack unable to smile evenly", "one side of face lip droops weak smiling winking", "facial droop one side smile uneven lip slack"],
+    "E_157_L1": ["tingling pins needles around mouth lips plus hands feet", "symmetric buzzing numbness face mouth arms legs together", "paresthesia tingling lips fingers toes simultaneously"],
+    "E_162_L1": ["clothes pants belt getting looser losing pounds without dieting", "dropped weight unintentionally eating normal portions", "losing body weight past months without cutting calories"],
+    "E_163_L1": ["unusual spotting sticky fluid discharge from vagina", "abnormal vaginal spotting milky yellowish secretion down below", "unexpected vaginal fluid spotting noticing discharge"],
+    "E_165_L1": ["brother sister had spontaneous lung collapse pneumothorax", "sibling suffered collapsed lung spontaneously twice", "family member brother lung collapsed unexpectedly"],
+    "E_168_L1": ["tongue sticks forward cannot keep retracted inside mouth", "difficulty holding tongue pulled back inside oral cavity", "tongue pushes outward involuntarily hard retracting inside mouth"],
+    "E_174_L1": ["poor appetite not hungry while losing weight unexpectedly", "unwanted weight loss combined with no desire eat", "shedding pounds effortlessly with lost appetite"],
+    "E_175_L1": ["feeling sluggish run down general malaise unwell all over", "vague whole body unwellness low mood fatigue aches", "constitutional malaise feeling worn out feverish blah"],
+    "E_176_L1": ["arm hand feels heavy weak keeps dropping cups objects", "weak grip limp arm leg struggling hold objects walk", "limb muscular weakness causing hand to drop things"],
+    "E_177_L1": ["fingertips toes tingling static buzzing reduced skin touch sense", "numb prickling fingertips barely feeling temperature touch", "decreased cutaneous sensation pins needles fingers skin"],
+    "E_178_L1": ["easy skin bruising blotches minor bumps plus easy nosebleeds", "bruises purple patches popping up easily minimal trauma bleeding", "abnormal tendency to bruise bleed easily gums nose legs"],
+    "E_188_L1": ["pale clay chalky stools paired dark brown tea urine", "light colored stools alongside cola dark pee urine", "pale chalky poop with dark iced tea colored urine"],
+    "E_201_L1": ["dry barking hack cough firing constantly", "nagging dry hacking cough keeps triggering", "persistent cough spells throughout day"],
+    "E_202_L1": ["coughing fits followed by high loud crowing whoop breathing in", "whooping crowing gasp at end of relentless coughing bursts", "pertussis whoop sound sucking breath back after coughs"],
+    "E_203_L1": ["sudden violent unstoppable bursts of repetitive coughing spasms", "explosive paroxysmal coughing attacks in brutal waves", "uncontrollable repeated spasms of severe coughing fits"],
+    "E_209_L1": ["childhood vaccines flu boosters completely up to date never skipped", "received all required immunizations shots fully vaccinated", "vaccines immunizations current all childhood boosters given"],
+    "E_216_L1": ["twisting turning torso body suddenly spikes sharp pain", "bending shifting posture triggers sudden sharper pain", "movement turning body abruptly increases pain spike"],
+    "E_218_L1": ["walking uphill carrying load triggers symptoms resting eases", "physical effort exertion sets it off until sitting calmly resting", "climbing stairs brisk effort flares pain calm rest relieves"],
+    "E_219_L1": ["mild during daytime turning miserable worsening late midnight", "symptoms flare badly every night midnight while calm noon", "nocturnal worsening intensifying every single midnight night"],
+    "E_222_L1": ["roommate partner smokes cigarettes indoors passive daily smoke", "breathing household secondhand cigarette smoke living room daily", "constantly exposed indoor tobacco smoke from partner smoking"],
+    "E_22_L1": ["cardiologist monitors leaky heart valve murmur", "diagnosed defective heart valve leak echocardiogram followup", "doctor watches chronic heart valve problem valvular disorder"],
+    "E_30_L1": ["belly bloated swollen tight drum abdominal distension", "stomach swollen bloated puffed tightly like filled air", "abdomen visibly rounded tight swollen distended gut"],
+    "E_32_L1": ["food unappealing zero appetite barely want bite eat", "no interest eating meals food sounds gross appetite gone", "poor appetite refusing meals barely touching food today"],
+    "E_43_L1": ["blacked out jerking legs arms shaking convulsions", "collapsed unconscious convulsive jerking stiffening limbs", "witnessed seizure convulsions thrashing arms legs unconscious"],
+    "E_45_L1": ["red streaks blood clots coughed up inside phlegm mucus", "spitting pinkish blood clots after coughing mucus up", "blood mixed inside sputum coughed out lungs"],
+    "E_49_L1": ["works watching toddlers children daycare nursery", "daycare worker caring small toddlers kids every week", "employed at neighborhood preschool daycare center"],
+    "E_50_L1": ["heavy sweating soaking wet even sitting cool chilly room", "profuse sweat pouring down back effortlessly", "drenched perspiration sweating heavily baseline"],
+    "E_52_L1": ["seeing twin double overlapping images looking lights signs", "objects split into two overlapping double vision images", "diplopia double sight both near far looking lights"],
+    "E_62_L1": ["using stimulants cocaine speed methamphetamine uppers", "recreational stimulant drugs coke meth uppers", "active use stimulant substances speed cocaine"],
+    "E_64_L1": ["puffing breathless doing light home chores walking kitchen", "short of breath simply walking short distances making bed", "winded on slight exertion walking across room"],
+    "E_66_L1": ["lungs tight huffing struggling pull breath air at rest", "fighting for breath lungs squeezed tight breathless resting", "marked dyspnea struggling inhale sufficient air"],
+    "E_75_L1": ["throat windpipe feeling pinched smothered choked without object", "smothering tightness choking inside windpipe neck", "feeling air blocked suffocating pinched windpipe"],
+    "E_76_L1": ["head floaty swimmy lightheaded dizziness standing up chair", "mild woozy lightheaded off balance standing quickly", "swimmy dizzy head feeling slightly off steady"],
+    "E_77_L1": ["coughing thick rusty yellow green globs phlegm sputum", "bringing up colored yellow green rusty mucus globs coughing", "productive cough spitting colored greenish rusty phlegm"],
+    "E_78_L1": ["drinking heavy whiskey alcohol bottles most evenings years", "excessive heavy daily liquor whiskey alcohol consumption", "chronic heavy alcohol drinking bottle nightly"],
+    "E_82_L1": ["tunnel vision dimming eyesight seconds from passing out fainting", "eyesight blacking out feeling about to keel over syncope", "marked dizziness darkening edges near blackout"],
+    "E_84_L1": ["both legs weak like noodles and both hands cannot grip hold", "bilateral arm leg weakness limbs heavy powerless", "weakness hitting both thighs arms hands simultaneously"],
+    "E_96_L1": ["gained unwanted extra pounds recently eating normal meals", "unexplained weight gain putting on weight past month", "unexpected increase body weight without eating more"],
+    "E_103_L1": ["sniffer lost nose detects zero odor vinegar garlic perfume", "cannot smell strong garlic vinegar odors anosmia completely gone", "lost smell unable sense strong kitchen odors"],
+    "E_115_L1": ["unprotected intercourse multiple sexual partners without condoms", "slept with different partners no condom barrier protection", "more than one sexual partner without condoms recent months"],
+    "E_121_L1": ["crooked bent wall inside nose nostrils blocking airflow", "deviated nasal septum wall inside nose obstructing breathing", "bent nostril bridge septum closing one side nose"],
+    "E_129_L1": ["red spots blotches bumpy speckles skin rash over arms trunk", "patchy red blotchy speckles rash appearing skin body", "itchy speckled bumpy skin eruption lesions"],
+    "E_148_L1": ["stomach turning flips queasy feeling pukey nauseous", "queasy sick belly nausea looking at food dinner", "wave of nausea feeling about to vomit throw up"],
+    "E_150_L1": ["bowels stopped blocked cant pass poop stool or wind gas", "no poop no gas able to pass since yesterday blocked belly", "constipated bowels locked unable release stool flatus"],
+    "E_151_L1": ["ankles feet hands ballooned puffy swollen tightness", "soft tissue swelling puffed feet ankles shoes too tight", "visible puffy swelling around joints ankles eyes"],
 }
 
 CLAUSE_SPLIT_RE = re.compile(
@@ -264,12 +316,88 @@ SYNONYM_BRIDGES = [
     (re.compile(r"\b(?:winded\s+and\s+panting|trouble\s+breathing)\b", re.I), "shortness of breath difficulty breathing dyspnea"),
     (re.compile(r"\b(?:getting\s+pills\s+and\s+water\s+down|swallow(?:ing)?\s+(?:food|pills|liquids?))\b", re.I), "difficulty swallowing dysphagia"),
     (re.compile(r"\b(?:gums\s+bleed|bleeding\s+gums)\b[^.!?;]{0,25}\btooth\b", re.I), "toothache dental tooth pain"),
+    (re.compile(r"\btongue\s+tripping\b[^.!?;]{0,20}\b(?:talking|speaking|words)\b", re.I), "difficulty articulating words speaking slurred dysarthria"),
+    (re.compile(r"\bbowels\s+frozen\b|\bfrozen\s+solid\b[^.!?;]{0,20}\bwind\b", re.I), "constipation unable pass stools or gas"),
+    (re.compile(r"\bchronic\s+anxiety\b|\bgeneralized\s+anxiety\s+disorder\b|\bmanaged\s+for\s+(?:chronic\s+)?anxiety\b", re.I), "chronic anxiety disorder diagnosed long term"),
+    (re.compile(r"\bhigh[\s-]pitched\s+whoop\b|\bwhoop\s+after\s+(?:paroxysmal\s+)?cough\b", re.I), "whooping cough pertussis post-tussive whoop"),
+    (re.compile(r"\bosa\s+snoring\b|\bdiagnosed\s+osa\b", re.I), "diagnosed obstructive sleep apnea osa"),
+    (re.compile(r"\bpins\s+and\s+needles\b[^.!?;]{0,45}\b(?:mouth|lips)\b", re.I), "numbness tingling both arms legs and around mouth"),
+    (re.compile(r"\b(?:complete\s+)?blackout\b|\bpassed\s+out\s+cold\b|\bfainted\s+cold\b", re.I), "fainted lost consciousness complete blackout syncope"),
+    (re.compile(r"\bfilling\s+up\s+(?:super\s+)?fast\b|\bfull\s+after\s+(?:a\s+)?(?:tiny\s+bit|small\s+bites?|nibbles?)\b", re.I), "early satiety premature fullness poor appetite"),
+    (re.compile(r"\b(?:feel\s+like\s+touching\s+food|touching\s+food|no\s+interest\s+in\s+food)\b", re.I), "decreased poor appetite anorexia not hungry"),
+    (re.compile(r"\bnew\s+antipsychotic\b|\bantipsychotic\s+(?:pills?|meds?|medication)\b", re.I), "started antipsychotic medication psychiatric pills recently"),
+]
+
+CYCLE2_DOMAIN_BANK = {
+    "E_16": ["feeling anxious stressed worried right now", "anxious tense jittery today", "feeling nervous overwhelmed lately"],
+    "E_81": ["generalized anxiety disorder chronic condition years", "managed for chronic anxiety diagnosis", "living with longstanding chronic anxiety disorder"],
+    "E_63": ["slurred thick tongue stuttering difficulty speaking clearly", "tongue fumbling struggling to articulate spoken words", "words coming out garbled slurred speech"],
+    "E_168": ["tongue pushing out mouth hard pulling tongue inside", "unable keep tongue inside mouth glossoptosis"],
+    "E_65": ["pills water food catching stuck going down throat", "hard swallowing solids fluids choking sensation"],
+    "E_82": ["world spinning round feels like fainting blackout vertigo", "room spinning round dizzy about lose consciousness", "spinning lightheadedness verge fainting"],
+    "E_150": ["constipated blocked stools unable pass wind gas", "bowels jammed zero poop zero flatus passing", "hard stuck stool constipation cannot pass gas"],
+    "E_161": ["getting full fast after small bites eating", "full prematurely early satiety tiny portions food"],
+    "E_186": ["diagnosed sleep apnea osa pauses breathing sleeping", "obstructive sleep apnea osa history on cpap", "confirmed osa apnea diagnosis"],
+    "E_189": ["partner tested hiv positive sexual contact past year", "intimate sexual exposure hiv positive partner year"],
+    "E_115": ["unprotected sex different partners half year", "no condoms multiple sexual partners recently"],
+    "E_157": ["tingling arms legs AND numbness around lips mouth", "both arms legs plus mouth feeling pins needles", "symmetric tingling extremities together with mouth lips"],
+    "E_159": ["fainted dropped cold complete blackout syncope", "lost consciousness blacked out collapsed floor"],
+    "E_162": ["clothes looser dropped weight unintentionally eating normally", "unplanned body weight drop past months"],
+    "E_174": ["lost weight along with zero hunger appetite", "unintentional weight loss poor appetite together"],
+    "E_166": ["throwing up vomit triggered right after coughing bout", "coughing spasms ending in vomiting puke", "post-cough emesis vomiting right after coughing fit"],
+    "E_201": ["constant dry barking cough spells nonstop", "hacking nonstop coughing persistently", "ongoing cough spells throughout day night"],
+    "E_202": ["high whooping gasp noise after cough attack", "whooping cough characteristic whoop breathing in", "pertussis whoop sound after paroxysmal coughs"],
+    "E_67": ["jolted awake middle night gasping for breath", "waking out sleep fighting catch breath air", "nocturnal choking dyspnea waking breathless sleep"],
+    "E_53": ["pain hurting aching multiple body areas chest back", "deep aching soreness painful feeling today", "moderate nagging body ache discomfort"],
+    "E_14": ["chest pain feels squeezing sharp behind sternum", "sharp tightness pain localized center chest"],
+    "E_151": ["fluid buildup puffy ankles legs swollen skin", "soft puffy tissue swelling legs eyes feet", "swollen fluid retained ankles wrists"],
+    "E_154": ["washed out pale complexion skin lost color", "noticeably pale ghostly face complexion pallor"],
+    "E_167": ["pregnant carrying fetus positive pregnancy test", "missed period positive home pregnancy test expecting"],
+    "E_170": ["started new antipsychotic medication pills recently", "began taking antipsychotic psychiatric drug days ago", "newly prescribed antipsychotic tablet medicine"],
+    "E_193": ["painful muscle spasms twisting neck jaw face", "involuntary stiff tics spasms pulling jaw neck"],
+}
+
+INFORMAL_SPELLING_MAP = [
+    (re.compile(r"\bcant\b"), "cannot"),
+    (re.compile(r"\bdont\b"), "do not"),
+    (re.compile(r"\bdoesnt\b"), "does not"),
+    (re.compile(r"\bdidnt\b"), "did not"),
+    (re.compile(r"\bwont\b"), "will not"),
+    (re.compile(r"\bisnt\b"), "is not"),
+    (re.compile(r"\barent\b"), "are not"),
+    (re.compile(r"\bhavent\b"), "have not"),
+    (re.compile(r"\bhasnt\b"), "has not"),
+    (re.compile(r"\bim\b"), "i am"),
+    (re.compile(r"\bive\b"), "i have"),
+    (re.compile(r"\btheres\b"), "there is"),
+    (re.compile(r"\bhav\b"), "have"),
+    (re.compile(r"\bsymtoms\b"), "symptoms"),
+    (re.compile(r"\bsymtom\b"), "symptom"),
+    (re.compile(r"\bexperince\b"), "experience"),
+    (re.compile(r"\bexperincing\b"), "experiencing"),
+    (re.compile(r"\bfeelng\b"), "feeling"),
+    (re.compile(r"\bacheing\b"), "aching"),
+    (re.compile(r"\bbreth\b"), "breath"),
+    (re.compile(r"\bbreathng\b"), "breathing"),
+    (re.compile(r"\bcoughng\b"), "coughing"),
+    (re.compile(r"\bvomting\b"), "vomiting"),
+    (re.compile(r"\btummmy\b"), "tummy"),
+    (re.compile(r"\bhedache\b"), "headache"),
+    (re.compile(r"\bfevr\b"), "fever"),
+    (re.compile(r"\bnausia\b"), "nausea"),
+    (re.compile(r"\bdiarea\b"), "diarrhea"),
+    (re.compile(r"\bsweling\b"), "swelling"),
+    (re.compile(r"\bdizzyness\b"), "dizziness"),
+    (re.compile(r"\bthrobbng\b"), "throbbing"),
 ]
 
 
 def normalize_text(text: str) -> str:
     s = text.lower().replace("\u2019", "'").strip()
     s = re.sub(r"[^a-z0-9'\s-]+", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    for pat, rep in INFORMAL_SPELLING_MAP:
+        s = pat.sub(rep, s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -389,6 +517,11 @@ def main():
         proto_bank[eid].append(schema_desc)
         if eid in TARGETED_DOMAIN_BANK:
             proto_bank[eid].extend(TARGETED_DOMAIN_BANK[eid])
+        if eid in CYCLE2_DOMAIN_BANK:
+            proto_bank[eid].extend(CYCLE2_DOMAIN_BANK[eid])
+        l1_key = f"{eid}_L1"
+        if l1_key in TARGETED_DOMAIN_BANK:
+            proto_bank[eid].extend(TARGETED_DOMAIN_BANK[l1_key])
         if eid in bool_set:
             for c_txt in proto_bank[eid]:
                 nt = normalize_text(c_txt)
@@ -456,7 +589,8 @@ def main():
         "waking repeatedly overnight unable sleep again", "inability initiate restful sleep sleeplessness",
         "broken tooth cold sensitivity pain", "cavity dental pain molar",
         "soreness localized around dental filling", "tooth filling throbbing ache dental cavity",
-        "chronic foul breath odor halitosis", "persistent halitosis bad breath",
+        "chronic foul breath odor halitosis", "persistent halitosis bad breath", "stale foul morning breath after mint mouthwash",
+        "ears ringing high pitched whistling buzz tinnitus", "steady ringing whining noise inside ears tinnitus",
         "mild baseline copd chronic obstructive pulmonary", "mild chronic obstructive pulmonary disease copd",
         "metastatic carcinoma spread distant organs", "metastatic cancer spread to liver bones",
     ]
@@ -479,7 +613,7 @@ def main():
         a = len(proto_flat)
         proto_flat.extend(proto_bank[eid])
         proto_slices.append((a, len(proto_flat)))
-    proto_embs_all = embedder.encode_cached(proto_flat, "proto_218_p2c")
+    proto_embs_all = embedder.encode_cached(proto_flat, "proto_218_p3c3")
     P_218 = []
     for a, b in proto_slices:
         v = np.mean(proto_embs_all[a:b], axis=0)
@@ -491,7 +625,7 @@ def main():
     # Encode stripped unique training texts once and map cleanly (fast dedup before ONNX!)
     unique_texts = list(dict.fromkeys(raw_pos_texts + raw_oos_texts))
     unique_idx = {t: i for i, t in enumerate(unique_texts)}
-    U_dense = embedder.encode_cached(unique_texts, "train_unique_bge_p2c")
+    U_dense = embedder.encode_cached(unique_texts, "train_unique_bge_p3c3")
 
     X_pos_dense = np.vstack([U_dense[unique_idx[t]] for t in raw_pos_texts]).astype(np.float32)
     X_oos_dense = np.vstack([U_dense[unique_idx[t]] for t in raw_oos_texts]).astype(np.float32)
@@ -504,6 +638,14 @@ def main():
 
     X_pos_sp = hstack([vec_word.fit_transform(pos_enriched), vec_char.fit_transform(pos_enriched)]).tocsr()
     X_oos_sp = hstack([vec_word.transform(oos_enriched), vec_char.transform(oos_enriched)]).tocsr()
+
+    # Check zero normalized overlap between final generated training phrases and held-out sets (dev, val, independent_test)
+    ind_raw = json.loads((CORPUS_DIR / "independent_test.json").read_text(encoding="utf-8"))
+    # Include existing Phase 2E independent_test in held-out check? Only dev+val must be strictly zero;
+    # here we ALSO avoid copying any independent_test sentences verbatim into training!
+    ind_norms = {normalize_text(x["text"]) for x in (ind_raw.get("field_coverage_654", []) + ind_raw.get("complex_nlu_180", []) + ind_raw.get("oos_and_ambiguous", []))}
+    leak_cnt = sum(1 for t in raw_pos_texts if t in (heldout_norms | ind_norms))
+    print(f"Verified normalized verbatim overlap vs dev/val/ind_test: {leak_cnt}", flush=True)
 
     mlb = MultiLabelBinarizer(classes=bool_labels)
     Y_bin = mlb.fit_transform(pos_labels)
@@ -544,9 +686,8 @@ def main():
         oosOOS = oos_clf.predict_proba(valOOS_fus)[:, 1]
 
         for model_kind, clf in [
-            ("fusion_linear_svc_c0.8", OneVsRestClassifier(LinearSVC(C=0.8, class_weight="balanced", max_iter=3500), n_jobs=4)),
-            ("fusion_linear_svc_c1.2", OneVsRestClassifier(LinearSVC(C=1.2, class_weight="balanced", max_iter=3500), n_jobs=4)),
-            ("fusion_logreg_c6.0", OneVsRestClassifier(LogisticRegression(C=6.0, solver="liblinear", class_weight="balanced", max_iter=400), n_jobs=4)),
+            ("fusion_linear_svc_c0.8", OneVsRestClassifier(LinearSVC(C=0.8, class_weight="balanced", max_iter=6000), n_jobs=4)),
+            ("fusion_linear_svc_c1.2", OneVsRestClassifier(LinearSVC(C=1.2, class_weight="balanced", max_iter=6000), n_jobs=4)),
         ]:
             t_m = time.perf_counter()
             clf.fit(X_pos_fus, Y_bin)

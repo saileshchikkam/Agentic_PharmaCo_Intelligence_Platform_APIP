@@ -22,19 +22,21 @@ import {
 import { reviewProposal } from '../src/features/medassist-conversation/pending-proposal';
 import type { Answer, Question } from '../src/features/model-a-research/contracts';
 
-type ArgMap = { split: string; mode: 'baseline' | 'hybrid'; out: string };
+type ArgMap = { split: string; mode: 'baseline' | 'hybrid'; out: string; suiteDir?: string };
 
 function parseArgs(): ArgMap {
   const args = process.argv.slice(2);
   let split = 'dev,val';
   let mode: 'baseline' | 'hybrid' = 'baseline';
   let out = 'docs/evaluation/medassist-human-lang-baseline-devval.json';
+  let suiteDir: string | undefined;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--split' && args[i + 1]) split = args[++i];
     else if (args[i] === '--mode' && args[i + 1]) mode = args[++i] as 'baseline' | 'hybrid';
     else if (args[i] === '--out' && args[i + 1]) out = args[++i];
+    else if (args[i] === '--suite' && args[i + 1]) suiteDir = args[++i];
   }
-  return { split, mode, out };
+  return { split, mode, out, suiteDir };
 }
 
 function wilsonCI(k: number, n: number, z = 1.96): [number, number] {
@@ -102,7 +104,7 @@ print(json.dumps(out))
 }
 
 async function main() {
-  const { split, mode, out } = parseArgs();
+  const { split, mode, out, suiteDir } = parseArgs();
   const tStart = performance.now();
 
   let extractHybrid: ((text: string, pending: Question | null) => any) | null = null;
@@ -118,22 +120,40 @@ async function main() {
   let lifecycleItems: any[] = [];
   let indSha: string | null = null;
 
-  for (const s of requestedSplits) {
-    if (s === 'independent_test') {
-      const bytes = readFileSync(`${CORPUS_DIR}/independent_test.json`);
-      const expectedSha = readFileSync(`${CORPUS_DIR}/independent_test.sha256`, 'utf8').trim();
-      const actualSha = createHash('sha256').update(bytes).digest('hex');
-      if (actualSha !== expectedSha) {
-        throw new Error(`independent_test checksum mismatch! Expected ${expectedSha}, got ${actualSha}`);
+  if (suiteDir) {
+    const bytes = readFileSync(`${suiteDir}/suite.json`);
+    const expectedSha = readFileSync(`${suiteDir}/suite.sha256`, 'utf8').trim().toUpperCase();
+    const actualSha = createHash('sha256').update(bytes).digest('hex').toUpperCase();
+    if (actualSha !== expectedSha) {
+      throw new Error(`Frozen suite checksum mismatch (${suiteDir})! Expected ${expectedSha}, got ${actualSha}`);
+    }
+    indSha = actualSha;
+    const suite = JSON.parse(bytes.toString('utf8'));
+    items.push(
+      ...(suite.field_coverage || suite.field_coverage_654 || []),
+      ...(suite.complex_nlu || suite.complex_nlu_180 || []),
+      ...(suite.oos_and_ambiguous || []),
+    );
+    safetyItems.push(...(suite.safety || []));
+    lifecycleItems.push(...(suite.state_lifecycle || []));
+  } else {
+    for (const s of requestedSplits) {
+      if (s === 'independent_test') {
+        const bytes = readFileSync(`${CORPUS_DIR}/independent_test.json`);
+        const expectedSha = readFileSync(`${CORPUS_DIR}/independent_test.sha256`, 'utf8').trim();
+        const actualSha = createHash('sha256').update(bytes).digest('hex');
+        if (actualSha !== expectedSha) {
+          throw new Error(`independent_test checksum mismatch! Expected ${expectedSha}, got ${actualSha}`);
+        }
+        indSha = actualSha;
+        const suite = JSON.parse(bytes.toString('utf8'));
+        items.push(...suite.field_coverage_654, ...suite.complex_nlu_180, ...suite.oos_and_ambiguous);
+        safetyItems.push(...suite.safety);
+        lifecycleItems.push(...suite.state_lifecycle);
+      } else {
+        const splitItems = JSON.parse(readFileSync(`${CORPUS_DIR}/${s}.json`, 'utf8'));
+        items.push(...splitItems);
       }
-      indSha = actualSha;
-      const suite = JSON.parse(bytes.toString('utf8'));
-      items.push(...suite.field_coverage_654, ...suite.complex_nlu_180, ...suite.oos_and_ambiguous);
-      safetyItems.push(...suite.safety);
-      lifecycleItems.push(...suite.state_lifecycle);
-    } else {
-      const splitItems = JSON.parse(readFileSync(`${CORPUS_DIR}/${s}.json`, 'utf8'));
-      items.push(...splitItems);
     }
   }
 

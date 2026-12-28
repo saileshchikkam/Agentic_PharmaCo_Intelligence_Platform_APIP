@@ -38,10 +38,24 @@ function answerQuestion(q: Question, mode: 'yes' | 'no' | 'mixed', stepIdx: numb
   return valid.length ? [valid[stepIdx % valid.length]] : [];
 }
 
+function parseE2eArgs() {
+  const args = process.argv.slice(2);
+  let inPath = 'models/medassist_ai/evaluation/phase2e-e2e-journeys-v1/journeys.json';
+  let shaPath = 'models/medassist_ai/evaluation/phase2e-e2e-journeys-v1/journeys.sha256';
+  let outPath = 'docs/evaluation/medassist-phase2e-e2e-report.json';
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--in' && args[i + 1]) inPath = args[++i];
+    else if (args[i] === '--sha' && args[i + 1]) shaPath = args[++i];
+    else if (args[i] === '--out' && args[i + 1]) outPath = args[++i];
+  }
+  return { inPath, shaPath, outPath };
+}
+
 async function main() {
+  const { inPath, shaPath, outPath } = parseE2eArgs();
   const tAll0 = performance.now();
-  const journeyBytes = readFileSync('models/medassist_ai/evaluation/phase2e-e2e-journeys-v1/journeys.json');
-  const expectedSha = readFileSync('models/medassist_ai/evaluation/phase2e-e2e-journeys-v1/journeys.sha256', 'utf8').trim().toUpperCase();
+  const journeyBytes = readFileSync(inPath);
+  const expectedSha = readFileSync(shaPath, 'utf8').trim().toUpperCase();
   const actualSha = createHash('sha256').update(journeyBytes).digest('hex').toUpperCase();
   assert.equal(actualSha, expectedSha, 'Frozen E2E journeys SHA-256 mismatch!');
   const dataset = JSON.parse(journeyBytes.toString('utf8'));
@@ -388,7 +402,7 @@ async function main() {
     results,
   };
 
-  writeFileSync('docs/evaluation/medassist-phase2e-e2e-report.json', JSON.stringify(report, null, 2) + '\n', 'utf8');
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
   console.log(JSON.stringify({
     total_journeys: report.total_journeys,
     passed_journeys: report.passed_journeys,

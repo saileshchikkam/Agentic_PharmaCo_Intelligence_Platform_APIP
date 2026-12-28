@@ -30,11 +30,12 @@ const validVocabulary = {
 async function api(port: number, path: string, method = 'GET', body?: unknown) {
   return new Promise<{ status: number; body: any }>((resolve, reject) => {
     const req = httpRequest({
+      agent: false,
       host: '127.0.0.1',
       port,
       path: `/api/research/model-a${path}`,
       method,
-      headers: { Host: '127.0.0.1:3000', Origin: 'http://127.0.0.1:3000', 'Content-Type': 'application/json' },
+      headers: { Host: '127.0.0.1:3000', Origin: 'http://127.0.0.1:3000', 'Content-Type': 'application/json', Connection: 'close' },
     }, res => {
       let t = '';
       res.on('data', c => { t += c; });
@@ -105,7 +106,7 @@ async function main() {
          import { warmupSemanticExtractor, extractWithLocalMlAsync, getSemanticHealth, shutdownSemanticExtractor } from './server/local-ml-extractor';
          import { scriptedVocabulary } from './src/features/medassist-conversation/scripted';
          await warmupSemanticExtractor();
-         execSync('powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \\'*semantic_embedder.py*\\' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"', { stdio: 'ignore' });
+         execSync('powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.Name -like \\'python*\\' -and $_.CommandLine -like \\'*semantic_embedder.py*\\' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"', { stdio: 'ignore' });
          const r = await extractWithLocalMlAsync('sudden fever with chills and dry cough', scriptedVocabulary, null, []);
          console.log(JSON.stringify({ ok: r.proposal.observations.length > 0, health: getSemanticHealth() }));
          await shutdownSemanticExtractor();`,

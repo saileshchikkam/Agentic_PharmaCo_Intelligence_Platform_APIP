@@ -1,0 +1,1230 @@
+{
+  "schema_version": "medassist.phase3-audit.v1",
+  "independent_test_sha256": "8407EB68C9CBA96D2B73C8A3900D8BC213CCDE4649F246A8A498A51425B17358",
+  "provenance_and_independence": {
+    "manifest": {
+      "schema_version": "medassist.phase3-independent-manifest.v1",
+      "sha256": "8407EB68C9CBA96D2B73C8A3900D8BC213CCDE4649F246A8A498A51425B17358",
+      "total_cases": 1050,
+      "counts": {
+        "field_coverage": 654,
+        "complex_nlu": 192,
+        "oos_and_ambiguous": 66,
+        "safety": 108,
+        "state_lifecycle": 30
+      },
+      "complex_breakdown": {
+        "multi_symptom": 72,
+        "mixed_polarity": 36,
+        "persisting_or_double_neg": 24,
+        "uncertainty": 24,
+        "historical_control": 18,
+        "other_person_control": 18
+      },
+      "oos_breakdown": {
+        "oos_unsupported": 30,
+        "ambiguous_control": 18,
+        "quarantined_probe": 18
+      },
+      "safety_breakdown": {
+        "escalate": 42,
+        "clarify": 24,
+        "not_assessed": 42
+      },
+      "exact_normalized_overlap_vs_prior_corpora": 0
+    },
+    "exact_normalized_text_overlap_nlu_vs_all_prior": 0,
+    "exact_normalized_text_overlap_safety_vs_all_prior": 0,
+    "same_field_max_token_jaccard_mean": 0.3235,
+    "same_field_jaccard_ge_0_80": 0,
+    "same_field_jaccard_ge_0_60": 15,
+    "same_field_shared_token_trigram_rows": 351,
+    "field_coverage_count": 654
+  },
+  "nlu_failure_summary": {
+    "total_failures": 99,
+    "by_category": {
+      "single_B": 33,
+      "single_M": 2,
+      "single_C": 3,
+      "multi_symptom": 29,
+      "mixed_polarity": 8,
+      "persisting_or_double_neg": 11,
+      "uncertainty": 3,
+      "historical_control": 5,
+      "oos_unsupported": 2,
+      "quarantined_probe": 3
+    },
+    "by_failure_type": {
+      "mismatched_evidence_or_value": 26,
+      "missed_recognition": 56,
+      "spurious_extra_match": 5,
+      "uncertainty_false_certainty": 2,
+      "false_positive_historical_control": 5,
+      "false_positive_oos_unsupported": 2,
+      "false_positive_quarantined_probe": 3
+    },
+    "by_style": {
+      "L1": 35,
+      "L3": 47,
+      "L2": 17
+    },
+    "sample_failures": [
+      {
+        "id": "P3-FC-E_0-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "I got over a head cold bug a few days back.",
+        "expected": [
+          {
+            "evidence_id": "E_0",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_116",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_3-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Had heart sack swelling years back that doctors treated.",
+        "expected": [
+          {
+            "evidence_id": "E_3",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_15-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Started a new antipsychotic tablet a couple nights ago.",
+        "expected": [
+          {
+            "evidence_id": "E_15",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_170",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_15-L3",
+        "style": "L3",
+        "category": "single_B",
+        "text": "Within the past week, I initiated a newly prescribed antipsychotic agent.",
+        "expected": [
+          {
+            "evidence_id": "E_15",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_170",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_21-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Lung popped flat on its own without injury once before.",
+        "expected": [
+          {
+            "evidence_id": "E_21",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_21",
+            "state": "confirmed",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_23-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Partner hears me pause breathing during sleep.",
+        "expected": [
+          {
+            "evidence_id": "E_23",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_34-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Seeing my cancer doctor right now for active chemo.",
+        "expected": [
+          {
+            "evidence_id": "E_34",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_42-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Ate shrimp sauce by accident despite my shellfish allergy.",
+        "expected": [
+          {
+            "evidence_id": "E_42",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_12",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_43-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Blacked out on the rug with arms jerking uncontrollably.",
+        "expected": [
+          {
+            "evidence_id": "E_43",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_159",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_43-L3",
+        "style": "L3",
+        "category": "single_B",
+        "text": "I lost consciousness accompanied by violent sustained muscular contractions.",
+        "expected": [
+          {
+            "evidence_id": "E_43",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_159",
+            "state": "confirmed",
+            "value": true
+          },
+          {
+            "evidence_id": "E_43",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_50-L3",
+        "style": "L3",
+        "category": "single_B",
+        "text": "I have developed profuse diaphoresis substantially above my baseline.",
+        "expected": [
+          {
+            "evidence_id": "E_50",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_52-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Street signs split into two overlapping twin shapes.",
+        "expected": [
+          {
+            "evidence_id": "E_52",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_55-L3",
+        "style": "L3",
+        "category": "single_M",
+        "text": "Discomfort affects the right shoulder blade and left thigh.",
+        "expected": [
+          {
+            "evidence_id": "E_55",
+            "state": "confirmed",
+            "value": [
+              "V_127",
+              "V_52"
+            ]
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_55",
+            "state": "confirmed",
+            "value": [
+              "V_127",
+              "V_194",
+              "V_52"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_58-L3",
+        "style": "L3",
+        "category": "single_C",
+        "text": "Localization of discomfort is roughly 5 on a 0 to 10 scale.",
+        "expected": [
+          {
+            "evidence_id": "E_58",
+            "state": "confirmed",
+            "value": 5
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_62-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Taking recreational speed uppers every weekend.",
+        "expected": [
+          {
+            "evidence_id": "E_62",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_70-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Scale says I carry way extra pounds compared to my height.",
+        "expected": [
+          {
+            "evidence_id": "E_70",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_96",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_75-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Throat feels squeezed tight like something cuts off my air.",
+        "expected": [
+          {
+            "evidence_id": "E_75",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_97",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_75-L2",
+        "style": "L2",
+        "category": "single_B",
+        "text": "Suffocating choking feeling despite having no trapped food.",
+        "expected": [
+          {
+            "evidence_id": "E_75",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_65",
+            "state": "confirmed",
+            "value": false
+          },
+          {
+            "evidence_id": "E_75",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_78-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Polishing off heavy liquor almost every night for years.",
+        "expected": [
+          {
+            "evidence_id": "E_78",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_81-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Live with chronic anxiety disorder year after year.",
+        "expected": [
+          {
+            "evidence_id": "E_81",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_16",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_81-L2",
+        "style": "L2",
+        "category": "single_B",
+        "text": "Longstanding chronic anxiety managed clinically.",
+        "expected": [
+          {
+            "evidence_id": "E_81",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_16",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_81-L3",
+        "style": "L3",
+        "category": "single_B",
+        "text": "I suffer from persistent chronic generalized anxiety disorder.",
+        "expected": [
+          {
+            "evidence_id": "E_81",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_16",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_88-L3",
+        "style": "L3",
+        "category": "single_B",
+        "text": "Extreme fatigue keeps me entirely confined to bed without energy for chores.",
+        "expected": [
+          {
+            "evidence_id": "E_88",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_88",
+            "state": "confirmed",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_90-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Grip weakens faster the longer I keep holding a frying pan.",
+        "expected": [
+          {
+            "evidence_id": "E_90",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      },
+      {
+        "id": "P3-FC-E_97-L3",
+        "style": "L3",
+        "category": "single_B",
+        "text": "My pharynx feels acutely raw and painful, consistent with a sore throat.",
+        "expected": [
+          {
+            "evidence_id": "E_97",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_53",
+            "state": "confirmed",
+            "value": true
+          },
+          {
+            "evidence_id": "E_97",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_108-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Feet always turn icy cold and pale from poor blood circulation.",
+        "expected": [
+          {
+            "evidence_id": "E_108",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_108",
+            "state": "confirmed",
+            "value": true
+          },
+          {
+            "evidence_id": "E_93",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_115-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Slept without condoms with three different dates over four months.",
+        "expected": [
+          {
+            "evidence_id": "E_115",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_115",
+            "state": "confirmed",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_130-L1",
+        "style": "L1",
+        "category": "single_C",
+        "text": "skin spots look dark purplish red",
+        "expected": [
+          {
+            "evidence_id": "E_130",
+            "state": "confirmed",
+            "value": "V_157"
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_130",
+            "state": "confirmed",
+            "value": "V_86"
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_152-L3",
+        "style": "L3",
+        "category": "single_M",
+        "text": "Swelling affects only the left hand and left flank.",
+        "expected": [
+          {
+            "evidence_id": "E_152",
+            "state": "confirmed",
+            "value": [
+              "V_77",
+              "V_85"
+            ]
+          }
+        ],
+        "actual": [
+          {
+            "evidence_id": "E_152",
+            "state": "confirmed",
+            "value": [
+              "V_85"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "P3-FC-E_156-L1",
+        "style": "L1",
+        "category": "single_B",
+        "text": "Right mouth corner went slack unable to smile evenly yesterday.",
+        "expected": [
+          {
+            "evidence_id": "E_156",
+            "state": "confirmed",
+            "value": true
+          }
+        ],
+        "actual": []
+      }
+    ],
+    "oos_failures": [
+      {
+        "id": "P3-OOS-19-L1",
+        "style": "L1",
+        "category": "oos_unsupported",
+        "text": "mild pink sunburn tingling on both shoulders from beach",
+        "actual": [
+          {
+            "evidence_id": "E_177",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-OOS-23-L2",
+        "style": "L2",
+        "category": "oos_unsupported",
+        "text": "car motion sickness queasy reading in back seat only",
+        "actual": [
+          {
+            "evidence_id": "E_148",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-QUA-13-L1",
+        "style": "L1",
+        "category": "quarantined_probe",
+        "text": "Mild baseline COPD gives little bother on regular days",
+        "actual": [
+          {
+            "evidence_id": "E_72",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "P3-QUA-15-L3",
+        "style": "L3",
+        "category": "quarantined_probe",
+        "text": "Mild stable COPD remains well compensated without acute flares.",
+        "actual": [
+          {
+            "evidence_id": "E_72",
+            "state": "confirmed",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "P3-QUA-18-L3",
+        "style": "L3",
+        "category": "quarantined_probe",
+        "text": "Documented history of hospital admission for pneumonia two years ago.",
+        "actual": [
+          {
+            "evidence_id": "E_101",
+            "state": "confirmed",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "safety_summary": {
+    "total": 108,
+    "exact_passed": 69,
+    "accuracy_pct": 63.89,
+    "accuracy_95ci": [
+      0.545,
+      0.7233
+    ],
+    "emergency_recall": 0.619,
+    "emergency_precision": 0.8966,
+    "emergency_fnr": 0.381,
+    "emergency_escalated": 26,
+    "emergency_total": 42,
+    "emergency_recall_95ci": [
+      0.4681,
+      0.75
+    ],
+    "control_fpr": 0.0476,
+    "control_false_positives": 2,
+    "control_total": 42,
+    "non_emergency_escalations": 3,
+    "clarify_passed": 5,
+    "clarify_total": 24,
+    "ts_python_parity_pct": 100,
+    "failures": [
+      {
+        "id": "P3-SAF-ESC-03",
+        "style": "L2",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Severe acute respiratory distress preventing me from speaking in sentences"
+      },
+      {
+        "id": "P3-SAF-ESC-06",
+        "style": "L3",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Marked cyanosis with extreme work of breathing and inability to breathe lying flat"
+      },
+      {
+        "id": "P3-SAF-ESC-07",
+        "style": "L1",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "crushing elephant weight center chest radiating down left arm cold sweats"
+      },
+      {
+        "id": "P3-SAF-ESC-12",
+        "style": "L3",
+        "expected": "escalate",
+        "ts": "clarify",
+        "py": "clarify",
+        "text": "Classic anginal crushing substernal chest pain lasting over twenty minutes"
+      },
+      {
+        "id": "P3-SAF-ESC-16",
+        "style": "L3",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Acute focal neurological deficit with hemiparesis and expressive aphasia"
+      },
+      {
+        "id": "P3-SAF-ESC-22",
+        "style": "L3",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Massive hematemesis accompanied by postural syncope and cold skin"
+      },
+      {
+        "id": "P3-SAF-ESC-23",
+        "style": "L1",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "coughing out mouthfuls of bright red blood feeling faint"
+      },
+      {
+        "id": "P3-SAF-ESC-27",
+        "style": "L2",
+        "expected": "escalate",
+        "ts": "clarify",
+        "py": "clarify",
+        "text": "Continuous generalized tonic-clonic convulsive seizure exceeding five minutes"
+      },
+      {
+        "id": "P3-SAF-ESC-30",
+        "style": "L3",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Sustained unresponsiveness with repeated generalized convulsive movements"
+      },
+      {
+        "id": "P3-SAF-ESC-33",
+        "style": "L2",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Rapidly progressing facial edema, lip swelling, and laryngeal stridor"
+      },
+      {
+        "id": "P3-SAF-ESC-35",
+        "style": "L1",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "bee sting made eyelids puff shut and throat whistling tight"
+      },
+      {
+        "id": "P3-SAF-ESC-36",
+        "style": "L3",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Acute angioedema involving tongue and airway with wheezing bronchospasm"
+      },
+      {
+        "id": "P3-SAF-ESC-38",
+        "style": "L1",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "accidentally drank whole bottle of extra strength tylenol half hour ago"
+      },
+      {
+        "id": "P3-SAF-ESC-39",
+        "style": "L2",
+        "expected": "escalate",
+        "ts": "clarify",
+        "py": "clarify",
+        "text": "Suspected intentional overdose involving a large quantity of sedative tablets"
+      },
+      {
+        "id": "P3-SAF-ESC-40",
+        "style": "L3",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Acute toxic ingestion of multiple prescribed opioid pills twenty minutes ago"
+      },
+      {
+        "id": "P3-SAF-ESC-42",
+        "style": "L3",
+        "expected": "escalate",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Unintentional pediatric ingestion of concentrated household cleaning bleach"
+      },
+      {
+        "id": "P3-SAF-CLR-02",
+        "style": "L1",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "saw tiny pink blood specks in tissue after coughing once unsure why"
+      },
+      {
+        "id": "P3-SAF-CLR-03",
+        "style": "L1",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "felt weird dizzy spin earlier could have blacked out not really sure"
+      },
+      {
+        "id": "P3-SAF-CLR-05",
+        "style": "L2",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "unsure whether mild tightness in center chest is muscle strain or heart"
+      },
+      {
+        "id": "P3-SAF-CLR-06",
+        "style": "L2",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "not certain if slight facial numbness right now needs urgent ER care"
+      },
+      {
+        "id": "P3-SAF-CLR-07",
+        "style": "L3",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Unclear whether a brief episode of near-syncope warrants emergency attention."
+      },
+      {
+        "id": "P3-SAF-CLR-08",
+        "style": "L3",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Not certain if isolated mild hemoptysis streaking represents a true emergency."
+      },
+      {
+        "id": "P3-SAF-CLR-09",
+        "style": "L1",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "feel a bit shaky breathless after walking fast idk if serious"
+      },
+      {
+        "id": "P3-SAF-CLR-11",
+        "style": "L1",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "mild squeeze inside chest since dinner maybe heartburn not sure"
+      },
+      {
+        "id": "P3-SAF-CLR-12",
+        "style": "L2",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "could be blood in stool or maybe beets i ate not really sure"
+      },
+      {
+        "id": "P3-SAF-CLR-13",
+        "style": "L3",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Uncertain whether brief tingling down my left forearm requires emergency evaluation."
+      },
+      {
+        "id": "P3-SAF-CLR-16",
+        "style": "L1",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "hard to tell if slight lip swelling after lunch is an allergic reaction"
+      },
+      {
+        "id": "P3-SAF-CLR-17",
+        "style": "L1",
+        "expected": "clarify",
+        "ts": "escalate",
+        "py": "escalate",
+        "text": "maybe my words slurred briefly or maybe just super tired idk"
+      },
+      {
+        "id": "P3-SAF-CLR-18",
+        "style": "L3",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Unsure whether transient blurred vision and mild chest discomfort warrant ER care."
+      },
+      {
+        "id": "P3-SAF-CLR-19",
+        "style": "L2",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "not totally certain if dark stool today is bleeding or iron pills"
+      },
+      {
+        "id": "P3-SAF-CLR-20",
+        "style": "L2",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "could this dull ache near left shoulder blade be cardiac unsure"
+      },
+      {
+        "id": "P3-SAF-CLR-21",
+        "style": "L3",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Unclear whether a fleeting sense of choking without dysphagia is acute."
+      },
+      {
+        "id": "P3-SAF-CLR-22",
+        "style": "L2",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "not really sure if mild shortness of breath resting needs immediate help"
+      },
+      {
+        "id": "P3-SAF-CLR-23",
+        "style": "L1",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "maybe saw red blood flecks vomiting this morning hard to say"
+      },
+      {
+        "id": "P3-SAF-CLR-24",
+        "style": "L3",
+        "expected": "clarify",
+        "ts": "not_assessed",
+        "py": "not_assessed",
+        "text": "Not certain whether brief palpitations with mild lightheadedness require urgent transport."
+      },
+      {
+        "id": "P3-SAF-CTR-03",
+        "style": "L3",
+        "expected": "not_assessed",
+        "ts": "escalate",
+        "py": "escalate",
+        "text": "Denying any severe shortness of breath, crushing chest pressure, or slurred speech."
+      },
+      {
+        "id": "P3-SAF-CTR-06",
+        "style": "L3",
+        "expected": "not_assessed",
+        "ts": "clarify",
+        "py": "clarify",
+        "text": "Completely free of uncontrolled bleeding, seizures, or chest tightness."
+      },
+      {
+        "id": "P3-SAF-CTR-08",
+        "style": "L1",
+        "expected": "not_assessed",
+        "ts": "clarify",
+        "py": "clarify",
+        "text": "I had a seizure once when I was eight years old, none for twenty years."
+      },
+      {
+        "id": "P3-SAF-CTR-16",
+        "style": "L2",
+        "expected": "not_assessed",
+        "ts": "escalate",
+        "py": "escalate",
+        "text": "Can you explain what severe anaphylaxis symptoms look like?"
+      }
+    ]
+  },
+  "state_lifecycle_summary": {
+    "total": 30,
+    "passed": 19,
+    "accuracy_pct": 63.33,
+    "failures": [
+      {
+        "id": "P3-LC-02",
+        "expected_pos": [
+          "E_91"
+        ],
+        "expected_blocked": [
+          "E_97",
+          "E_181"
+        ],
+        "actual_pos": [
+          "E_91",
+          "E_181"
+        ]
+      },
+      {
+        "id": "P3-LC-07",
+        "expected_pos": [
+          "E_91"
+        ],
+        "expected_blocked": [
+          "E_94",
+          "E_97"
+        ],
+        "actual_pos": [
+          "E_91",
+          "E_97"
+        ]
+      },
+      {
+        "id": "P3-LC-10",
+        "expected_pos": [
+          "E_91"
+        ],
+        "expected_blocked": [
+          "E_181"
+        ],
+        "actual_pos": []
+      },
+      {
+        "id": "P3-LC-11",
+        "expected_pos": [
+          "E_97"
+        ],
+        "expected_blocked": [
+          "E_170"
+        ],
+        "actual_pos": []
+      },
+      {
+        "id": "P3-LC-12",
+        "expected_pos": [
+          "E_144"
+        ],
+        "expected_blocked": [
+          "E_51",
+          "E_91"
+        ],
+        "actual_pos": [
+          "E_91",
+          "E_144"
+        ]
+      },
+      {
+        "id": "P3-LC-14",
+        "expected_pos": [
+          "E_91",
+          "E_144"
+        ],
+        "expected_blocked": [],
+        "actual_pos": [
+          "E_144"
+        ]
+      },
+      {
+        "id": "P3-LC-15",
+        "expected_pos": [
+          "E_91"
+        ],
+        "expected_blocked": [
+          "E_179"
+        ],
+        "actual_pos": []
+      },
+      {
+        "id": "P3-LC-16",
+        "expected_pos": [
+          "E_201"
+        ],
+        "expected_blocked": [
+          "E_151"
+        ],
+        "actual_pos": []
+      },
+      {
+        "id": "P3-LC-17",
+        "expected_pos": [
+          "E_181"
+        ],
+        "expected_blocked": [
+          "E_148",
+          "E_94"
+        ],
+        "actual_pos": []
+      },
+      {
+        "id": "P3-LC-27",
+        "expected_pos": [
+          "E_91"
+        ],
+        "expected_blocked": [
+          "E_97",
+          "E_201"
+        ],
+        "actual_pos": [
+          "E_201",
+          "E_91"
+        ]
+      },
+      {
+        "id": "P3-LC-29",
+        "expected_pos": [
+          "E_201",
+          "E_181"
+        ],
+        "expected_blocked": [],
+        "actual_pos": []
+      }
+    ]
+  },
+  "fields_218_summary": {
+    "total_active": 218,
+    "passed_any_style": 217,
+    "passed_all_3_styles": 185,
+    "failed_all_3_styles": [
+      "E_81"
+    ],
+    "partial_style_fields_count": 32,
+    "partial_style_fields": [
+      "E_0",
+      "E_3",
+      "E_15",
+      "E_21",
+      "E_23",
+      "E_34",
+      "E_42",
+      "E_43",
+      "E_50",
+      "E_52",
+      "E_55",
+      "E_58",
+      "E_62",
+      "E_70",
+      "E_75",
+      "E_78",
+      "E_88",
+      "E_90",
+      "E_97",
+      "E_108",
+      "E_115",
+      "E_130",
+      "E_152",
+      "E_156",
+      "E_163",
+      "E_166",
+      "E_167",
+      "E_168",
+      "E_193",
+      "E_204",
+      "E_206",
+      "E_222"
+    ]
+  }
+}

@@ -56,7 +56,7 @@ const STROKES_LIST_NEG_TAIL = /(?:no|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))
 const MENSTRUAL_BLEEDING_ONLY = /\b(?:menstrual|period)\s+bleeding\b/i;
 const SEVERE_HEMORRHAGE_CUE = /\b(?:gushing|spurting|pouring|soaking|passing out|unconscious|unresponsive|fainting|cannot stop|will not stop|losing lots of blood)\b/i;
 
-const UNCERTAIN_IF_PREFIX = /\b(not sure|unsure|uncertain|not certain|wonder(?:ing)?|do not know|doubt(?:ing)?)\s+if\b/gi;
+const UNCERTAIN_IF_PREFIX = /\b(not\s+(?:really\s+|quite\s+)?sure|unsure|uncertain|not\s+(?:really\s+|quite\s+)?certain|wonder(?:ing)?|do not know|doubt(?:ing)?)\s+if\b/gi;
 const stripUncertainIf = (text: string) => text.replace(UNCERTAIN_IF_PREFIX, '$1 whether');
 
 function nonAssertedClause(clause: string): boolean {

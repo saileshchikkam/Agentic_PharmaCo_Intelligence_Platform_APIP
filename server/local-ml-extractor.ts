@@ -380,6 +380,13 @@ class SemanticEmbedderClient {
         env: { ...process.env, PYTHONUNBUFFERED: '1', MEDASSIST_BGE_DIR: resolveBgeModelDir() },
       });
       this.proc = proc;
+      proc.stdin.on('error', err => {
+        if (this.proc === proc) {
+          this.resetDeadWorker(err?.message || 'WORKER_STDIN_ERROR');
+        }
+      });
+      proc.stderr.on('error', () => undefined);
+      proc.stdout.on('error', () => undefined);
       process.once('exit', () => {
         try {
           if (proc.exitCode === null) proc.kill();
@@ -390,16 +397,23 @@ class SemanticEmbedderClient {
       const rl = readline.createInterface({ input: proc.stdout });
       rl.on('line', line => this.pushLine(line));
       proc.on('close', code => {
-        this.started = false;
-        if (code && code !== 0) {
-          this.lastError = `WORKER_EXITED_${code}`;
+        if (this.proc === proc) {
+          this.started = false;
+          this.proc = null;
+          if (code && code !== 0) {
+            this.lastError = `WORKER_EXITED_${code}`;
+          }
+          while (this.waiters.length) this.pushLine(null);
         }
-        while (this.waiters.length) this.pushLine(null);
       });
       proc.on('error', err => {
-        this.lastError = err.message || 'WORKER_SPAWN_ERROR';
-        this.unavailable = true;
-        while (this.waiters.length) this.pushLine(null);
+        if (this.proc === proc) {
+          this.lastError = err.message || 'WORKER_SPAWN_ERROR';
+          this.unavailable = true;
+          this.started = false;
+          this.proc = null;
+          while (this.waiters.length) this.pushLine(null);
+        }
       });
 
       const readyLine = await this.nextLine(45000);
@@ -451,7 +465,14 @@ class SemanticEmbedderClient {
           const stillMissing = missing.filter(t => !denseCache.has(t));
           for (let i = 0; i < stillMissing.length; i += 256) {
             const chunk = stillMissing.slice(i, i + 256);
-            this.proc.stdin.write(JSON.stringify({ texts: chunk }) + '\n');
+            if (!this.proc || this.proc.exitCode !== null || this.proc.killed || !this.proc.stdin.writable) {
+              throw new Error('WORKER_STDIN_NOT_WRITABLE');
+            }
+            const activeProc = this.proc;
+            await new Promise<void>((resolveWrite, rejectWrite) => {
+              const payload = JSON.stringify({ texts: chunk }) + '\n';
+              activeProc.stdin.write(payload, err => (err ? rejectWrite(err) : resolveWrite()));
+            });
             const line = await this.nextLine(this.getRequestTimeoutMs());
             if (!line) throw new Error('WORKER_EOF');
             const resp = JSON.parse(line) as { embeddings?: number[][]; rss_mb?: number; error?: string };
@@ -620,6 +641,16 @@ const SYNONYM_BRIDGES: Array<[RegExp, string]> = [
   [/\bsqueak\s+and\s+wheeze\b/gi, 'expiratory wheezing whistling breath out'],
   [/\bclimbing\s+stairs\b[^.!?;]{0,25}\b(?:pain|discomfort)\b|\bsitting\s+still\s+calms\b/gi, 'symptoms worse exertion walking relieved resting'],
   [/\bgetting\s+worn\s+out\b[^.!?;]{0,25}\beasier\b/gi, 'symptoms worsened over last 2 weeks less effort'],
+  [/\btongue\s+tripping\b[^.!?;]{0,20}\b(?:talking|speaking|words)\b/gi, 'difficulty articulating words speaking slurred dysarthria'],
+  [/\bbowels\s+frozen\b|\bfrozen\s+solid\b[^.!?;]{0,20}\bwind\b/gi, 'constipation unable pass stools or gas'],
+  [/\bchronic\s+anxiety\b|\bgeneralized\s+anxiety\s+disorder\b|\bmanaged\s+for\s+(?:chronic\s+)?anxiety\b/gi, 'chronic anxiety disorder diagnosed long term'],
+  [/\bhigh[\s-]pitched\s+whoop\b|\bwhoop\s+after\s+(?:paroxysmal\s+)?cough\b/gi, 'whooping cough pertussis post-tussive whoop'],
+  [/\bosa\s+snoring\b|\bdiagnosed\s+osa\b/gi, 'diagnosed obstructive sleep apnea osa'],
+  [/\bpins\s+and\s+needles\b[^.!?;]{0,45}\b(?:mouth|lips)\b/gi, 'numbness tingling both arms legs and around mouth'],
+  [/\b(?:complete\s+)?blackout\b|\bpassed\s+out\s+cold\b|\bfainted\s+cold\b/gi, 'fainted lost consciousness complete blackout syncope'],
+  [/\bfilling\s+up\s+(?:super\s+)?fast\b|\bfull\s+after\s+(?:a\s+)?(?:tiny\s+bit|small\s+bites?|nibbles?)\b/gi, 'early satiety premature fullness poor appetite'],
+  [/\b(?:feel\s+like\s+touching\s+food|touching\s+food|no\s+interest\s+in\s+food)\b/gi, 'decreased poor appetite anorexia not hungry'],
+  [/\bnew\s+antipsychotic\b|\bantipsychotic\s+(?:pills?|meds?|medication)\b/gi, 'started antipsychotic medication psychiatric pills recently'],
 ];
 
 function enrichWithClinicalSynonyms(text: string): string {
@@ -630,13 +661,51 @@ function enrichWithClinicalSynonyms(text: string): string {
   return extras.length ? `${text} ${extras.join(' ')}` : text;
 }
 
+const INFORMAL_SPELLING_MAP: Array<[RegExp, string]> = [
+  [/\bcant\b/g, 'cannot'],
+  [/\bdont\b/g, 'do not'],
+  [/\bdoesnt\b/g, 'does not'],
+  [/\bdidnt\b/g, 'did not'],
+  [/\bwont\b/g, 'will not'],
+  [/\bisnt\b/g, 'is not'],
+  [/\barent\b/g, 'are not'],
+  [/\bhavent\b/g, 'have not'],
+  [/\bhasnt\b/g, 'has not'],
+  [/\bim\b/g, 'i am'],
+  [/\bive\b/g, 'i have'],
+  [/\btheres\b/g, 'there is'],
+  [/\bhav\b/g, 'have'],
+  [/\bsymtoms\b/g, 'symptoms'],
+  [/\bsymtom\b/g, 'symptom'],
+  [/\bexperince\b/g, 'experience'],
+  [/\bexperincing\b/g, 'experiencing'],
+  [/\bfeelng\b/g, 'feeling'],
+  [/\bacheing\b/g, 'aching'],
+  [/\bbreth\b/g, 'breath'],
+  [/\bbreathng\b/g, 'breathing'],
+  [/\bcoughng\b/g, 'coughing'],
+  [/\bvomting\b/g, 'vomiting'],
+  [/\btummmy\b/g, 'tummy'],
+  [/\bhedache\b/g, 'headache'],
+  [/\bfevr\b/g, 'fever'],
+  [/\bnausia\b/g, 'nausea'],
+  [/\bdiarea\b/g, 'diarrhea'],
+  [/\bsweling\b/g, 'swelling'],
+  [/\bdizzyness\b/g, 'dizziness'],
+  [/\bthrobbng\b/g, 'throbbing'],
+];
+
 function normalizeForMl(text: string): string {
-  return text
+  let s = text
     .toLowerCase()
     .replaceAll('\u2019', "'")
     .replace(/[^a-z0-9'\s-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  for (const [pat, rep] of INFORMAL_SPELLING_MAP) {
+    s = s.replace(pat, rep);
+  }
+  return s.replace(/\s+/g, ' ').trim();
 }
 
 const PROTECTED_JOINERS: Array<[RegExp, string]> = [
@@ -677,27 +746,30 @@ const PROTECTED_JOINERS: Array<[RegExp, string]> = [
   [/\b(?:mother|mom|dad|father|brother|sister)\s+and\s+(?:sister|brother|sibling|mom|mother|dad|father)\b/i, 'family_pair'],
 ];
 
-const LEVEL1_MULTI_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+also|plus|along\s+with|alongside|in\s+addition\s+to|as\s+well\s+as)\s+|\s+\b(?:and\s+also|plus|along\s+with|alongside|in\s+addition\s+to|accompanied\s+by|as\s+well\s+as|combined\s+with|on\s+top\s+of|besides)\b\s+)/i;
-const SUB_CLAUSE_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+|plus\s+|along\s+with\s+|alongside\s+|in\s+addition\s+to\s+|with\s+|as\s+well\s+as\s+)?|\s+\b(?:and\s+also|and|plus|along\s+with|alongside|in\s+addition\s+to|accompanied\s+by|as\s+well\s+as|combined\s+with|on\s+top\s+of|besides)\b\s+)/i;
+const LEVEL1_MULTI_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+also|but|however|though|although|plus|along\s+with|alongside|in\s+addition\s+to|as\s+well\s+as)\s+|\s+\b(?:and\s+also|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|plus|along\s+with|alongside|in\s+addition\s+to|accompanied\s+by|as\s+well\s+as|combined\s+with|on\s+top\s+of|besides)\b\s+)/i;
+const SUB_CLAUSE_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+|but\s+|however\s+|though\s+|although\s+|nor\s+|plus\s+|along\s+with\s+|alongside\s+|in\s+addition\s+to\s+|with\s+|as\s+well\s+as\s+)?|\s+\b(?:and\s+also|and|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|nor|plus|along\s+with|alongside|in\s+addition\s+to|accompanied\s+by|as\s+well\s+as|combined\s+with|on\s+top\s+of|besides)\b\s+)/i;
 
 const SPECIFIC_PAIN_IDS = new Set([
   'E_14', 'E_38', 'E_54', 'E_55', 'E_127', 'E_173', 'E_205', 'E_215', 'E_216', 'E_217', 'E_218', 'E_220', 'E_221',
 ]);
 
 const CARRIER_AND_WRAPPER_STRIP_RE = [
-  /^(?:currently|presently|lately|recently|honestly|over the past \w+ (?:hours?|days?|weeks?|months?)|over the last (?:several|few|\d+) (?:hours?|days?|weeks?)|across the course of today|since (?:yesterday|this morning|morning)|all (?:morning|afternoon|evening|day)|at the present time|intermittently throughout today|for approximately [a-z0-9-]+ hours|with gradual progression since onset|as part of my current presentation|without obvious prior relief|currently presenting with|currently reporting|hey im dealing with|i am experiencing|experiencing|i feel|i have|ive had|i've had|i had|i got|got|noting|patient notes|monitoring|recent onset|symptom profile includes|i definitely do not have|definitely do not have|i definitely dont have|definitely dont have|never had|completely free of|negative for|i experience zero|i experience|there is zero|i do not have|do not have|denying any|i am unsure if|uncertain whether i have|not certain whether|unclear whether|hard to tell if|i doubt or cannot confirm|unsure about|i think maybe|i think|not sure if|not really sure|perhaps|possibly|maybe|no|not|never|neither|without any|without)\b[,:\s]*/i,
+  /^(?:currently|presently|lately|recently|honestly|over the past \w+ (?:hours?|days?|weeks?|months?)|over the last (?:several|few|\d+) (?:hours?|days?|weeks?)|across the course of today|since (?:yesterday|this morning|morning)|all (?:morning|afternoon|evening|day)|at the present time|intermittently throughout today|for approximately [a-z0-9-]+ hours|with gradual progression since onset|as part of my current presentation|without obvious prior relief|currently presenting with|currently reporting|hey im dealing with|i am experiencing|experiencing|i feel|i have|ive had|i've had|i had|i got|got|noting|patient notes|monitoring|recent onset|symptom profile includes|i definitely do not have|definitely do not have|i definitely dont have|definitely dont have|i never had|never had|completely free of|negative for|i experience zero|i experience|there is zero|i do not have|do not have|denying any|i am unsure if|uncertain whether i have|not certain whether|unclear whether|hard to tell if|i doubt or cannot confirm|unsure about|i think maybe|i think|not sure if|not really sure|perhaps|possibly|maybe|zero|no|not|never|neither|nor|without any|without)\b[,:\s]*/i,
   /[,:\s]*\b(?:kicking in now and then|persisting over recent hours|keeps hanging around|during evaluation|going on since morning|for two days now|bothering me (?:off and on|yesterday)|at all|not really sure|is actually present|applies|is occurring|is present|present today|presently|right now|today|on and off|yet)\.?$/i,
 ];
 
 function stripForClassifier(text: string): string {
   let s = text.trim();
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const prev = s;
     for (const pat of CARRIER_AND_WRAPPER_STRIP_RE) {
       s = s.replace(pat, '').trim();
     }
     if (s === prev) break;
   }
+  s = s
+    .replace(/\b(?:i\s+experience\s+zero|there\s+is\s+zero|negative\s+for|completely\s+free\s+of|denying\s+any)\b/gi, ' ')
+    .replace(/(?<!\S)zero(?!\s+(?:air|oxygen|appetite|hunger|strength|sensation|farts|poop|gas|flatus|stools|scents|smells|odors|veggies|vegetables|fruits)\b)/gi, ' ');
   return normalizeForMl(s || text);
 }
 
@@ -935,7 +1007,7 @@ const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set([
 const RECENT_EVENT_ANTECEDENT_IDS = new Set(['E_0', 'E_73', 'E_116', 'E_196']);
 const EPISODIC_EXPERIENCE_SYMPTOMS = new Set(['E_42', 'E_43', 'E_111', 'E_159', 'E_166', 'E_210', 'E_211']);
 const SENTENCE_LEAD_NEG_RE = /^(?:never\s+had|i\s+never\s+had|definitely\s+do\s+not\s+have|i\s+definitely\s+do\s+not\s+have|i\s+do\s+not\s+have|completely\s+free\s+of|negative\s+for|there\s+is\s+zero|without\s+any|denying\s+any)\b/i;
-const SENTENCE_LEAD_UNC_RE = /^(?:unsure\s+about|hard\s+to\s+tell\s+if|unclear\s+whether|not\s+certain\s+whether|uncertain\s+whether|i\s+doubt\s+or\s+cannot\s+confirm|maybe|perhaps|possibly)\b/i;
+const SENTENCE_LEAD_UNC_RE = /^(?:unsure\s+(?:about|if|whether)|hard\s+to\s+tell\s+(?:if|whether)|unclear\s+(?:if|whether)|not\s+(?:really\s+|quite\s+|totally\s+|100%\s+)?(?:certain|sure)\s+(?:if|whether)|do\s+not\s+know\s+(?:if|whether)|uncertain\s+(?:if|whether)|i\s+doubt\s+or\s+cannot\s+confirm|maybe|perhaps|possibly)\b/i;
 
 const MULTI_CLAUSE_IDIOM_IDS = new Set([
   'E_74', 'E_127', 'E_169', 'E_14', 'E_157', 'E_172', 'E_180', 'E_219', 'E_218', 'E_53',
@@ -1072,7 +1144,16 @@ export function extractWithLocalMl(
     if (eid === 'E_206' && /\b(?:dental|tooth|toothache|molar|cavity|filling)\b/i.test(spanText) && !/\b(?:ulcer|canker|blister|sores?|cheek|gums?)\b/i.test(spanText)) {
       return true;
     }
-    if (eid === 'E_103' && /\b(?:halitosis|breath\s+odor|bad\s+breath)\b/i.test(spanText) && !/\b(?:smell|scent|olfact|nose)\b/i.test(spanText)) {
+    if (eid === 'E_81' && (!/\b(?:anxiet|anxious|panic|worry|nervous|phobi|gad)\b/i.test(spanText) || /\b(?:situational|acute\s+stress)\b/i.test(spanText))) {
+      return true;
+    }
+    if (eid === 'E_103' && /\b(?:halitosis|breath\s+odor|bad\s+breath|stale\s+breath)\b/i.test(spanText) && !/\b(?:smell|scent|olfact|nose)\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_173' && /\b(?:stale\s+breath|bad\s+breath|halitosis|mouthwash)\b/i.test(spanText) && !/\b(?:heartburn|acid\s+reflux|burning\s+chest|regurg)\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_214' && /\b(?:tinnitus|ear\s+ringing|whin(?:e|ing)\b[^.!?;]{0,20}\bear|buzzing\s+in\s+(?:my\s+)?ear)\b/i.test(spanText) && !/\b(?:ear\s*ache|ear\s+pain|otalgia|hurts?)\b/i.test(spanText)) {
       return true;
     }
     if (
@@ -1083,9 +1164,9 @@ export function extractWithLocalMl(
       return true;
     }
     if (
-      eid === 'E_89' &&
-      /\b(?:insomnia|sleeplessness|inability\s+to\s+(?:initiate|fall|stay)\b[^.!?;]{0,20}\bsleep|unable\s+to\s+fall\s+(?:back\s+)?asleep)\b/i.test(spanText) &&
-      !/\b(?:fatigu|tired|exhaust|unrefreshed|always\s+beat|drained)\b/i.test(spanText)
+      (eid === 'E_89' || eid === 'E_53') &&
+      /\b(?:insomnia|sleeplessness|wide\s+awake\b[^.!?;]{0,20}\b(?:morning|night)|inability\s+to\s+(?:initiate|fall|stay)\b[^.!?;]{0,20}\bsleep|difficulty\s+falling\s+asleep|unable\s+to\s+fall\s+(?:back\s+)?asleep)\b/i.test(spanText) &&
+      !/\b(?:fatigu|tired|exhaust|unrefreshed|always\s+beat|drained|aches?|hurts?|sore)\b/i.test(spanText)
     ) {
       return true;
     }
@@ -1224,7 +1305,35 @@ export function extractWithLocalMl(
       }
 
       if (bestRanked.length && bestOos >= model.oosThreshold && bestRanked[0].prob >= model.probThreshold) {
-        const pick = bestRanked[0];
+        let pick = bestRanked[0];
+        if (
+          pick.evidence_id === 'E_16' &&
+          /\b(?:chronic\s+anxiety|generalized\s+anxiety(?:\s+disorder)?|gad|managed\s+for\s+(?:chronic\s+)?anxiety|anxiety\s+(?:disorder|for\s+years))\b/i.test(sub) &&
+          !model.quarantined.has('E_81')
+        ) {
+          pick = { evidence_id: 'E_81', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_23' &&
+          /\b(?:diagnosed|confirmed|got)\b[^.!?;]{0,20}\b(?:osa|sleep\s+apnea)\b/i.test(sub) &&
+          !model.quarantined.has('E_186')
+        ) {
+          pick = { evidence_id: 'E_186', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_168' &&
+          /\b(?:talking|speaking|words|articulat(?:e|ing)|slur(?:red|ring)?)\b/i.test(sub) &&
+          !model.quarantined.has('E_63')
+        ) {
+          pick = { evidence_id: 'E_63', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_112' &&
+          /\bwhoop(?:ing)?\b/i.test(sub) &&
+          !model.quarantined.has('E_202')
+        ) {
+          pick = { evidence_id: 'E_202', prob: pick.prob };
+        }
         if (
           model.quarantined.has(pick.evidence_id) ||
           isQuarantinedSiblingConfusion(pick.evidence_id, sub) ||
@@ -1311,6 +1420,13 @@ export function extractWithLocalMl(
     }
   }
 
+  if (evidenceMap.has('E_162') && evidenceMap.has('E_174')) {
+    const c162 = evidenceMap.get('E_162')!;
+    const c174 = evidenceMap.get('E_174')!;
+    if (/\b(?:appetite|eating|hungry)\b/i.test(text) && c162.every(c => c.state === c174[0].state && c.value === c174[0].value)) {
+      evidenceMap.delete('E_162');
+    }
+  }
   if (evidenceMap.size === 2 && evidenceMap.has('E_162') && evidenceMap.has('E_32')) {
     const c162 = evidenceMap.get('E_162')!;
     const c32 = evidenceMap.get('E_32')!;

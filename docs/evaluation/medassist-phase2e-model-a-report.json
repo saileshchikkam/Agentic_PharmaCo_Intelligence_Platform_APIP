@@ -2,7 +2,7 @@
   "schema_version": "medassist.phase2e-model-a.v1",
   "campaign_id": "campaign-2026-v1",
   "filter_version": "soft-boost-global.v3",
-  "cold_start_ms": 10057.51,
+  "cold_start_ms": 11720.49,
   "validation_episodes": 120,
   "locked_test_partition_touched": false,
   "metrics": {
@@ -25,9 +25,9 @@
       "question_budget": 120
     },
     "latency_ms": {
-      "p50": 119.88,
-      "p95": 294.02,
-      "p99": 391.17
+      "p50": 162.0,
+      "p95": 366.36,
+      "p99": 406.74
     }
   },
   "correction_and_control_probes": {
