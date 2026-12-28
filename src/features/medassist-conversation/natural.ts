@@ -130,7 +130,12 @@ export function normalizeProposalQuotes(raw: any): unknown {
     });
     return { ...raw, observations, unmapped: Array.isArray(raw.unmapped) ? [...raw.unmapped, ...unsupported] : raw.unmapped };
 }
-export function readProposal(raw: any, text: string, vocabulary: NaturalVocabulary, pending: Question | null, issue?: (code: string) => void): Proposal | null {
+export type ReadProposalOptions = {
+    allowCalibratedMl?: boolean;
+    allowNaturalPendingValues?: boolean;
+};
+
+export function readProposal(raw: any, text: string, vocabulary: NaturalVocabulary, pending: Question | null, issue?: (code: string) => void, options?: ReadProposalOptions): Proposal | null {
     const reject = (code: string) => { issue?.(code); return null; };
     if (!exactKeys(raw, 'instruction_attempt,observations,schema_version,unmapped') || raw.schema_version !== 'medassist.natural-extraction.v1'
         || typeof raw.instruction_attempt !== 'boolean' || !Array.isArray(raw.observations) || raw.observations.length > 8 || !Array.isArray(raw.unmapped) || raw.unmapped.length > 20
@@ -159,12 +164,12 @@ export function readProposal(raw: any, text: string, vocabulary: NaturalVocabula
             const values = Array.isArray(item.value) ? item.value : [item.value];
             if (!values.length && !/^\s*(?:none|none of these|explicitly none of these)[.!]?\s*$/i.test(item.quote))
                 return reject('EMPTY_CHOICES');
-            if (values.some((v: unknown) => !labelIsSupported(item.quote, d.value_labels?.[String(v)]??String(v))))
+            if (!options?.allowNaturalPendingValues && values.some((v: unknown) => !labelIsSupported(item.quote, d.value_labels?.[String(v)]??String(v))))
                 return reject('VALUE_SUPPORT');
         }
-        if (isPending && d.data_type === 'B' && !anchors[d.evidence_id]?.pattern.test(item.quote) && !/^(?:yes|no|not sure|unknown|i (?:do not|don't) know)\b/i.test(item.quote.trim()))
+        if (isPending && d.data_type === 'B' && !options?.allowCalibratedMl && !anchors[d.evidence_id]?.pattern.test(item.quote) && !/^(?:yes|no|not sure|unknown|i (?:do not|don't) know)\b/i.test(item.quote.trim()))
             return reject('PENDING_SUPPORT');
-        if (!isPending && (!anchors[d.evidence_id] || !anchors[d.evidence_id].pattern.test(item.quote)))
+        if (!isPending && !options?.allowCalibratedMl && (!anchors[d.evidence_id] || !anchors[d.evidence_id].pattern.test(item.quote)))
             return reject('UNSUPPORTED_ANCHOR');
         if (item.state === 'confirmed' && d.data_type === 'B') {
             if (d.evidence_id === 'E_53' && item.value === false && /\bchest pain\b/i.test(item.quote))

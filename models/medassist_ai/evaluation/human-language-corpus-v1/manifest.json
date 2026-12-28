@@ -1,0 +1,18 @@
+{
+  "train_total": 8674,
+  "train_core_single_field": 6540,
+  "dev_total": 1074,
+  "val_total": 1001,
+  "independent_test_counts": {
+    "field_coverage_218x3": 654,
+    "complex_nlu": 180,
+    "oos_ambiguous_quarantined": 36,
+    "safety": 50,
+    "state_lifecycle": 5,
+    "total": 925
+  },
+  "independent_test_sha256": "e9e58b7a43fb59dd6da86e90e1161447ac02b0a591d4efa31aa0a42a3c9d2b3b",
+  "leakage_count": 0,
+  "repaired_phase2b_at": "2026-12-27",
+  "independent_test_sha256_verified": "e9e58b7a43fb59dd6da86e90e1161447ac02b0a591d4efa31aa0a42a3c9d2b3b"
+}

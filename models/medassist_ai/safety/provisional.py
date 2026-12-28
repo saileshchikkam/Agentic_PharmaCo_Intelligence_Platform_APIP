@@ -182,7 +182,7 @@ class ProvisionalSafety:
                                         clarify_ids.append(rid)
                                 elif (
                                     (is_uncertain and rid in (
-                                        'explicit_emergency_request', 'reported_cardiac_emergency',
+                                        'explicit_emergency_request', 'self_harm_crisis', 'reported_cardiac_emergency',
                                         'reported_stroke_emergency', 'poisoning_overdose_emergency',
                                         'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'
                                     ))

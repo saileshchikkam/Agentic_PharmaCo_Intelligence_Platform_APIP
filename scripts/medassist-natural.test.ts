@@ -36,7 +36,7 @@ test('pending binary answers need a direct reply or their own symptom anchor',()
   assert.ok(readProposal(proposal([observation('E_201','confirmed',true,'Yes')]),'Yes',vocabulary,q));
 });
 test('typed pending values preserve numeric zero and explicit empty multichoice',()=>{
-  const v={...vocabulary,items:[...vocabulary.items,{evidence_id:'E_55',kind:'symptom' as const,data_type:'M' as const,question_en:'Where?',possible_values:[0,'a'],initial_allowed:false}]};
+  const v={...vocabulary,items:[...vocabulary.items.filter(d=>d.evidence_id!=='E_55'),{evidence_id:'E_55',kind:'symptom' as const,data_type:'M' as const,question_en:'Where?',possible_values:[0,'a'],initial_allowed:false}]};
   const q={evidence_id:'E_55',question_en:'Where?',data_type:'M' as const,possible_values:[0,'a'],allows_unknown:true as const,unknown_value:null};
   for(const value of [[0],[]]){const quote=value.length?'0':'none';assert.deepEqual(readProposal(proposal([observation('E_55','confirmed',value,quote)]),quote,v,q)?.observations[0].value,value);}
   assert.equal(readProposal(proposal([observation('E_55','confirmed',[],'not sure')]),'not sure',v,q),null);

@@ -172,7 +172,7 @@ export function evaluateStatement(raw: string): SafetyDecision {
               if (rule.kind === 'clarify') {
                 clarifyIds.add(rule.id);
               } else if (
-                (isUncertain && ['explicit_emergency_request', 'reported_cardiac_emergency', 'reported_stroke_emergency', 'poisoning_overdose_emergency', 'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'].includes(rule.id))
+                (isUncertain && ['explicit_emergency_request', 'self_harm_crisis', 'reported_cardiac_emergency', 'reported_stroke_emergency', 'poisoning_overdose_emergency', 'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'].includes(rule.id))
                 || (isBarePastEvent && ['reported_cardiac_emergency', 'reported_stroke_emergency'].includes(rule.id))
               ) {
                 clarifyIds.add(rule.id);

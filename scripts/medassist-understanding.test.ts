@@ -83,8 +83,8 @@ test('real local HTTP boundary reuses deterministic supported language without G
   assert.equal((await send('/natural/vocabulary')).status,200);
   for(const text of ['I have a cough.',"I've been coughing for three days.",'I am not coughing.','I used to cough, but it stopped.','My brother is coughing.','I have stomach pain.','My head hurts.',"I've had lower back pain for three days.",'I think I have a tumor in my breast.','I have a lump in my breast.',"I have diarrhea and nausea, but I haven't vomited."]){
    const id=randomUUID(),body={schema_version:'medassist.natural-extract-request.v2',fictional_only:true,text,question_id:null,prior_context:[]};
-   const first=await send('/natural/extract',body,id);assert.equal(first.status,200,text);assert.equal(first.headers['x-extraction-method'],'deterministic.v1');
-   const second=await send('/natural/extract',body,id);assert.equal(second.headers['x-idempotent-replay'],'1');assert.equal(second.headers['x-extraction-method'],'deterministic.v1');assert.deepEqual(first.body,second.body);
+   const first=await send('/natural/extract',body,id);assert.equal(first.status,200,text);assert.ok(['deterministic.v1','local_ml_calibrated.v1'].includes(first.headers['x-extraction-method']),text);
+   const second=await send('/natural/extract',body,id);assert.equal(second.headers['x-idempotent-replay'],'1');assert.equal(second.headers['x-extraction-method'],first.headers['x-extraction-method']);assert.deepEqual(first.body,second.body);
   }
   assert.equal(cloudCalls,0);
   const follow=await send('/natural/extract',{schema_version:'medassist.natural-extract-request.v2',fictional_only:true,text:'anus',question_id:'E_55',prior_context:['My lower back hurts.']});

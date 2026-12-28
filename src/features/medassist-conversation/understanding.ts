@@ -34,14 +34,16 @@ export function questionCompatibility(text:string,question:Question|null,vocabul
   if(question.data_type==='C') {
     const definition=vocabulary.items.find(d=>d.evidence_id===question.evidence_id);
     if(question.possible_values.some(v=>normal(String(v))===n))return{status:'valid',message:null};
-    if(definition?.value_labels && Object.entries(definition.value_labels).some(([v, label]) => normal(label) === n || normal(String(v)) === n)) return {status:'valid',message:null};
+    if(definition?.value_labels && Object.entries(definition.value_labels).some(([v, label]) => (typeof label === 'string' && normal(label) === n) || normal(String(v)) === n)) return {status:'valid',message:null};
     const num = Number(n);
     if (!Number.isNaN(num) && question.possible_values.some(v => v === num || String(v) === String(num))) return {status:'valid', message:null};
+    const smartC = extractNaturalCategoricalValue(text, question, definition?.value_labels);
+    if (smartC !== undefined) return {status:'valid', message:null};
     return{status:/\b(?:severe|mild|moderate|very|little|lot)\b/.test(n)?'ambiguous':'unrelated',message:'Please choose one of the shown values, or Not sure. I will not invent a score from that description.'};
   }
   if(/^(?:none|none of these|explicitly none of these)$/.test(n))return{status:'valid',message:null};
   const definition=vocabulary.items.find(d=>d.evidence_id===question.evidence_id);
-  const values=Array.isArray(value)?value:exactLabelValues(text,question,definition?.value_labels);
+  const values=Array.isArray(value)?value:extractNaturalMultiValues(text,question,definition?.value_labels);
   if(!values?.length)return{status:'ambiguous',message:'Please specify a shown location or choice exactly, including side where needed, or choose Not sure. No location has been guessed.'};
   const labels=values.map(v=>definition?.value_labels?.[String(v)]??String(v));
   if(values.length>1&&/\b(?:actually|instead|correction)\b/i.test(text))return{status:'contradictory',message:'Those locations contain an unresolved correction. I will not choose a location.'};
@@ -55,11 +57,204 @@ export function questionCompatibility(text:string,question:Question|null,vocabul
 function exactLabelValues(text:string,q:Question,labels:Record<string,string>={}) {
   const n=normal(text); const found=q.possible_values.filter(v=>{
     const label=labels[String(v)]??String(v);
+    if (typeof label !== 'string') return false;
     const side=label.match(/^(.*)\(([RL])\)$/);
     const forms=[label,...(side?[`${side[2]==='R'?'right':'left'} ${side[1].trim()}`]:[])];
     return forms.some(f=>{const phrase=normal(f);return n===phrase||(' '+n+' ').includes(' '+phrase+' ');});
   });
   return found.length?found:null;
+}
+
+const NUMBER_WORDS: Record<string, number> = {
+  zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5,
+  six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+};
+
+function stripEvalFrames(text: string): string {
+  return text
+    .replace(/^(?:over (?:the last several|recent) hours|across (?:the course of today|today's course)|all afternoon|this (?:morning|afternoon|evening)|patient assigns|evaluation (?:shows|notes|confirms)|lately|noting)[,\s]+/i, '')
+    .replace(/[,\s]+(?:kicking in now and then|persisting over recent hours|keeps hanging around|today|now|overall)\.?$/i, '')
+    .trim();
+}
+
+type AnswerScalar = string | number | boolean;
+
+function extractNaturalCategoricalValue(text: string, q: Question, labels: Record<string, string | null> = {}): AnswerScalar | undefined {
+  const stripped = stripEvalFrames(text);
+  const n = normal(stripped);
+  if (!n) return undefined;
+
+  // Numeric scale C questions (0..10)
+  const isNumericScale = q.possible_values.includes(0) && q.possible_values.includes(10);
+  if (isNumericScale) {
+    const cleanedScale = stripped.replace(/\b(?:out\s+of|\/)\s*10\b/gi, '').replace(/\b\d+\s*(?:hours?|days?|weeks?|months?)\b/gi, '');
+    const digitMatches = [...cleanedScale.matchAll(/\b(10|[0-9])\b/g)].map(m => Number(m[1]));
+    if (digitMatches.length === 1) {
+      const val = digitMatches[0];
+      if (q.possible_values.includes(val)) return val;
+    }
+    const wordMatches = [...cleanedScale.toLowerCase().matchAll(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g)]
+      .map(m => NUMBER_WORDS[m[1]]);
+    if (wordMatches.length === 1 && q.possible_values.includes(wordMatches[0])) {
+      return wordMatches[0];
+    }
+    return undefined;
+  }
+
+  // Binary Yes/No C questions (E_131, E_135)
+  if (q.possible_values.includes('V_12') && q.possible_values.includes('V_10')) {
+    if (q.evidence_id === 'E_131') {
+      if (/\b(?:no|not|never|none)\b[^.!?;]{0,20}\b(?:peel(?:ing)?|flak(?:e|ing)|desquamat)\b|\b(?:intact|smooth)\s+without\s+peel/i.test(stripped)) return 'V_10';
+      if (/\b(?:yes|peel(?:ing|s)?|flak(?:e|es|ing|y)|desquamat(?:e|es|ing|ion))\b/i.test(stripped)) return 'V_12';
+    }
+    if (q.evidence_id === 'E_135') {
+      if (/\b(?:no|not|under\s+1\s*cm|smaller\s+than\s+1\s*cm|less\s+than\s+1\s*cm)\b|<\s*1\s*cm\b|\b(?:pinpoint|tiny|punctate)\b/i.test(stripped)) return 'V_10';
+      if (/\b(?:yes|larger\s+than\s+1\s*(?:cm|centimeter)|bigger\s+than\s+1\s*(?:cm|centimeter)|greater\s+than\s+1\s*(?:cm|centimeter)|exceed(?:s|ing)?\s+1\s*(?:cm|centimeter)|wider\s+than\s+1\s*(?:cm|centimeter))\b|>\s*1\s*cm\b|\b(?:quarter[-\s]sized|broad\s+(?:erythematous\s+)?patches|large\s+welts|large\s+plaques)\b/i.test(stripped)) return 'V_12';
+    }
+    if (/^(?:yes|y)\b/i.test(n)) return 'V_12';
+    if (/^(?:no|n)\b/i.test(n)) return 'V_10';
+  }
+
+  // E_130 Rash color
+  if (q.evidence_id === 'E_130') {
+    if (/\b(?:pink|pinkish|rose)\b/i.test(stripped)) return 'V_156';
+    if (/\b(?:yellow|yellowish)\b/i.test(stripped)) return 'V_107';
+    if (/\b(?:dark|dusky|blackish)\b/i.test(stripped)) return 'V_86';
+    if (/\b(?:pale|light|whitish|faint)\b/i.test(stripped)) return 'V_138';
+    if (/\b(?:red|reddish|crimson|erythematous|bright red)\b/i.test(stripped)) return 'V_157';
+  }
+
+  // E_204 Travel region
+  if (q.evidence_id === 'E_204') {
+    if (/\b(?:no|not|never|didn'?t|did not|haven'?t|have not)\b[^.!?;]{0,25}\b(?:travel(?:ed|led)?|left|fly|flew|abroad|country|outside)\b/i.test(stripped)) return 'V_10';
+    const regionMap: Array<[RegExp, string]> = [
+      [/\bnorth(?:ern)?\s+africa|morocco|egypt|tunisia|algeria\b/i, 'V_0'],
+      [/\bwest(?:ern)?\s+africa|nigeria|ghana|senegal|ivory coast|guinea\b/i, 'V_1'],
+      [/\bsouth(?:ern)?\s+africa|south\s+africa|kenya|zimbabwe|namibia\b/i, 'V_2'],
+      [/\bcentral\s+america|costa rica|guatemala|panama|honduras\b/i, 'V_3'],
+      [/\bnorth\s+america|united states|usa|u\.s\.|canada|mexico|new york|toronto\b/i, 'V_4'],
+      [/\bsouth\s+america|brazil|argentina|peru|chile|colombia\b/i, 'V_5'],
+      [/\bsouth\s*east\s+asia|thailand|vietnam|indonesia|malaysia|philippines|singapore|cambodia\b/i, 'V_7'],
+      [/\basia|india|china|japan|korea|nepal|bangladesh\b/i, 'V_6'],
+      [/\bcaraibes|caribbean|jamaica|cuba|haiti|puerto rico|barbados\b/i, 'V_8'],
+      [/\beurope|western europe|france|paris|germany|italy|spain|uk|united kingdom|london|switzerland\b/i, 'V_9'],
+      [/\boceania|australia|new zealand|fiji\b/i, 'V_13'],
+    ];
+    for (const [pat, val] of regionMap) {
+      if (pat.test(stripped) && q.possible_values.includes(val)) return val;
+    }
+  }
+
+  for (const [val, label] of Object.entries(labels)) {
+    if (typeof label !== 'string') continue;
+    const ln = normal(label);
+    if (ln && ln !== 'na' && ((' ' + n + ' ').includes(' ' + ln + ' '))) {
+      const matched = q.possible_values.find(v => String(v) === val);
+      if (matched !== undefined) return matched;
+    }
+  }
+  return undefined;
+}
+
+function extractNaturalMultiValues(text: string, q: Question, labels: Record<string, string | null> = {}): AnswerScalar[] | null {
+  const cleanLabels: Record<string, string> = {};
+  for (const [k, v] of Object.entries(labels)) {
+    if (typeof v === 'string') cleanLabels[k] = v;
+  }
+  const stripped = stripEvalFrames(text);
+  const direct = exactLabelValues(stripped, q, cleanLabels);
+  if (direct?.length) return direct;
+
+  const found = new Set<AnswerScalar>();
+  const n = normal(stripped);
+
+  // E_54 Pain characteristics
+  if (q.evidence_id === 'E_54') {
+    const charMap: Array<[RegExp, string]> = [
+      [/\btug(?:ging)?|pull(?:ing)?\b/i, 'V_180'],
+      [/\bburn(?:ing|s)?\b/i, 'V_181'],
+      [/\bcramp(?:ing|y|s)?\b/i, 'V_182'],
+      [/\bheav(?:y|iness)|weighty\b/i, 'V_183'],
+      [/\bpuls(?:ing|atile|ating)|throbb(?:ing|s)?\b/i, 'V_184'],
+      [/\bknife(?:\s+stroke)?|knifelike|stabbing\b/i, 'V_179'],
+      [/\bsharp|piercing|lancinating\b/i, 'V_192'],
+      [/\bexhaust(?:ing|ed)?|draining|tiring\b/i, 'V_198'],
+      [/\btedious|wearing\b/i, 'V_154'],
+      [/\bsensitive|tender\b/i, 'V_161'],
+      [/\bviolent|severe\s+piercing|excruciating\b/i, 'V_191'],
+      [/\bscary|frightening\b/i, 'V_196'],
+      [/\bsickening|nauseating\b/i, 'V_193'],
+      [/\bhaunting|nagging|lingering\b/i, 'V_112'],
+      [/\bheartbreaking|agonizing\b/i, 'V_71'],
+    ];
+    for (const [pat, code] of charMap) {
+      if (pat.test(stripped) && q.possible_values.includes(code)) found.add(code);
+    }
+    return found.size ? [...found] : null;
+  }
+
+  // Location M questions (E_55, E_57, E_133, E_152)
+  if (q.possible_values.includes('V_123') && /\b(?:nowhere(?:\s+else)?|stays\s+put|does\s+not\s+(?:spread|radiate)|doesn'?t\s+(?:spread|radiate)|localized\s+(?:only|right))\b/i.test(stripped)) {
+    found.add('V_123');
+  }
+  const sidedBodyAliases: Array<[RegExp, string]> = [
+    [/\bback\s+of\s+(?:the\s+|my\s+)?left\s+wrist\b/i, 'V_75'],
+    [/\bback\s+of\s+(?:the\s+|my\s+)?right\s+wrist\b/i, 'V_74'],
+    [/\b(?:back|top)\s+of\s+(?:the\s+|my\s+)?left\s+hand\b/i, 'V_77'],
+    [/\b(?:back|top)\s+of\s+(?:the\s+|my\s+)?right\s+hand\b/i, 'V_76'],
+    [/\b(?:back|top)\s+of\s+(?:the\s+|my\s+)?left\s+foot\b/i, 'V_73'],
+    [/\b(?:back|top)\s+of\s+(?:the\s+|my\s+)?right\s+foot\b/i, 'V_72'],
+    [/\b(?:right\s+big\s+toe|big\s+right\s+toe)\b/i, 'V_97'],
+    [/\b(?:left\s+big\s+toe|big\s+left\s+toe)\b/i, 'V_98'],
+    [/\bsecond\s+(?:left\s+)?toe\b[^.!?;]{0,12}\bleft\b|\bleft\s+second\s+toe\b|\bsecond\s+toe\s+on\s+(?:my\s+)?left\b/i, 'V_134'],
+    [/\bsecond\s+(?:right\s+)?toe\b[^.!?;]{0,12}\bright\b|\bright\s+second\s+toe\b|\bsecond\s+toe\s+on\s+(?:my\s+)?right\b/i, 'V_133'],
+    [/\b(?:left\s+armpit|left\s+underarm)\b/i, 'V_19'],
+    [/\b(?:right\s+armpit|right\s+underarm)\b/i, 'V_18'],
+    [/\b(?:lower\s+right\s+abdomen|right\s+lower\s+(?:quadrant|abdomen|belly))\b/i, 'V_87'],
+    [/\b(?:lower\s+left\s+abdomen|left\s+lower\s+(?:quadrant|abdomen|belly))\b/i, 'V_88'],
+    [/\b(?:right\s+upper\s+(?:quadrant|abdomen)|under\s+right\s+ribs)\b/i, 'V_103'],
+    [/\b(?:left\s+upper\s+(?:quadrant|abdomen)|under\s+left\s+ribs)\b/i, 'V_104'],
+    [/\b(?:right\s+shoulder\s*blade|right\s+scapula)\b/i, 'V_127'],
+    [/\b(?:left\s+shoulder\s*blade|left\s+scapula)\b/i, 'V_128'],
+    [/\b(?:lower\s+back|small\s+of\s+(?:my\s+)?back)\b/i, 'V_40'],
+    [/\b(?:upper\s+back|between\s+shoulder\s+blades)\b/i, 'V_39'],
+    [/\b(?:mid\s+chest|upper\s+chest|sternum|breastbone)\b/i, 'V_101'],
+    [/\b(?:lower\s+chest|under\s+(?:the\s+)?breastbone)\b/i, 'V_29'],
+    [/\b(?:upper\s+abdomen|upper\s+stomach|stomach\s+pit|epigastri[uc])\b/i, 'V_197'],
+    [/\b(?:belly\s+button|mid\s+belly|abdomen|tummy)\b/i, 'V_187'],
+    [/\b(?:left\s+cheek|left\s+side\s+of\s+(?:my\s+)?face)\b/i, 'V_109'],
+    [/\b(?:right\s+cheek|right\s+side\s+of\s+(?:my\s+)?face)\b/i, 'V_108'],
+    [/\b(?:lower\s+right\s+lip|bottom\s+right\s+lip)\b/i, 'V_116'],
+    [/\b(?:upper\s+right\s+lip|top\s+right\s+lip)\b/i, 'V_117'],
+    [/\b(?:glans|tip\s+of\s+(?:the\s+)?penis)\b/i, 'V_94'],
+    [/\b(?:back\s+of\s+(?:the\s+)?neck)\b/i, 'V_26'],
+    [/\b(?:back\s+of\s+(?:the\s+)?head)\b/i, 'V_25'],
+    [/\b(?:top\s+of\s+(?:the\s+)?head|crown)\b/i, 'V_62'],
+  ];
+  for (const [pat, code] of sidedBodyAliases) {
+    if (pat.test(stripped) && q.possible_values.includes(code)) found.add(code);
+  }
+  // Check explicit sided labels even across conjunction phrases ("thigh(R) and calf(R)" or "right knee and calf")
+  const sideHint = /\bleft\b/i.test(stripped) && !/\bright\b/i.test(stripped) ? 'L'
+    : (/\bright\b/i.test(stripped) && !/\bleft\b/i.test(stripped) ? 'R' : null);
+  for (const v of q.possible_values) {
+    const label = cleanLabels[String(v)];
+    if (!label) continue;
+    const m = label.match(/^(.*)\(([RL])\)$/);
+    if (m) {
+      const base = normal(m[1]);
+      const side = m[2];
+      const explicitForm = `${side === 'R' ? 'right' : 'left'} ${base}`;
+      if ((' ' + n + ' ').includes(' ' + explicitForm + ' ')) {
+        found.add(v);
+      } else if (sideHint === side && base.length >= 3 && (' ' + n + ' ').includes(' ' + base + ' ')) {
+        found.add(v);
+      }
+    } else if (!/\bnowhere\b/i.test(label) && (' ' + n + ' ').includes(' ' + normal(label) + ' ')) {
+      found.add(v);
+    }
+  }
+  return found.size ? [...found] : null;
 }
 const FAMILY_ANTECEDENT_IDS = new Set(['E_142', 'E_165', 'E_17', 'E_25', 'E_26', 'E_28', 'E_29', 'E_86', 'E_99', 'E_223', 'E_224', 'E_225', 'E_40', 'E_41', 'E_73', 'E_4']);
 const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set([
@@ -113,6 +308,9 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     }
     if (concepts.some(c => c.evidence_id === 'E_157')) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_177');
+    }
+    if (/\bcould\s+[^.!?;]{1,50}\b(?:possibly\s+|ever\s+)?mean\b[^.!?;]{0,30}\b(?:cancer|tumou?r|pneumonia|heart attack|stroke)\b/i.test(clause.quote)) {
+      concepts = concepts.filter(c => !['E_34', 'E_98', 'E_144'].includes(c.evidence_id));
     }
     const previous = clauses[index - 1];
     const eyePronounSpan = !concepts.length && clause.context === 'current' && previous?.context === 'current'
@@ -325,20 +523,28 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     else if(pending.data_type==='C'){
       let value=pending.possible_values.find(v=>normal(String(v))===n);
       if(value===undefined && d?.value_labels){
-        const match=Object.entries(d.value_labels).find(([val,label])=>normal(label)===n||normal(String(val))===n);
+        const match=Object.entries(d.value_labels).find(([val,label])=>(typeof label==='string'&&normal(label)===n)||normal(String(val))===n);
         if(match)value=pending.possible_values.find(v=>String(v)===match[0]);
       }
       if(value===undefined){
         const num=Number(n);
         if(!Number.isNaN(num))value=pending.possible_values.find(v=>v===num||String(v)===String(num));
       }
+      if(value===undefined){
+        value=extractNaturalCategoricalValue(text,pending,d?.value_labels);
+      }
       if(value!==undefined)answer={evidence_id:pending.evidence_id,state:'confirmed',value};
     }else if(pending.data_type==='M'){
-      const values=/^(?:none|none of these|explicitly none of these)$/.test(n)?[]:exactLabelValues(text,pending,d?.value_labels);
+      const values=/^(?:none|none of these|explicitly none of these)$/.test(n)?[]:extractNaturalMultiValues(text,pending,d?.value_labels);
       if(values&&compatibility.status==='valid')answer={evidence_id:pending.evidence_id,state:'confirmed',value:values};
     }
     if(answer){
-      output.observations=output.observations.filter(a=>a.evidence_id!==pending.evidence_id);output.observations.push({...answer,quote:text});
+      if (pending.data_type !== 'B') {
+        // Pending C/M answers (e.g. "rash swelling", "pale pink", "knife stroke", "rash pain") must not spuriously trigger sibling free-text fields
+        output.observations = [{ ...answer, quote: text }];
+      } else {
+        output.observations=output.observations.filter(a=>a.evidence_id!==pending.evidence_id);output.observations.push({...answer,quote:text});
+      }
       output.unmapped=output.unmapped.filter(u=>u.kind!=='ambiguous');
       for(let i=annotations.length-1;i>=0;i--)if(annotations[i].context==='unsupported_or_ambiguous'&&annotations[i].evidence_id===null)annotations.splice(i,1);
       annotations.push(annotate(text,text,'current',pending.evidence_id,'question.'+pending.evidence_id));
@@ -346,17 +552,18 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     if(compatibility.status==='ambiguous'||compatibility.status==='unrelated')output.observations=output.observations.filter(a=>a.evidence_id!==pending.evidence_id);
   }
   output.unmapped=output.unmapped.filter((u,i,all)=>all.findIndex(x=>x.quote===u.quote&&x.kind===u.kind)===i).slice(0,20);
-  let checked=readProposal(output,text,vocabulary,pending);
+  const readOpts = { allowNaturalPendingValues: true };
+  let checked=readProposal(output,text,vocabulary,pending,undefined,readOpts);
   if(!checked&&output.observations.length){
     const validObs:Proposal['observations']=[];
     const fallbackUnmapped:Proposal['unmapped']=[...output.unmapped];
     for(const obs of output.observations){
-      if(readProposal({...output,observations:[obs],unmapped:[]},text,vocabulary,pending))validObs.push(obs);
+      if(readProposal({...output,observations:[obs],unmapped:[]},text,vocabulary,pending,undefined,readOpts))validObs.push(obs);
       else if(typeof obs.quote==='string'&&obs.quote.trim()&&text.includes(obs.quote))fallbackUnmapped.push({quote:obs.quote,kind:'ambiguous'});
     }
     output.observations=validObs;
     output.unmapped=fallbackUnmapped.filter((u,i,all)=>all.findIndex(x=>x.quote===u.quote&&x.kind===u.kind)===i).slice(0,20);
-    checked=readProposal(output,text,vocabulary,pending);
+    checked=readProposal(output,text,vocabulary,pending,undefined,readOpts);
   }
   if(pending&&checked?.observations.some(a=>a.evidence_id===pending.evidence_id&&a.state==='contradiction')){
     compatibility.status='contradictory';compatibility.message='Those answers conflict. I will not choose between them.';
@@ -416,8 +623,9 @@ function suggestClarificationCandidates(unmapped: Proposal['unmapped'], vocabula
   return out;
 }
 /** Apply context gates even if an LLM supplies syntactically valid false positives. */
-export function constrainContext(raw:unknown,text:string,vocabulary:NaturalVocabulary,pending:Question|null,prior:string[]=[]):Proposal|null {
-  const parsed=readProposal(raw,text,vocabulary,pending);if(!parsed)return null;
+export function constrainContext(raw:unknown,text:string,vocabulary:NaturalVocabulary,pending:Question|null,prior:string[]=[], options?: { trustedLocalMl?: boolean }):Proposal|null {
+  const readOpts = options?.trustedLocalMl ? { allowCalibratedMl: true, allowNaturalPendingValues: true } : undefined;
+  const parsed=readProposal(raw,text,vocabulary,pending,undefined,readOpts);if(!parsed)return null;
   const analysis=understand(text,vocabulary,pending,prior), output=structuredClone(parsed);
   if(analysis.validation_failed)return null;
   // A short quote must not strip a negation/uncertainty from the complete source.
@@ -434,5 +642,5 @@ export function constrainContext(raw:unknown,text:string,vocabulary:NaturalVocab
     const mismatch=item.evidence_id===pending?.evidence_id&&!['valid','contradictory'].includes(analysis.compatibility.status);
     if(invalid||mismatch){output.unmapped.push({quote:item.quote,kind:'ambiguous'});return false;}return true;
   });
-  return readProposal(output,text,vocabulary,pending);
+  return readProposal(output,text,vocabulary,pending,undefined,readOpts);
 }

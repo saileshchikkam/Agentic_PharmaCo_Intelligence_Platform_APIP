@@ -27,13 +27,28 @@ export class ValidatedLanguageProvider implements LanguageProvider {
 }
 export { ValidatedLanguageProvider as LocalOllamaProvider };
 
-export function readLanguageStatus(raw: unknown): { model: string; timeoutMs: number; provider: 'ollama-local' | 'groq-cloud' } | null {
+export function readLanguageStatus(raw: unknown): {
+  model: string;
+  timeoutMs: number;
+  provider: 'ollama-local' | 'groq-cloud' | 'local-ml-v1';
+  semanticFusion?: boolean;
+  semanticReady?: boolean;
+  strictMode?: boolean;
+} | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const r = raw as Record<string, unknown>;
   const provider = r.schema_version === 'medassist.language-status.v1' ? 'ollama-local' : r.provider;
   return ['medassist.language-status.v1','medassist.language-status.v2'].includes(r.schema_version as string) && r.configured === true
-    && ['ollama-local','groq-cloud'].includes(provider as string)
+    && ['ollama-local','groq-cloud','local-ml-v1'].includes(provider as string)
     && typeof r.model === 'string' && /^[a-zA-Z0-9_.:/-]{1,100}$/.test(r.model)
     && typeof r.timeout_ms === 'number' && Number.isInteger(r.timeout_ms) && r.timeout_ms >= 1000 && r.timeout_ms <= 90000
-    ? { model: r.model, timeoutMs: r.timeout_ms, provider: provider as 'ollama-local' | 'groq-cloud' } : null;
+    ? {
+        model: r.model,
+        timeoutMs: r.timeout_ms,
+        provider: provider as 'ollama-local' | 'groq-cloud' | 'local-ml-v1',
+        semanticFusion: typeof r.semantic_fusion === 'boolean' ? r.semantic_fusion : undefined,
+        semanticReady: typeof r.semantic_ready === 'boolean' ? r.semantic_ready : undefined,
+        strictMode: typeof r.strict_mode === 'boolean' ? r.strict_mode : undefined,
+      }
+    : null;
 }

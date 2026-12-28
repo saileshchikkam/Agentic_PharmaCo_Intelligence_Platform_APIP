@@ -79,3 +79,15 @@ Local inference still uses electricity, RAM, disk, and download bandwidth. A fre
 **Author repositories:** [Google Health MedGemma](https://github.com/google-health/medgemma) provides source/tutorials under its component-specific terms; [EPFL Meditron](https://github.com/epfLLM/meditron) distinguishes Apache-2.0 code from Llama-2 model terms. Neither repository grants a hosted inference entitlement. Existing BioMistral research-use limitations remain relevant.
 
 **APIP recommendation:** keep the installed Qwen shortlist for local application development; compare local MedGemma 1.5 4B for a bounded medical-evidence task after runtime/licence review; evaluate Groq's free-tier general model with the same approved RAG passages and bilingual fixtures. A general LLM plus RAG remains a general LLM with retrieved evidence, not a medically fine-tuned model or proof of clinical correctness.
+
+## MedAssist Phase 2C/2D NLU Semantic Fusion Runtime
+
+MedAssist's local natural-language evidence extractor ([`server/local-ml-extractor.ts`](../server/local-ml-extractor.ts)) pairs sparse word/character TF-IDF features with 384-dimensional dense sentence embeddings from **`Xenova/bge-small-en-v1.5`** (MIT licence, quantized ONNX) via a persistent Python stdio worker ([`server/semantic_embedder.py`](../server/semantic_embedder.py)) and calibrated One-vs-Rest LinearSVC + cosine prototype weights ([`models/medassist_ai/nlu/nlu-fusion.v1.json`](medassist_ai/nlu/nlu-fusion.v1.json); Phase 2B sparse-only fallback remains in [`models/medassist_ai/nlu/nlu-classifier.v1.json`](medassist_ai/nlu/nlu-classifier.v1.json)):
+
+- **External ONNX weight storage:** Quantized ONNX weights (`onnx/model_quantized.onnx`, `32.44 MB`) and `tokenizer.json` (`0.68 MB`) remain outside Git under `C:\apip_research\semantic_models\bge-small-en-v1.5` (overridable via `MEDASSIST_BGE_DIR`).
+- **Pinned setup & SHA-256 verification:** Pinned dependencies live in [`requirements-nlu.txt`](medassist_ai/nlu/requirements-nlu.txt) and SHA-256 file manifests in [`semantic-encoder-manifest.json`](medassist_ai/nlu/semantic-encoder-manifest.json). Verify offline integrity and 384-d smoke inference before startup with:
+  ```sh
+  python scripts/setup_semantic_models.py --verify-only
+  ```
+- **Strict verification & health monitoring:** Set `MEDASSIST_REQUIRE_SEMANTIC_NLU=1` to fail closed with HTTP `503 SEMANTIC_MODEL_UNAVAILABLE` if the semantic weights, checksums, or ONNX worker become unavailable (while emergency safety escalation remains operational before language extraction). Inspect worker state via `GET /api/research/model-a/language/health?warmup=1`.
+- **Preserved boundaries:** Sealed Model A `campaign-2026-v1` weights, locked DDXPlus test partition, 5 quarantined evidence fields (`E_69`, `E_37`, `E_118`, `E_123`, `E_87`), and disabled Model B state remain untouched.
