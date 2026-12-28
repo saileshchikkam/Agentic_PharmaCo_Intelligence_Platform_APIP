@@ -31,7 +31,7 @@ export type ContextUpdate = {
   const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|this|those|these|it|they)\b.{0,45}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote)
     || /^(?:actually[,\s]*)?not me,\s*(?:my|his|her|another)\b/i.test(clause.quote)
     || (correctionLead && /^(?:that|this|those|these|it|they)\b.{0,45}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote));
-  const explicitRetract=/^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:scratch\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|(?:i\s+)?take\s+(?:that\s+back|back\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))|never\s+mind(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))?|forget\s+(?:about\s+)?(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|my mistake)\b/i.test(clause.quote)
+  const explicitRetract=/^(?:(?:actually|wait|sorry|my mistake|oops)[,\s]+){0,3}(?:scratch\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|(?:i\s+)?take\s+(?:that\s+back|back\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))|never\s+mind(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2}))?|forget\s+(?:about\s+)?(?:that|(?:the\s+|my\s+)?[a-z]+(?:\s+[a-z]+){0,2})|my mistake)\b/i.test(clause.quote)
     || /\binstead\s+of\b/i.test(clause.quote)
     || attributionCorrection
     || /^(?:actually|wait|sorry|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b)/i.test(clause.quote)
@@ -40,7 +40,7 @@ export type ContextUpdate = {
     && (!prev || !/[.!?;]/.test(boundaryBetween))
     && languageConcepts.some(c => allowed.has(c.evidence_id) && known.has(c.evidence_id) && c.pattern.test(clause.quote));
   const retract = explicitRetract || groupedRetractContinuation;
-  if (explicitRetract && /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:wait[,\s]+)?(?:(?:i\s+)?scratch|(?:i\s+)?take\s+back|never\s+mind\s+about|forget\s+about)\b/i.test(clause.quote)) {
+  if (explicitRetract && /^(?:(?:actually|sorry|wait)[,\s]+){0,3}(?:(?:i\s+)?scratch|(?:i\s+)?take\s+back|never\s+mind\s+about|forget\s+about)\b/i.test(clause.quote)) {
    retractListScope = true;
   } else if (!groupedRetractContinuation) {
    retractListScope = false;

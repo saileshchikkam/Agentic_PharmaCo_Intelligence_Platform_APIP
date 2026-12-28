@@ -270,7 +270,7 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
             questionClarifications.current.set(pendingQuestion.evidence_id,attempts+1);
             if(analysis.compatibility.status==='ambiguous'&&!analysis.proposal.observations.length){submissions.current.finish(key,true,submission.id);setError(analysis.compatibility.message??'Please clarify the current answer.');return;}
         }
-        if (!scripted && !analysis.complete&&(!localLanguage || localLanguage.provider !== 'groq-cloud')) {
+        if (!scripted && !analysis.complete && (!localLanguage || !['groq-cloud', 'local-ml-v1'].includes(localLanguage.provider))) {
             submissions.current.finish(key, false, submission.id); setError(friendlyError('PROVIDER_UNAVAILABLE'));
             setLanguageRetry(text); retryAt.current = Date.now() + 2000; return;
         }
@@ -289,13 +289,14 @@ function Conversation({ scripted, switchMode }: { scripted: boolean; switchMode:
                 const r = await fetch(`${api}/natural/extract`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Conversation-ID': submissions.current.conversationId, 'X-Request-ID': submission.id }, credentials: 'omit', cache: 'no-store', signal: c.signal, body: JSON.stringify({ schema_version: 'medassist.natural-extract-request.v2', fictional_only: true, text, prior_context:prior, question_id: pendingQuestion?.evidence_id ?? null }) });
                 let raw;try{raw=await r.json();}catch{throw Object.assign(Error(),{kind:'invalid_output'});}
                 if (!r.ok) {
-                    const legacy: Record<string, ErrorCategory> = { LANGUAGE_MAPPING_FAILED: 'EVIDENCE_MAPPING_FAILURE', LANGUAGE_INVALID_OUTPUT: 'INVALID_STRUCTURED_OUTPUT', LANGUAGE_TIMEOUT: 'PROVIDER_TIMEOUT', LANGUAGE_QUOTA: 'RATE_LIMITED', LANGUAGE_BUSY: 'RATE_LIMITED' };
+                    const legacy: Record<string, ErrorCategory> = { LANGUAGE_MAPPING_FAILED: 'EVIDENCE_MAPPING_FAILURE', LANGUAGE_INVALID_OUTPUT: 'INVALID_STRUCTURED_OUTPUT', LANGUAGE_TIMEOUT: 'PROVIDER_TIMEOUT', LANGUAGE_QUOTA: 'RATE_LIMITED', LANGUAGE_BUSY: 'RATE_LIMITED', SEMANTIC_MODEL_UNAVAILABLE: 'PROVIDER_UNAVAILABLE' };
                     const category = readErrorCategory(raw?.error) ?? legacy[raw?.error] ?? 'PROVIDER_UNAVAILABLE';
                     throw Object.assign(Error(), { category, wait: retryAfterMs(r.headers.get('retry-after')) });
                 }
-                proposal = constrainContext(raw,text,vocabulary,pendingQuestion,prior);
                 const extractionMethod = r.headers.get('X-Extraction-Method');
-                method = extractionMethod === 'deterministic.v1' || extractionMethod === 'groq_validated.v1' ? extractionMethod : 'legacy_validated_transport';
+                proposal = constrainContext(raw, text, vocabulary, pendingQuestion, prior, { trustedLocalMl: extractionMethod === 'local_ml_calibrated.v1' });
+                method = extractionMethod === 'deterministic.v1' || extractionMethod === 'groq_validated.v1' || extractionMethod === 'local_ml_calibrated.v1'
+                    ? extractionMethod : 'legacy_validated_transport';
             }
             if (version !== generation.current)
                 return;

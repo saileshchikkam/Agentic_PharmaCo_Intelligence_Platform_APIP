@@ -3,7 +3,7 @@
  * Quarantined fields (E_69, E_37, E_118, E_123, E_87) are preserved as excluded.
  */
 const baseAnchors: Record<string, { label: string; pattern: RegExp }> = {
-  E_53: { label: "pain", pattern: /\bpain\b|\bhead\s*ache\b|\bstomach\s*ache\b|\b(?:head|stomach)\b[^.!?;]{0,24}\bhurt(?:ing|s)?\b/i },
+  E_53: { label: "pain", pattern: /\bpain\b(?!\s+(?:inside|in|of|around|near)\s+(?:a|one|my|the)?\s*(?:broken\s+)?(?:tooth|molar|incisor|premolar|gums?)\b)|\bhead\s*ache\b|\bstomach\s*ache\b|\b(?:head|stomach)\b[^.!?;]{0,24}\bhurt(?:ing|s)?\b/i },
   E_201: { label: "cough", pattern: /\bcough(?:ing)?\b|^\s*cgh(?:\s+(?:since|for|today)\b|[.!]?\s*$)|\b(?:have|having|no|maybe|perhaps) cgh\b/i },
   E_91: { label: "fever", pattern: /\bfever(?:ish)?\b/i },
   E_97: { label: "sore throat", pattern: /\bsore throat\b|\bthroat (?:is |feels? )?sore\b/i },
@@ -163,7 +163,7 @@ const baseAnchors: Record<string, { label: string; pattern: RegExp }> = {
   E_156: { label: "facial weakness or unilateral paralysis", pattern: /\b(?:facial\s+droop(?:ing)?|(?:half\s+of\s+|one\s+side\s+of\s+)(?:my\s+)?face\b[^.!?;]{0,25}\b(?:weak|paralyzed|drooping)|weakness\s+on\s+one\s+side\s+of\s+(?:the\s+)?face|paralysis\s+on\s+one\s+side\s+of\s+face|bell['’]?s\s+palsy)\b/i },
   E_157: { label: "numbness in limbs and mouth", pattern: /\b(?:(?:numbness|tingling|prickling)\b[^.!?;]{0,45}\b(?:(?:lips|around\s+(?:my\s+)?mouth)\b[^.!?;]{0,35}\b(?:arms|legs)|(?:arms|legs)\b[^.!?;]{0,35}\b(?:lips|around\s+(?:my\s+)?mouth))|(?:numbness|tingling)\s+in\s+both\s+arms\s+and\s+legs\s+and\s+around\s+mouth)\b/i },
   E_158: { label: "endocrine disease or hormone dysfunction", pattern: /\b(?:endocrine\s+(?:disease|hormone\s+disorder)|hormone\s+(?:dysfunction|disorder)|hormonal\s+disorder)\b/i },
-  E_159: { label: "lost consciousness", pattern: /\b(?:los[ts]\s+consciousness|faint(?:ed|ing)?|pass(?:ed)?\s+out|black(?:ed)?\s+out|syncope|spruha\s+tapp(?:adam|indi))\b/i },
+  E_159: { label: "lost consciousness", pattern: /\b(?:los[ts]\s+consciousness|faint(?:ed|ing)?|pass(?:ed)?\s+out|black(?:ed)?\s+out|(?<!near\s+)syncope|spruha\s+tapp(?:adam|indi))\b/i },
   E_160: { label: "premature birth", pattern: /\b(?:born\s+(?:[a-z0-9]+\s+weeks?\s+)?(?:premature(?:ly)?|early)|preterm\s+(?:birth|baby|infant)|premature\s+baby)\b/i },
   E_161: { label: "loss of appetite or feeling full sooner", pattern: /\b(?:(?:get|feel(?:ing|s)?|got)\s+full\b[^.!?;]{0,25}\b(?:sooner|faster|earlier|after\s+(?:just\s+|only\s+)?(?:two|three|a\s+few|little|tiny|\d+)\s+(?:bites?|spoons?|spoonfuls?|mouthfuls?))|get\s+full\s+(?:fast|more\s+quickly|faster|sooner)|early\s+satiety)\b/i },
   E_162: { label: "involuntary weight loss in last 3 months", pattern: /\b(?:(?:lost|dropped)\s+(?:(?:[0-9]+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:kg|kilos?|kilograms?|lbs?|pounds?)\s+|weight\s+)(?:(?:over|in)\s+(?:the\s+)?(?:past|last)\s+(?:three|3)\s+months\s+)?(?:without\s+(?:trying|dieting)|involuntarily)|(?:over|in)\s+(?:the\s+)?(?:past|last)\s+(?:two|three|four|six|eight|twelve|a\s+few|several|\d+)\s+(?:weeks?|months?)\b[^.!?;]{0,30}\bunintentional\s+weight\s+loss|unexplained\s+weight\s+loss|involuntary\s+weight\s+loss)\b/i },

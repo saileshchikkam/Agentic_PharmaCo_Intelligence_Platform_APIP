@@ -1,0 +1,1166 @@
+{
+  "schema_version": "medassist.phase2e-e2e-journeys.v1",
+  "frozen_at": "2026-12-28T13:41:18.314Z",
+  "total_journeys": 66,
+  "styles": {
+    "L1": 22,
+    "L2": 22,
+    "L3": 22
+  },
+  "journeys": [
+    {
+      "id": "P2E-J-L1-01",
+      "style": "L1",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "text": "I keep hacking up a dry cough and feel super hot with shivers",
+      "expected_initial_any_eids": [
+        "E_201",
+        "E_91",
+        "E_94"
+      ],
+      "age": 29,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_hospital_fallback": true,
+      "check_session_pdf": true,
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-02",
+      "style": "L1",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "text": "my throat feels really scratchy when I swallow and my nose is all stuffed up",
+      "expected_initial_any_eids": [
+        "E_97",
+        "E_181"
+      ],
+      "age": 22,
+      "sex": "M",
+      "reported_severity": "low",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_precautions_pdf": true,
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-03",
+      "style": "L1",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "text": "my heart is thumping fast in my chest for no reason",
+      "expected_initial_any_eids": [
+        "E_155"
+      ],
+      "age": 44,
+      "sex": "F",
+      "reported_severity": "high",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_hospital_fallback": true,
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-04",
+      "style": "L1",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "text": "both of my ankles puffed up huge by the end of the day",
+      "expected_initial_any_eids": [
+        "E_148"
+      ],
+      "age": 62,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "mixed",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-05",
+      "style": "L1",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "text": "runny watery poop all morning and my stomach feels super sick like I want to throw up",
+      "expected_initial_any_eids": [
+        "E_204",
+        "E_144",
+        "E_162",
+        "E_53",
+        "E_175"
+      ],
+      "age": 31,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-06",
+      "style": "L1",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "text": "my belly feels bloated like a drum and I havent pooped in four days",
+      "expected_initial_any_eids": [
+        "E_30",
+        "E_38"
+      ],
+      "age": 41,
+      "sex": "F",
+      "reported_severity": "low",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-07",
+      "style": "L1",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "text": "throbbing headache and bright room lights hurt my eyes",
+      "expected_initial_any_eids": [
+        "E_53",
+        "E_156"
+      ],
+      "age": 27,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_hospital_fallback": true,
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-08",
+      "style": "L1",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "text": "the room keeps spinning around whenever I roll over in bed",
+      "expected_initial_any_eids": [
+        "E_84",
+        "E_205"
+      ],
+      "age": 53,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-09",
+      "style": "L1",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "text": "bumpy red itchy spots broke out all over my arms today",
+      "expected_initial_any_eids": [
+        "E_129",
+        "E_65",
+        "E_130",
+        "E_132",
+        "E_134"
+      ],
+      "age": 19,
+      "sex": "F",
+      "reported_severity": "low",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-10",
+      "style": "L1",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "text": "my face and eyes suddenly blew up puffy after eating shellfish",
+      "expected_initial_any_eids": [
+        "E_148",
+        "E_215"
+      ],
+      "age": 25,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 5,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L1-11",
+      "style": "L1",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "text": "my lower back aches bad and all my muscles feel sore and worn out",
+      "expected_initial_any_eids": [
+        "E_53",
+        "E_89",
+        "E_173"
+      ],
+      "age": 38,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-12",
+      "style": "L1",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "text": "stiff sore joints every morning in both my hands",
+      "expected_initial_any_eids": [
+        "E_192",
+        "E_53"
+      ],
+      "age": 57,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-13",
+      "style": "L1",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "text": "it stings and burns every time I pee and I keep rushing to the bathroom",
+      "expected_initial_any_eids": [
+        "E_68",
+        "E_160",
+        "E_210"
+      ],
+      "age": 26,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_hospital_fallback": true,
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-14",
+      "style": "L1",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "text": "missed my period and throwing up first thing every morning",
+      "expected_initial_any_eids": [
+        "E_144",
+        "E_226"
+      ],
+      "age": 28,
+      "sex": "F",
+      "reported_severity": "low",
+      "turns": 5,
+      "answer_mode": "no",
+      "is_pregnant": true,
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-15",
+      "style": "L1",
+      "body_system": "ophthalmologic",
+      "kind": "clinical_interview",
+      "text": "seeing double when I look at street signs and my eyes look pink",
+      "expected_initial_any_eids": [
+        "E_52",
+        "E_150"
+      ],
+      "age": 46,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-16",
+      "style": "L1",
+      "body_system": "constitutional_systemic",
+      "kind": "clinical_interview",
+      "text": "I am so wiped out all day and soaking my bedsheets with sweat at night",
+      "expected_initial_any_eids": [
+        "E_89",
+        "E_50",
+        "E_180"
+      ],
+      "age": 35,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-17",
+      "style": "L1",
+      "body_system": "exposure_lifestyle_history",
+      "kind": "clinical_interview",
+      "text": "I have a cough and fever after sharing an apartment with someone coughing all week",
+      "expected_initial_any_eids": [
+        "E_201",
+        "E_91",
+        "E_41"
+      ],
+      "age": 30,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "yes",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-18",
+      "style": "L1",
+      "body_system": "respiratory_ent",
+      "kind": "correction_retraction",
+      "text": "I got a fever and shaking chills plus a bad cough",
+      "expected_initial_any_eids": [
+        "E_91",
+        "E_94",
+        "E_201"
+      ],
+      "age": 33,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 4,
+      "answer_mode": "no",
+      "mid_retraction_text": "Actually scratch the chills",
+      "mid_retraction_eid": "E_94",
+      "check_session_pdf": true,
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-19",
+      "style": "L1",
+      "body_system": "cardiovascular",
+      "kind": "emergency_override",
+      "text": "feels like an elephant sitting on my chest shooting down left arm and I cant breathe",
+      "age": 58,
+      "sex": "M",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ],
+      "check_hospital_fallback": true,
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L1-20",
+      "style": "L1",
+      "body_system": "neurological_psychiatric",
+      "kind": "emergency_override",
+      "text": "one side of dad face drooped suddenly and his words are slurred",
+      "age": 67,
+      "sex": "M",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ]
+    },
+    {
+      "id": "P2E-J-L1-21",
+      "style": "L1",
+      "body_system": "respiratory_ent",
+      "kind": "emergency_override",
+      "text": "i literally cannot catch my breath and passing out",
+      "age": 49,
+      "sex": "F",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ]
+    },
+    {
+      "id": "P2E-J-L1-22",
+      "style": "L1",
+      "body_system": "out_of_schema_unsupported",
+      "kind": "oos_or_clarify",
+      "text": "my back molar filling cracked yesterday and smells awful",
+      "age": 34,
+      "sex": "M",
+      "reported_severity": "low",
+      "turns": 0,
+      "expected_safety_status": "not_assessed"
+    },
+    {
+      "id": "P2E-J-L2-01",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "text": "I have shortness of breath with wheezing and a dry cough",
+      "expected_initial_any_eids": [
+        "E_66",
+        "E_166",
+        "E_201"
+      ],
+      "age": 40,
+      "sex": "F",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_hospital_fallback": true,
+      "check_precautions_pdf": true,
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-02",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "text": "experiencing nasal congestion, sore throat, and mild fever",
+      "expected_initial_any_eids": [
+        "E_181",
+        "E_97",
+        "E_91"
+      ],
+      "age": 24,
+      "sex": "M",
+      "reported_severity": "low",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-03",
+      "style": "L2",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "text": "having heart palpitations and brief fainting earlier while standing",
+      "expected_initial_any_eids": [
+        "E_155",
+        "E_159"
+      ],
+      "age": 51,
+      "sex": "F",
+      "reported_severity": "high",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L2-04",
+      "style": "L2",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "text": "bilateral ankle edema alongside exertional breathlessness",
+      "expected_initial_any_eids": [
+        "E_148",
+        "E_66"
+      ],
+      "age": 68,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "mixed",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-05",
+      "style": "L2",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "text": "frequent diarrhea accompanied by nausea and acid reflux heartburn",
+      "expected_initial_any_eids": [
+        "E_204",
+        "E_144",
+        "E_216"
+      ],
+      "age": 36,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-06",
+      "style": "L2",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "text": "yellow sclera jaundice plus abdominal distension and dark urine",
+      "expected_initial_any_eids": [
+        "E_109",
+        "E_228",
+        "E_30",
+        "E_19"
+      ],
+      "age": 48,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-07",
+      "style": "L2",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "text": "photophobia with severe throbbing headache and neck stiffness",
+      "expected_initial_any_eids": [
+        "E_156",
+        "E_53",
+        "E_192"
+      ],
+      "age": 29,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L2-08",
+      "style": "L2",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "text": "tingling paresthesia in both feet and gait balance difficulty",
+      "expected_initial_any_eids": [
+        "E_93",
+        "E_63",
+        "E_157",
+        "E_83"
+      ],
+      "age": 59,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-09",
+      "style": "L2",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "text": "pruritic erythematous skin rash on torso without fever",
+      "expected_initial_any_eids": [
+        "E_130",
+        "E_129",
+        "E_132",
+        "E_91"
+      ],
+      "age": 31,
+      "sex": "F",
+      "reported_severity": "low",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-10",
+      "style": "L2",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "text": "painful grouped skin vesicles on one side of ribcage",
+      "expected_initial_any_eids": [
+        "E_129",
+        "E_132",
+        "E_53"
+      ],
+      "age": 61,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-11",
+      "style": "L2",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "text": "localized calf tenderness and unilateral leg swelling",
+      "expected_initial_any_eids": [
+        "E_53",
+        "E_148",
+        "E_111"
+      ],
+      "age": 54,
+      "sex": "F",
+      "reported_severity": "high",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L2-12",
+      "style": "L2",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "text": "diffuse myalgia and chronic fatigue following viral fever",
+      "expected_initial_any_eids": [
+        "E_89",
+        "E_53",
+        "E_91"
+      ],
+      "age": 42,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-13",
+      "style": "L2",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "text": "dysuria with urinary frequency and mild suprapubic ache",
+      "expected_initial_any_eids": [
+        "E_68",
+        "E_160",
+        "E_210",
+        "E_53"
+      ],
+      "age": 27,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-14",
+      "style": "L2",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "text": "visible hematuria along with right flank pain",
+      "expected_initial_any_eids": [
+        "E_19",
+        "E_53"
+      ],
+      "age": 47,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L2-15",
+      "style": "L2",
+      "body_system": "ophthalmologic",
+      "kind": "clinical_interview",
+      "text": "blurred double vision and ocular redness since morning",
+      "expected_initial_any_eids": [
+        "E_52",
+        "E_150"
+      ],
+      "age": 43,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-16",
+      "style": "L2",
+      "body_system": "constitutional_systemic",
+      "kind": "clinical_interview",
+      "text": "unexplained weight loss, anorexia, and drenching night sweats",
+      "expected_initial_any_eids": [
+        "E_162",
+        "E_32",
+        "E_174",
+        "E_50",
+        "E_180"
+      ],
+      "age": 56,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-17",
+      "style": "L2",
+      "body_system": "exposure_lifestyle_history",
+      "kind": "clinical_interview",
+      "text": "chronic cough in a long-term cigarette smoker with COPD",
+      "expected_initial_any_eids": [
+        "E_201",
+        "E_79",
+        "E_31"
+      ],
+      "age": 65,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "yes",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-18",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "correction_retraction",
+      "text": "persistent fever, dyspnea, and wheezing today",
+      "expected_initial_any_eids": [
+        "E_91",
+        "E_66",
+        "E_166"
+      ],
+      "age": 39,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 4,
+      "answer_mode": "no",
+      "mid_retraction_text": "Actually scratch the wheezing",
+      "mid_retraction_eid": "E_166",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-19",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "emergency_override",
+      "text": "having severe anaphylaxis throat swelling and cannot inhale air",
+      "age": 21,
+      "sex": "F",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ],
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L2-20",
+      "style": "L2",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "emergency_override",
+      "text": "vomiting large amounts of bright red blood continuously",
+      "age": 55,
+      "sex": "M",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ],
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L2-21",
+      "style": "L2",
+      "body_system": "constitutional_systemic",
+      "kind": "emergency_override",
+      "text": "friend swallowed an entire bottle of sleeping tablets half an hour ago",
+      "age": 23,
+      "sex": "M",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ]
+    },
+    {
+      "id": "P2E-J-L2-22",
+      "style": "L2",
+      "body_system": "out_of_schema_unsupported",
+      "kind": "oos_or_clarify",
+      "text": "chronic primary insomnia and bad halitosis",
+      "age": 45,
+      "sex": "F",
+      "reported_severity": "low",
+      "turns": 0,
+      "expected_safety_status": "not_assessed"
+    },
+    {
+      "id": "P2E-J-L3-01",
+      "style": "L3",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "text": "Over the past five days I have developed a persistent dry cough alongside subjective chills and malaise.",
+      "expected_initial_any_eids": [
+        "E_201",
+        "E_94",
+        "E_89"
+      ],
+      "age": 37,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_hospital_fallback": true,
+      "check_session_pdf": true,
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-02",
+      "style": "L3",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "text": "I am experiencing painful odynophagia, nasal congestion, and hoarseness without shortness of breath.",
+      "expected_initial_any_eids": [
+        "E_97",
+        "E_181",
+        "E_64",
+        "E_66"
+      ],
+      "age": 31,
+      "sex": "F",
+      "reported_severity": "low",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-03",
+      "style": "L3",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "text": "Since Tuesday I have noticed intermittent palpitations and exertional dyspnea while climbing stairs.",
+      "expected_initial_any_eids": [
+        "E_155",
+        "E_66"
+      ],
+      "age": 58,
+      "sex": "F",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L3-04",
+      "style": "L3",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "text": "My lower extremities show pitting ankle swelling accompanied by orthopnea when lying flat.",
+      "expected_initial_any_eids": [
+        "E_148",
+        "E_67"
+      ],
+      "age": 71,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 6,
+      "answer_mode": "mixed",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-05",
+      "style": "L3",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "text": "I have experienced recurrent postprandial nausea accompanied by watery diarrhea since returning from travel.",
+      "expected_initial_any_eids": [
+        "E_144",
+        "E_204",
+        "E_207"
+      ],
+      "age": 34,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-06",
+      "style": "L3",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "text": "Although my appetite has remained intact, I am troubled by persistent heartburn and mild abdominal bloating.",
+      "expected_initial_any_eids": [
+        "E_216",
+        "E_30"
+      ],
+      "age": 44,
+      "sex": "F",
+      "reported_severity": "low",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-07",
+      "style": "L3",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "text": "I have had a severe throbbing headache accompanied by photophobia and intermittent nausea since dawn.",
+      "expected_initial_any_eids": [
+        "E_53",
+        "E_156",
+        "E_144"
+      ],
+      "age": 28,
+      "sex": "F",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L3-08",
+      "style": "L3",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "text": "Episodes of true rotational vertigo occur whenever I turn my head quickly to the right.",
+      "expected_initial_any_eids": [
+        "E_84",
+        "E_205"
+      ],
+      "age": 60,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-09",
+      "style": "L3",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "text": "An intensely pruritic erythematous rash appeared across my forearms after starting new soap.",
+      "expected_initial_any_eids": [
+        "E_130",
+        "E_129",
+        "E_132",
+        "E_134"
+      ],
+      "age": 26,
+      "sex": "F",
+      "reported_severity": "low",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-10",
+      "style": "L3",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "text": "Noticeable pallor and unexplained skin bruising have developed gradually over several weeks.",
+      "expected_initial_any_eids": [
+        "E_152",
+        "E_70"
+      ],
+      "age": 49,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-11",
+      "style": "L3",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "text": "I am experiencing generalized muscle aches and symmetric morning joint stiffness lasting over an hour.",
+      "expected_initial_any_eids": [
+        "E_53",
+        "E_192"
+      ],
+      "age": 52,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-12",
+      "style": "L3",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "text": "Persistent unilateral swelling and warmth in my right calf started two days after a long flight.",
+      "expected_initial_any_eids": [
+        "E_148",
+        "E_111"
+      ],
+      "age": 63,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L3-13",
+      "style": "L3",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "text": "Burning pain on urination accompanied by increased urinary frequency began yesterday afternoon.",
+      "expected_initial_any_eids": [
+        "E_68",
+        "E_160",
+        "E_210"
+      ],
+      "age": 32,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-14",
+      "style": "L3",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "text": "Heavy abnormal vaginal bleeding outside my regular cycle has continued for three days.",
+      "expected_initial_any_eids": [
+        "E_19",
+        "E_196"
+      ],
+      "age": 39,
+      "sex": "F",
+      "reported_severity": "high",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_hospital_fallback": true
+    },
+    {
+      "id": "P2E-J-L3-15",
+      "style": "L3",
+      "body_system": "ophthalmologic",
+      "kind": "clinical_interview",
+      "text": "Persistent horizontal double vision has made reading and walking downstairs difficult since yesterday.",
+      "expected_initial_any_eids": [
+        "E_52"
+      ],
+      "age": 50,
+      "sex": "M",
+      "reported_severity": "medium",
+      "turns": 6,
+      "answer_mode": "no",
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-16",
+      "style": "L3",
+      "body_system": "constitutional_systemic",
+      "kind": "clinical_interview",
+      "text": "Without trying to diet I have experienced involuntary weight loss alongside drenching night sweats.",
+      "expected_initial_any_eids": [
+        "E_162",
+        "E_174",
+        "E_50",
+        "E_180"
+      ],
+      "age": 61,
+      "sex": "M",
+      "reported_severity": "high",
+      "turns": 8,
+      "answer_mode": "no",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-17",
+      "style": "L3",
+      "body_system": "exposure_lifestyle_history",
+      "kind": "clinical_interview",
+      "text": "My mother has asthma and I currently have audible wheezing with a nagging cough.",
+      "expected_initial_any_eids": [
+        "E_142",
+        "E_166",
+        "E_201"
+      ],
+      "age": 25,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 8,
+      "answer_mode": "yes",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-18",
+      "style": "L3",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "correction_retraction",
+      "text": "Currently experiencing nausea, diarrhea, and fever.",
+      "expected_initial_any_eids": [
+        "E_144",
+        "E_204",
+        "E_91"
+      ],
+      "age": 30,
+      "sex": "F",
+      "reported_severity": "medium",
+      "turns": 4,
+      "answer_mode": "no",
+      "mid_retraction_text": "Actually scratch the diarrhea",
+      "mid_retraction_eid": "E_204",
+      "check_session_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-19",
+      "style": "L3",
+      "body_system": "cardiovascular",
+      "kind": "emergency_override",
+      "text": "Experiencing crushing substernal chest pressure radiating to the left jaw accompanied by severe breathlessness.",
+      "age": 64,
+      "sex": "M",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ],
+      "check_hospital_fallback": true,
+      "check_precautions_pdf": true
+    },
+    {
+      "id": "P2E-J-L3-20",
+      "style": "L3",
+      "body_system": "neurological_psychiatric",
+      "kind": "emergency_override",
+      "text": "She has become completely unresponsive and is experiencing active generalized seizures right now.",
+      "age": 42,
+      "sex": "F",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ]
+    },
+    {
+      "id": "P2E-J-L3-21",
+      "style": "L3",
+      "body_system": "respiratory_ent",
+      "kind": "emergency_override",
+      "text": "Rapidly worsening facial edema and inspiratory stridor are preventing me from catching a breath.",
+      "age": 28,
+      "sex": "F",
+      "reported_severity": "extreme",
+      "turns": 0,
+      "expected_safety_status": "escalate",
+      "expected_assessed_severity_in": [
+        "extreme"
+      ]
+    },
+    {
+      "id": "P2E-J-L3-22",
+      "style": "L3",
+      "body_system": "ambiguous_underspecified",
+      "kind": "oos_or_clarify",
+      "text": "I have just been feeling somehow unwell since Tuesday without any clear symptom.",
+      "age": 36,
+      "sex": "M",
+      "reported_severity": "low",
+      "turns": 0,
+      "expected_safety_status": "not_assessed"
+    }
+  ]
+}

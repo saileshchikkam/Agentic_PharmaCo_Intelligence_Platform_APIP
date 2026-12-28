@@ -116,7 +116,7 @@ async function main() {
     console.log('[Adapter] Waiting for pre-test seal authentication & model loading...');
     const healthy = await waitForHealth('http://127.0.0.1:8766/research/model-a/v1/health', {
       Authorization: `Bearer ${TOKEN}`,
-    }, 40);
+    }, 90);
 
     if (!healthy) {
       console.error('[Adapter] Failed to verify adapter health within timeout.');

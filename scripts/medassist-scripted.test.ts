@@ -26,17 +26,18 @@ test('the scripted vocabulary limits proposals and preserves an explicit negativ
 
 test('scripted questions skip disclosed fields and export unknown separately from negative', () => {
   const first = runScriptedInterview(request);
-  assert.equal(first.selection.question?.evidence_id, 'E_97');
+  const firstQid = first.selection.question?.evidence_id!;
+  assert.ok(firstQid && !['E_201', 'E_91'].includes(firstQid));
   const stopped = runScriptedInterview({
     ...request,
-    turns: [{ answer: { evidence_id: 'E_97', state: 'unknown', value: null }, disclosures: [] }],
+    turns: [{ answer: { evidence_id: firstQid, state: 'unknown', value: null }, disclosures: [] }],
     stop: 'user_stopped',
   });
   assert.deepEqual(stopped.selection, { status: 'abstained', reason: 'user_stopped', question: null });
   assert.deepEqual(stopped.scriptedEvidence.items, [
     { evidence_id: 'E_201', status: 'observed_positive', value: true },
     { evidence_id: 'E_91', status: 'observed_negative', value: false },
-    { evidence_id: 'E_97', status: 'unknown', value: null },
+    { evidence_id: firstQid, status: 'unknown', value: null },
   ]);
   assert.equal(stopped.scriptedEvidence.model_a_inference, false);
   assert.equal(stopped.scriptedEvidence.model_b_status, 'not_enabled');

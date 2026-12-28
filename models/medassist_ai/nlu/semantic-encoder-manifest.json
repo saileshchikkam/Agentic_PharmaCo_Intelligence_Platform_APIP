@@ -1,0 +1,21 @@
+{
+  "schema_version": "medassist.semantic-encoder-manifest.v1",
+  "encoder_name": "bge-small-en-v1.5",
+  "repo_id": "Xenova/bge-small-en-v1.5",
+  "license": "MIT",
+  "pooling": "cls",
+  "embedding_dim": 384,
+  "max_length": 128,
+  "default_local_dir": "C:/apip_research/semantic_models/bge-small-en-v1.5",
+  "env_override": "MEDASSIST_BGE_DIR",
+  "files": [
+    {
+      "path": "tokenizer.json",
+      "sha256": "D241A60D5E8F04CC1B2B3E9EF7A4921B27BF526D9F6050AB90F9267A1F9E5C66"
+    },
+    {
+      "path": "onnx/model_quantized.onnx",
+      "sha256": "6C9C6101A956D62DFB5E7190C538226C0C5BB9CB27B651234B6DF063EE7DBFE4"
+    }
+  ]
+}

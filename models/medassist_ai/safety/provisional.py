@@ -11,7 +11,7 @@ _QUOTED_SPANS = re.compile(
 
 
 _UNCERTAIN_IF_PREFIX = re.compile(
-    r'\b(not sure|unsure|uncertain|not certain|wonder(?:ing)?|do not know|doubt(?:ing)?)\s+if\b',
+    r'\b(not\s+(?:really\s+|quite\s+)?sure|unsure|uncertain|not\s+(?:really\s+|quite\s+)?certain|wonder(?:ing)?|do not know|doubt(?:ing)?)\s+if\b',
     re.IGNORECASE,
 )
 _strip_uncertain_if = lambda text: _UNCERTAIN_IF_PREFIX.sub(r'\1 whether', text)
@@ -182,7 +182,7 @@ class ProvisionalSafety:
                                         clarify_ids.append(rid)
                                 elif (
                                     (is_uncertain and rid in (
-                                        'explicit_emergency_request', 'reported_cardiac_emergency',
+                                        'explicit_emergency_request', 'self_harm_crisis', 'reported_cardiac_emergency',
                                         'reported_stroke_emergency', 'poisoning_overdose_emergency',
                                         'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'
                                     ))

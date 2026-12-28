@@ -1,0 +1,28 @@
+{
+  "schema_version": "medassist.phase2e-reliability.v1",
+  "semantic_cold_start_ms": 2628.01,
+  "worker_rss_mb_after_warmup": 106.42,
+  "concurrent_8_requests_ok": true,
+  "worker_crash_simulated": true,
+  "recovered_after_crash_ok": true,
+  "worker_crash_detail": {
+    "ok": true,
+    "health": {
+      "schema_version": "medassist.semantic-health.v1",
+      "configured": true,
+      "fusion_active": true,
+      "encoder": "Xenova/bge-small-en-v1.5",
+      "embedding_dim": 384,
+      "checksums_valid": true,
+      "worker_ready": true,
+      "strict_mode": false,
+      "artifact_sha256_prefix": "526117fd46dfefb5",
+      "model_dir_configured": true,
+      "worker_rss_mb": 111.9,
+      "restart_count": 1,
+      "last_error": null
+    }
+  },
+  "model_a_unavailable_fails_closed_503": true,
+  "emergency_independent_when_model_a_offline_409": true
+}

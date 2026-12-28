@@ -12,6 +12,14 @@ import { registerSafetyNavigation } from './medassist-safety';
 import { naturalIdempotency } from './medassist-idempotency';
 import { readErrorCategory } from '../src/features/medassist-conversation/reliability';
 import { understand, constrainContext } from '../src/features/medassist-conversation/understanding';
+import {
+  extractWithLocalMl,
+  extractWithLocalMlAsync,
+  getLocalMlModelName,
+  getSemanticHealth,
+  isLocalMlConfigured,
+  warmupSemanticExtractor,
+} from './local-ml-extractor';
 const prefix = '/api/research/model-a';
 const adapter = 'http://127.0.0.1:8766/research/model-a/v1/demo';
 export function registerModelADemo(app: Express, config: RuntimeConfig, { enabled = process.env.APIP_ENABLE_MODEL_A_DEMO === '1', token = process.env.MEDASSIST_A_TOKEN ?? '', fetchImpl = fetch, timeoutMs = 15000, cloudFactory = createGroqExtractor, }: {
@@ -54,9 +62,44 @@ export function registerModelADemo(app: Express, config: RuntimeConfig, { enable
             language = createMedGemmaExtractor();
     }
     catch { /* No provider fallback on failed explicit cloud qualification/configuration. */ }
-    router.get('/language', (_req, res) => res.json({ schema_version: 'medassist.language-status.v2', configured: !!language,
-        provider: language && 'provider' in language ? language.provider : 'ollama-local',
-        model: language?.model ?? null, timeout_ms: language?.timeoutMs ?? null }));
+    router.get('/language', (_req, res) => {
+        if (language) {
+            res.json({ schema_version: 'medassist.language-status.v2', configured: true,
+                provider: 'provider' in language ? language.provider : 'ollama-local',
+                model: language.model ?? null, timeout_ms: language.timeoutMs ?? null });
+            return;
+        }
+        if (isLocalMlConfigured()) {
+            const h = getSemanticHealth();
+            const degradedStrict = h.strict_mode && (!h.fusion_active || !h.checksums_valid);
+            res.json({ schema_version: 'medassist.language-status.v2', configured: !degradedStrict,
+                provider: 'local-ml-v1', model: getLocalMlModelName(), timeout_ms: 15000,
+                semantic_fusion: h.fusion_active, semantic_ready: h.worker_ready, checksums_valid: h.checksums_valid, strict_mode: h.strict_mode });
+            return;
+        }
+        res.json({ schema_version: 'medassist.language-status.v2', configured: false,
+            provider: 'ollama-local', model: null, timeout_ms: null });
+    });
+    router.get('/language/health', async (req, res) => {
+        if (req.query.warmup === '1') {
+            await warmupSemanticExtractor();
+        }
+        const h = getSemanticHealth();
+        res.status(h.strict_mode && (!h.fusion_active || !h.checksums_valid || !h.worker_ready) ? 503 : 200).json({
+            schema_version: h.schema_version,
+            configured: h.configured,
+            fusion_active: h.fusion_active,
+            encoder: h.encoder,
+            embedding_dim: h.embedding_dim,
+            checksums_valid: h.checksums_valid,
+            worker_ready: h.worker_ready,
+            strict_mode: h.strict_mode,
+            artifact_sha256_prefix: h.artifact_sha256_prefix,
+            worker_rss_mb: h.worker_rss_mb,
+            restart_count: h.restart_count,
+            last_error: h.last_error,
+        });
+    });
     // Guarded development diagnostics: no prompt, symptom text, credentials or provider error bodies.
     router.get('/language/diagnostics', (_req, res) => res.json(language && 'diagnostics' in language
         ? language.diagnostics : { available: false, historical_status_unavailable: true }));
@@ -128,8 +171,27 @@ export function registerModelADemo(app: Express, config: RuntimeConfig, { enable
             return;
         }
         const pending = d ? { evidence_id: d.evidence_id, question_en: d.question_en, data_type: d.data_type, possible_values: d.possible_values, allows_unknown: true as const, unknown_value: null } : null;
-        const prior=v2?b.prior_context:[], analysis=understand(b.text,naturalVocabulary,pending,prior);
-        if(analysis.complete){res.setHeader('X-Extraction-Method','deterministic.v1');res.json(analysis.proposal);return;}
+        const prior=v2?b.prior_context:[], strictSemantic=process.env.MEDASSIST_REQUIRE_SEMANTIC_NLU==='1';
+        if (strictSemantic && !isLocalMlConfigured()) {
+            res.status(503).json({ error: 'SEMANTIC_MODEL_UNAVAILABLE', source: 'application' });
+            return;
+        }
+        const analysis=(strictSemantic||(isLocalMlConfigured()&&!pending))?null:understand(b.text,naturalVocabulary,pending,prior);
+        if(analysis?.complete){res.setHeader('X-Extraction-Method','deterministic.v1');res.json(analysis.proposal);return;}
+        if (isLocalMlConfigured()) {
+            const ml = await extractWithLocalMlAsync(b.text, naturalVocabulary, pending, prior);
+            if ('semantic_unavailable' in ml && ml.semantic_unavailable) {
+                res.status(503).json({ error: 'SEMANTIC_MODEL_UNAVAILABLE', source: 'application' });
+                return;
+            }
+            if (ml.proposal.observations.length > 0 || ml.complete || !language || !('extractNatural' in language) || !language.qualified) {
+                const h = getSemanticHealth();
+                res.setHeader('X-Extraction-Method', ml.extraction_method === 'local_ml_calibrated.v1' ? 'local_ml_calibrated.v1' : 'deterministic.v1');
+                res.setHeader('X-Semantic-Fusion', h.fusion_active && h.worker_ready ? 'active' : 'degraded');
+                res.json(ml.proposal);
+                return;
+            }
+        }
         if (!language || !('extractNatural' in language) || !language.qualified) {res.status(503).json({error:'PROVIDER_UNAVAILABLE'});return;}
         const controller = new AbortController();
         const cancel = () => { if (!req.get('X-Request-ID') && !res.writableEnded)

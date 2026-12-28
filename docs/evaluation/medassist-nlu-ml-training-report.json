@@ -1,0 +1,81 @@
+{
+  "schema_version": "medassist.nlu-ml-training-report.v1",
+  "trained_at": "2026-12-27T04:21:01Z",
+  "total_duration_seconds": 87.06,
+  "peak_rss_mb": 0.0,
+  "dataset_sizes": {
+    "train_raw_items": 8674,
+    "augmented_clause_samples": 14448,
+    "oos_gate_samples": 14885,
+    "val_bool_and_multi": 729,
+    "val_oos_and_ambiguous": 32
+  },
+  "benchmarks_on_val": [
+    {
+      "architecture": "multinomial_nb_ovr",
+      "prob_threshold": 0.5,
+      "oos_threshold": 0.35,
+      "val_exact_acc_pct": 48.42,
+      "val_micro_precision": 0.4423,
+      "val_micro_recall": 0.8575,
+      "val_micro_f1": 0.5836,
+      "val_oos_fp": 8,
+      "val_oos_total": 32,
+      "val_oos_fpr_pct": 25.0,
+      "val_ece": 0.4208,
+      "selection_score": 0.6257,
+      "train_seconds": 7.76
+    },
+    {
+      "architecture": "linear_svc_ovr",
+      "prob_threshold": 0.56,
+      "oos_threshold": 0.45,
+      "val_exact_acc_pct": 77.09,
+      "val_micro_precision": 0.9337,
+      "val_micro_recall": 0.8292,
+      "val_micro_f1": 0.8784,
+      "val_oos_fp": 0,
+      "val_oos_total": 32,
+      "val_oos_fpr_pct": 0.0,
+      "val_ece": 0.1239,
+      "selection_score": 1.2638,
+      "train_seconds": 22.34
+    },
+    {
+      "architecture": "calibrated_logreg_ovr_plus_oos",
+      "prob_threshold": 0.52,
+      "oos_threshold": 0.45,
+      "val_exact_acc_pct": 76.13,
+      "val_micro_precision": 0.8863,
+      "val_micro_recall": 0.8539,
+      "val_micro_f1": 0.8698,
+      "val_oos_fp": 1,
+      "val_oos_total": 32,
+      "val_oos_fpr_pct": 3.12,
+      "val_ece": 0.1514,
+      "selection_score": 1.2255,
+      "train_seconds": 49.44
+    }
+  ],
+  "selected_model": {
+    "architecture": "linear_svc_ovr",
+    "prob_threshold": 0.56,
+    "oos_threshold": 0.45,
+    "val_exact_acc_pct": 77.09,
+    "val_micro_precision": 0.9337,
+    "val_micro_recall": 0.8292,
+    "val_micro_f1": 0.8784,
+    "val_oos_fp": 0,
+    "val_oos_total": 32,
+    "val_oos_fpr_pct": 0.0,
+    "val_ece": 0.1239,
+    "selection_score": 1.2638,
+    "train_seconds": 22.34
+  },
+  "artifact": {
+    "path": "models/medassist_ai/nlu/nlu-classifier.v1.json",
+    "size_mb": 12.9,
+    "active_classes": 203,
+    "nonzero_weights": 809663
+  }
+}

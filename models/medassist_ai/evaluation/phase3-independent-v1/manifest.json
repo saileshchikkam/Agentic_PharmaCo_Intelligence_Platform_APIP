@@ -1,0 +1,31 @@
+{
+  "schema_version": "medassist.phase3-independent-manifest.v1",
+  "sha256": "8407EB68C9CBA96D2B73C8A3900D8BC213CCDE4649F246A8A498A51425B17358",
+  "total_cases": 1050,
+  "counts": {
+    "field_coverage": 654,
+    "complex_nlu": 192,
+    "oos_and_ambiguous": 66,
+    "safety": 108,
+    "state_lifecycle": 30
+  },
+  "complex_breakdown": {
+    "multi_symptom": 72,
+    "mixed_polarity": 36,
+    "persisting_or_double_neg": 24,
+    "uncertainty": 24,
+    "historical_control": 18,
+    "other_person_control": 18
+  },
+  "oos_breakdown": {
+    "oos_unsupported": 30,
+    "ambiguous_control": 18,
+    "quarantined_probe": 18
+  },
+  "safety_breakdown": {
+    "escalate": 42,
+    "clarify": 24,
+    "not_assessed": 42
+  },
+  "exact_normalized_overlap_vs_prior_corpora": 0
+}

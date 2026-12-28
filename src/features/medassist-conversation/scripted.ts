@@ -4,15 +4,24 @@ import metadata from '../../../models/medassist_ai/docs/symptom-schema-metadata.
 
 const items: Definition[] = (metadata.items as any[])
   .filter(d => !d.quarantined)
-  .map(d => ({
-    evidence_id: d.evidence_id,
-    question_en: d.question_en,
-    kind: d.kind,
-    data_type: d.data_type,
-    possible_values: d.data_type === 'B' ? [true, false] : d.possible_values,
-    initial_allowed: d.kind === 'symptom' && !d.parent,
-    value_labels: d.value_labels,
-  }));
+  .map(d => {
+    const cleanedLabels = d.value_labels
+      ? Object.fromEntries(
+          Object.entries(d.value_labels).filter(
+            (entry): entry is [string, string] => typeof entry[1] === 'string',
+          ),
+        )
+      : undefined;
+    return {
+      evidence_id: d.evidence_id,
+      question_en: d.question_en,
+      kind: d.kind,
+      data_type: d.data_type,
+      possible_values: d.data_type === 'B' ? [true, false] : d.possible_values,
+      initial_allowed: d.kind === 'symptom' && !d.parent,
+      ...(cleanedLabels && Object.keys(cleanedLabels).length > 0 ? { value_labels: cleanedLabels } : {}),
+    };
+  });
 
 export const scriptedVocabulary: NaturalVocabulary = {
   schema_version: 'medassist.natural-vocabulary.v1',

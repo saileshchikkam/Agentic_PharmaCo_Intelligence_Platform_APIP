@@ -1,0 +1,97 @@
+{
+  "schema_version": "medassist.phase2c-encoder-benchmark.v1",
+  "benchmarked_at": "2026-12-27T04:39:50Z",
+  "total_duration_seconds": 175.01,
+  "candidates": [
+    {
+      "name": "all-MiniLM-L6-v2",
+      "repo_id": "Xenova/all-MiniLM-L6-v2",
+      "license": "Apache-2.0",
+      "domain": "general",
+      "pooling": "mean",
+      "embedding_dim": 384,
+      "model_size_mb": 21.91,
+      "load_seconds": 1.29,
+      "proto_218_seconds": 1.83,
+      "batch_ms_per_item": 1.954,
+      "single_item_ms": 2.62,
+      "rss_memory_mb": 332.76,
+      "retrieval_218_val": {
+        "total": 654,
+        "recall_at_1": 0.8746,
+        "recall_at_3": 0.9572,
+        "recall_at_5": 0.974,
+        "recall_at_8": 0.9817
+      },
+      "dense_svc_val_bool_multi": {
+        "best_threshold": 0.48,
+        "exact_match_pct": 85.19,
+        "micro_f1": 0.9118,
+        "oos_rejection_auc": 0.8241,
+        "oos_fpr_pct_at_th": 34.38,
+        "train_eval_seconds": 21.0
+      },
+      "windows_onnx_compatible": true
+    },
+    {
+      "name": "bge-small-en-v1.5",
+      "repo_id": "Xenova/bge-small-en-v1.5",
+      "license": "MIT",
+      "domain": "general_retrieval",
+      "pooling": "cls",
+      "embedding_dim": 384,
+      "model_size_mb": 32.44,
+      "load_seconds": 11.06,
+      "proto_218_seconds": 3.49,
+      "batch_ms_per_item": 4.065,
+      "single_item_ms": 4.52,
+      "rss_memory_mb": 364.3,
+      "retrieval_218_val": {
+        "total": 654,
+        "recall_at_1": 0.8823,
+        "recall_at_3": 0.9709,
+        "recall_at_5": 0.9847,
+        "recall_at_8": 0.9908
+      },
+      "dense_svc_val_bool_multi": {
+        "best_threshold": 0.48,
+        "exact_match_pct": 84.5,
+        "micro_f1": 0.9129,
+        "oos_rejection_auc": 0.8815,
+        "oos_fpr_pct_at_th": 31.25,
+        "train_eval_seconds": 24.75
+      },
+      "windows_onnx_compatible": true
+    },
+    {
+      "name": "SapBERT-PubMedBERT-fulltext",
+      "repo_id": "Xenova/sapbert-from-pubmedbert-fulltext",
+      "license": "MIT",
+      "domain": "biomedical_umls",
+      "pooling": "cls",
+      "embedding_dim": 768,
+      "model_size_mb": 104.98,
+      "load_seconds": 27.14,
+      "proto_218_seconds": 10.19,
+      "batch_ms_per_item": 11.668,
+      "single_item_ms": 9.66,
+      "rss_memory_mb": 542.71,
+      "retrieval_218_val": {
+        "total": 654,
+        "recall_at_1": 0.8043,
+        "recall_at_3": 0.9266,
+        "recall_at_5": 0.9511,
+        "recall_at_8": 0.9664
+      },
+      "dense_svc_val_bool_multi": {
+        "best_threshold": 0.42,
+        "exact_match_pct": 84.91,
+        "micro_f1": 0.9057,
+        "oos_rejection_auc": 0.8623,
+        "oos_fpr_pct_at_th": 37.5,
+        "train_eval_seconds": 61.89
+      },
+      "windows_onnx_compatible": true
+    }
+  ]
+}
