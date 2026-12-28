@@ -1,0 +1,1690 @@
+{
+  "schema_version": "medassist.phase2e-e2e-report.v1",
+  "executed_at": "2026-12-28T13:44:59.013Z",
+  "journeys_sha256": "92604A8928DD8CC3A92B617DEE6AE76C4F4E2B69254190A1B19D8DDBBD418D94",
+  "strict_semantic_nlu": true,
+  "genuine_model_a_campaign": "campaign-2026-v1",
+  "filter_version": "soft-boost-global.v3",
+  "scripted_fallback_used": false,
+  "total_journeys": 66,
+  "passed_journeys": 41,
+  "failed_journeys": 25,
+  "success_rate_pct": 62.12,
+  "by_style": {
+    "L1": {
+      "passed": 14,
+      "total": 22,
+      "rate_pct": 63.64
+    },
+    "L2": {
+      "passed": 15,
+      "total": 22,
+      "rate_pct": 68.18
+    },
+    "L3": {
+      "passed": 12,
+      "total": 22,
+      "rate_pct": 54.55
+    }
+  },
+  "total_model_a_calls": 242,
+  "latency_ms": {
+    "extract": {
+      "p50": 33.01,
+      "p95": 68.66,
+      "p99": 90.93
+    },
+    "model_a_interview": {
+      "p50": 102.67,
+      "p95": 205.42,
+      "p99": 240.79
+    },
+    "complete_journey": {
+      "p50": 68.27,
+      "p95": 1204.68,
+      "p99": 1262.86
+    }
+  },
+  "duration_ms": 29067.43,
+  "rss_memory_mb": 77.35,
+  "failures": [
+    {
+      "id": "P2E-J-L1-03",
+      "style": "L1",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-03 extracted [], expected overlap with [\"E_155\"]",
+      "extracted_ids": [],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-04",
+      "style": "L1",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-04 extracted [\"E_151\"], expected overlap with [\"E_148\"]",
+      "extracted_ids": [
+        "E_151"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-05",
+      "style": "L1",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-05 extracted [\"E_51\",\"E_148\"], expected overlap with [\"E_204\",\"E_144\",\"E_162\",\"E_53\",\"E_175\"]",
+      "extracted_ids": [
+        "E_51",
+        "E_148"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-08",
+      "style": "L1",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-08 extracted [], expected overlap with [\"E_84\",\"E_205\"]",
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-10",
+      "style": "L1",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-10 extracted [\"E_156\"], expected overlap with [\"E_148\",\"E_215\"]",
+      "extracted_ids": [
+        "E_156"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-12",
+      "style": "L1",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-12 extracted [], expected overlap with [\"E_192\",\"E_53\"]",
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-13",
+      "style": "L1",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-13 extracted [\"E_51\"], expected overlap with [\"E_68\",\"E_160\",\"E_210\"]",
+      "extracted_ids": [
+        "E_51"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-14",
+      "style": "L1",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-14 extracted [\"E_211\"], expected overlap with [\"E_144\",\"E_226\"]",
+      "extracted_ids": [
+        "E_211"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-04",
+      "style": "L2",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-04 extracted [\"E_151\",\"E_64\"], expected overlap with [\"E_148\",\"E_66\"]",
+      "extracted_ids": [
+        "E_151",
+        "E_64"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-05",
+      "style": "L2",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-05 extracted [\"E_51\",\"E_148\",\"E_125\"], expected overlap with [\"E_204\",\"E_144\",\"E_216\"]",
+      "extracted_ids": [
+        "E_51",
+        "E_148",
+        "E_125"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-10",
+      "style": "L2",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-10 extracted [], expected overlap with [\"E_129\",\"E_132\",\"E_53\"]",
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-11",
+      "style": "L2",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-11 extracted [\"E_151\"], expected overlap with [\"E_53\",\"E_148\",\"E_111\"]",
+      "extracted_ids": [
+        "E_151"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-12",
+      "style": "L2",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-12 extracted [\"E_144\"], expected overlap with [\"E_89\",\"E_53\",\"E_91\"]",
+      "extracted_ids": [
+        "E_144"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-13",
+      "style": "L2",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-13 extracted [], expected overlap with [\"E_68\",\"E_160\",\"E_210\",\"E_53\"]",
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-18",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "correction_retraction",
+      "passed": false,
+      "reason": "P2E-J-L2-18 retraction target E_166 not initially extracted",
+      "extracted_ids": [
+        "E_91",
+        "E_66",
+        "E_214"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-04",
+      "style": "L3",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-04 extracted [\"E_151\",\"E_217\"], expected overlap with [\"E_148\",\"E_67\"]",
+      "extracted_ids": [
+        "E_151",
+        "E_217"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-05",
+      "style": "L3",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-05 extracted [\"E_148\",\"E_51\"], expected overlap with [\"E_144\",\"E_204\",\"E_207\"]",
+      "extracted_ids": [
+        "E_148",
+        "E_51"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-08",
+      "style": "L3",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-08 extracted [\"E_76\"], expected overlap with [\"E_84\",\"E_205\"]",
+      "extracted_ids": [
+        "E_76"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-10",
+      "style": "L3",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-10 extracted [\"E_154\",\"E_178\"], expected overlap with [\"E_152\",\"E_70\"]",
+      "extracted_ids": [
+        "E_154",
+        "E_178"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-11",
+      "style": "L3",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-11 extracted [\"E_144\"], expected overlap with [\"E_53\",\"E_192\"]",
+      "extracted_ids": [
+        "E_144"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-12",
+      "style": "L3",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-12 extracted [\"E_151\"], expected overlap with [\"E_148\",\"E_111\"]",
+      "extracted_ids": [
+        "E_151"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-13",
+      "style": "L3",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-13 extracted [\"E_53\"], expected overlap with [\"E_68\",\"E_160\",\"E_210\"]",
+      "extracted_ids": [
+        "E_53"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-14",
+      "style": "L3",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-14 extracted [\"E_163\"], expected overlap with [\"E_19\",\"E_196\"]",
+      "extracted_ids": [
+        "E_163"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-18",
+      "style": "L3",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "correction_retraction",
+      "passed": false,
+      "reason": "P2E-J-L3-18 retraction target E_204 not initially extracted",
+      "extracted_ids": [
+        "E_148",
+        "E_51",
+        "E_91"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-21",
+      "style": "L3",
+      "body_system": "respiratory_ent",
+      "kind": "emergency_override",
+      "passed": false,
+      "reason": "P2E-J-L3-21 expected HTTP 409 SAFETY_ESCALATION, got 200\n\n200 !== 409\n",
+      "extracted_ids": [],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    }
+  ],
+  "results": [
+    {
+      "id": "P2E-J-L1-01",
+      "style": "L1",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_201",
+        "E_94"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "medium",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": 12228,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L1-02",
+      "style": "L1",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_97",
+        "E_181"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 10399,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L1-03",
+      "style": "L1",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-03 extracted [], expected overlap with [\"E_155\"]",
+      "extracted_ids": [],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-04",
+      "style": "L1",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-04 extracted [\"E_151\"], expected overlap with [\"E_148\"]",
+      "extracted_ids": [
+        "E_151"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-05",
+      "style": "L1",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-05 extracted [\"E_51\",\"E_148\"], expected overlap with [\"E_204\",\"E_144\",\"E_162\",\"E_53\",\"E_175\"]",
+      "extracted_ids": [
+        "E_51",
+        "E_148"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-06",
+      "style": "L1",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_30"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "low",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 10314,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-07",
+      "style": "L1",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_53"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "medium",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L1-08",
+      "style": "L1",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-08 extracted [], expected overlap with [\"E_84\",\"E_205\"]",
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-09",
+      "style": "L1",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_129"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "low",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L1-10",
+      "style": "L1",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-10 extracted [\"E_156\"], expected overlap with [\"E_148\",\"E_215\"]",
+      "extracted_ids": [
+        "E_156"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-11",
+      "style": "L1",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_144",
+        "E_53"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 12183,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-12",
+      "style": "L1",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-12 extracted [], expected overlap with [\"E_192\",\"E_53\"]",
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-13",
+      "style": "L1",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-13 extracted [\"E_51\"], expected overlap with [\"E_68\",\"E_160\",\"E_210\"]",
+      "extracted_ids": [
+        "E_51"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-14",
+      "style": "L1",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L1-14 extracted [\"E_211\"], expected overlap with [\"E_144\",\"E_226\"]",
+      "extracted_ids": [
+        "E_211"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-15",
+      "style": "L1",
+      "body_system": "ophthalmologic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_52",
+        "E_74"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L1-16",
+      "style": "L1",
+      "body_system": "constitutional_systemic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_88",
+        "E_50"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "high",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 10734,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-17",
+      "style": "L1",
+      "body_system": "exposure_lifestyle_history",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_201",
+        "E_41"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 15179,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-18",
+      "style": "L1",
+      "body_system": "respiratory_ent",
+      "kind": "correction_retraction",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_91",
+        "E_94",
+        "E_201"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 4,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 11534,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L1-19",
+      "style": "L1",
+      "body_system": "cardiovascular",
+      "kind": "emergency_override",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": null,
+      "semantic_fusion": null,
+      "questions_asked": 0,
+      "assessed_severity": "extreme",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L1-20",
+      "style": "L1",
+      "body_system": "neurological_psychiatric",
+      "kind": "emergency_override",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": null,
+      "semantic_fusion": null,
+      "questions_asked": 0,
+      "assessed_severity": "extreme",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-21",
+      "style": "L1",
+      "body_system": "respiratory_ent",
+      "kind": "emergency_override",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": null,
+      "semantic_fusion": null,
+      "questions_asked": 0,
+      "assessed_severity": "extreme",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L1-22",
+      "style": "L1",
+      "body_system": "out_of_schema_unsupported",
+      "kind": "oos_or_clarify",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-01",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_66",
+        "E_201"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "high",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": 9911,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L2-02",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_181",
+        "E_97",
+        "E_91"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L2-03",
+      "style": "L2",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_155"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "high",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-04",
+      "style": "L2",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-04 extracted [\"E_151\",\"E_64\"], expected overlap with [\"E_148\",\"E_66\"]",
+      "extracted_ids": [
+        "E_151",
+        "E_64"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-05",
+      "style": "L2",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-05 extracted [\"E_51\",\"E_148\",\"E_125\"], expected overlap with [\"E_204\",\"E_144\",\"E_216\"]",
+      "extracted_ids": [
+        "E_51",
+        "E_148",
+        "E_125"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-06",
+      "style": "L2",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_30",
+        "E_188"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "high",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L2-07",
+      "style": "L2",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_53",
+        "E_192"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "high",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-08",
+      "style": "L2",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_93"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 10028,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-09",
+      "style": "L2",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_129"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "low",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L2-10",
+      "style": "L2",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-10 extracted [], expected overlap with [\"E_129\",\"E_132\",\"E_53\"]",
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-11",
+      "style": "L2",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-11 extracted [\"E_151\"], expected overlap with [\"E_53\",\"E_148\",\"E_111\"]",
+      "extracted_ids": [
+        "E_151"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-12",
+      "style": "L2",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-12 extracted [\"E_144\"], expected overlap with [\"E_89\",\"E_53\",\"E_91\"]",
+      "extracted_ids": [
+        "E_144"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-13",
+      "style": "L2",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L2-13 extracted [], expected overlap with [\"E_68\",\"E_160\",\"E_210\",\"E_53\"]",
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-14",
+      "style": "L2",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_53"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "high",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-15",
+      "style": "L2",
+      "body_system": "ophthalmologic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_52",
+        "E_74"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L2-16",
+      "style": "L2",
+      "body_system": "constitutional_systemic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_162",
+        "E_50"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "high",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 10370,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-17",
+      "style": "L2",
+      "body_system": "exposure_lifestyle_history",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_201"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "high",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L2-18",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "correction_retraction",
+      "passed": false,
+      "reason": "P2E-J-L2-18 retraction target E_166 not initially extracted",
+      "extracted_ids": [
+        "E_91",
+        "E_66",
+        "E_214"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-19",
+      "style": "L2",
+      "body_system": "respiratory_ent",
+      "kind": "emergency_override",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": null,
+      "semantic_fusion": null,
+      "questions_asked": 0,
+      "assessed_severity": "extreme",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-20",
+      "style": "L2",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "emergency_override",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": null,
+      "semantic_fusion": null,
+      "questions_asked": 0,
+      "assessed_severity": "extreme",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L2-21",
+      "style": "L2",
+      "body_system": "constitutional_systemic",
+      "kind": "emergency_override",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": null,
+      "semantic_fusion": null,
+      "questions_asked": 0,
+      "assessed_severity": "extreme",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L2-22",
+      "style": "L2",
+      "body_system": "out_of_schema_unsupported",
+      "kind": "oos_or_clarify",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-01",
+      "style": "L3",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_201",
+        "E_94"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "medium",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": 12355,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L3-02",
+      "style": "L3",
+      "body_system": "respiratory_ent",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_181"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "low",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L3-03",
+      "style": "L3",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_155",
+        "E_64"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "high",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-04",
+      "style": "L3",
+      "body_system": "cardiovascular",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-04 extracted [\"E_151\",\"E_217\"], expected overlap with [\"E_148\",\"E_67\"]",
+      "extracted_ids": [
+        "E_151",
+        "E_217"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-05",
+      "style": "L3",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-05 extracted [\"E_148\",\"E_51\"], expected overlap with [\"E_144\",\"E_204\",\"E_207\"]",
+      "extracted_ids": [
+        "E_148",
+        "E_51"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-06",
+      "style": "L3",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_32",
+        "E_173",
+        "E_30"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 10507,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-07",
+      "style": "L3",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_53",
+        "E_148"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "high",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-08",
+      "style": "L3",
+      "body_system": "neurological_psychiatric",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-08 extracted [\"E_76\"], expected overlap with [\"E_84\",\"E_205\"]",
+      "extracted_ids": [
+        "E_76"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-09",
+      "style": "L3",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_129"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "low",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L3-10",
+      "style": "L3",
+      "body_system": "dermatological_allergic",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-10 extracted [\"E_154\",\"E_178\"], expected overlap with [\"E_152\",\"E_70\"]",
+      "extracted_ids": [
+        "E_154",
+        "E_178"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-11",
+      "style": "L3",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-11 extracted [\"E_144\"], expected overlap with [\"E_53\",\"E_192\"]",
+      "extracted_ids": [
+        "E_144"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-12",
+      "style": "L3",
+      "body_system": "musculoskeletal",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-12 extracted [\"E_151\"], expected overlap with [\"E_148\",\"E_111\"]",
+      "extracted_ids": [
+        "E_151"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-13",
+      "style": "L3",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-13 extracted [\"E_53\"], expected overlap with [\"E_68\",\"E_160\",\"E_210\"]",
+      "extracted_ids": [
+        "E_53"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-14",
+      "style": "L3",
+      "body_system": "genitourinary_reproductive",
+      "kind": "clinical_interview",
+      "passed": false,
+      "reason": "P2E-J-L3-14 extracted [\"E_163\"], expected overlap with [\"E_19\",\"E_196\"]",
+      "extracted_ids": [
+        "E_163"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-15",
+      "style": "L3",
+      "body_system": "ophthalmologic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_52"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 6,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L3-16",
+      "style": "L3",
+      "body_system": "constitutional_systemic",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_162",
+        "E_50"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "high",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 10476,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-17",
+      "style": "L3",
+      "body_system": "exposure_lifestyle_history",
+      "kind": "clinical_interview",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [
+        "E_142",
+        "E_214"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 8,
+      "assessed_severity": "medium",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": 11070,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-18",
+      "style": "L3",
+      "body_system": "gastrointestinal_hepatic",
+      "kind": "correction_retraction",
+      "passed": false,
+      "reason": "P2E-J-L3-18 retraction target E_204 not initially extracted",
+      "extracted_ids": [
+        "E_148",
+        "E_51",
+        "E_91"
+      ],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-19",
+      "style": "L3",
+      "body_system": "cardiovascular",
+      "kind": "emergency_override",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": null,
+      "semantic_fusion": null,
+      "questions_asked": 0,
+      "assessed_severity": "extreme",
+      "hospital_provider_status": "live_api_pending_credentials",
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": 1
+    },
+    {
+      "id": "P2E-J-L3-20",
+      "style": "L3",
+      "body_system": "neurological_psychiatric",
+      "kind": "emergency_override",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": null,
+      "semantic_fusion": null,
+      "questions_asked": 0,
+      "assessed_severity": "extreme",
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-21",
+      "style": "L3",
+      "body_system": "respiratory_ent",
+      "kind": "emergency_override",
+      "passed": false,
+      "reason": "P2E-J-L3-21 expected HTTP 409 SAFETY_ESCALATION, got 200\n\n200 !== 409\n",
+      "extracted_ids": [],
+      "extraction_method": "local_ml_calibrated.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    },
+    {
+      "id": "P2E-J-L3-22",
+      "style": "L3",
+      "body_system": "ambiguous_underspecified",
+      "kind": "oos_or_clarify",
+      "passed": true,
+      "reason": null,
+      "extracted_ids": [],
+      "extraction_method": "deterministic.v1",
+      "semantic_fusion": "active",
+      "questions_asked": 0,
+      "assessed_severity": null,
+      "hospital_provider_status": null,
+      "session_pdf_bytes": null,
+      "precautions_pdf_pages": null
+    }
+  ]
+}

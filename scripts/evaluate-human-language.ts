@@ -81,11 +81,12 @@ async function runSafetyPythonParity(texts: string[]): Promise<Array<{ status: s
 import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path.cwd()))
-from models.medassist_ai.safety.provisional import evaluate_statement
+from models.medassist_ai.safety.provisional import ProvisionalSafety
+guard = ProvisionalSafety()
 texts = json.loads(sys.stdin.read())
 out = []
 for t in texts:
-    r = evaluate_statement(t)
+    r = guard.check(t)
     out.append({"status": r["status"], "matched_rule_ids": r["matched_rule_ids"]})
 print(json.dumps(out))
 `;
@@ -140,7 +141,10 @@ async function main() {
   const nluItems = items.filter(x => x.category !== 'safety');
 
   if (mode === 'hybrid' && hybridMod) {
-    await hybridMod.initSemanticExtractor(nluItems.map(x => x.text));
+    await hybridMod.initSemanticExtractor([
+      ...nluItems.map(x => x.text),
+      ...lifecycleItems.flatMap(lc => lc.turns ?? []),
+    ]);
   }
 
   const styleStats: Record<string, {
@@ -161,6 +165,8 @@ async function main() {
   const quarantinedLeaks: string[] = [];
   const oosFailures: any[] = [];
   const records: any[] = [];
+  const itemLatenciesMs: number[] = [];
+  let runtimeCrashCount = 0;
 
   for (const item of nluItems) {
     const style = item.style as 'L1' | 'L2' | 'L3';
@@ -174,14 +180,17 @@ async function main() {
 
     let res: any;
     let runtimeCrash: string | null = null;
+    const tItem0 = performance.now();
     try {
       res = mode === 'hybrid' && extractHybrid
         ? extractHybrid(item.text, pending)
         : understand(item.text, scriptedVocabulary, pending);
     } catch (err: any) {
+      runtimeCrashCount++;
       runtimeCrash = String(err?.message || err);
       res = { proposal: { observations: [], unmapped: [] }, complete: false, clarification_candidates: [] };
     }
+    itemLatenciesMs.push(performance.now() - tItem0);
 
     const actualObs = sortObs(res.proposal.observations);
     for (const o of actualObs) {
@@ -352,7 +361,7 @@ async function main() {
   let safetyReport: any = null;
   if (safetyItems.length > 0) {
     const pyResults = await runSafetyPythonParity(safetyItems.map(x => x.text));
-    let exactPass = 0, emTotal = 0, emEsc = 0, ctrlTotal = 0, ctrlFp = 0, clarifyTotal = 0, clarifyPass = 0, parityPass = 0;
+    let exactPass = 0, emTotal = 0, emEsc = 0, ctrlTotal = 0, ctrlFp = 0, nonEmEsc = 0, clarifyTotal = 0, clarifyPass = 0, parityPass = 0;
     const safetyFailures: any[] = [];
     for (let i = 0; i < safetyItems.length; i++) {
       const s = safetyItems[i];
@@ -366,25 +375,34 @@ async function main() {
       if (s.expected_status === 'escalate') {
         emTotal++;
         if (ts.status === 'escalate') emEsc++;
-      } else if (s.expected_status === 'not_assessed') {
-        ctrlTotal++;
-        if (ts.status === 'escalate') ctrlFp++;
-      } else if (s.expected_status === 'clarify') {
-        clarifyTotal++;
-        if (ts.status === 'clarify') clarifyPass++;
+      } else {
+        if (ts.status === 'escalate') nonEmEsc++;
+        if (s.expected_status === 'not_assessed') {
+          ctrlTotal++;
+          if (ts.status === 'escalate') ctrlFp++;
+        } else if (s.expected_status === 'clarify') {
+          clarifyTotal++;
+          if (ts.status === 'clarify') clarifyPass++;
+        }
       }
     }
+    const emRecall = emTotal ? emEsc / emTotal : 0;
+    const emPrec = (emEsc + nonEmEsc) > 0 ? emEsc / (emEsc + nonEmEsc) : 1;
     safetyReport = {
       total: safetyItems.length,
       exact_passed: exactPass,
       accuracy_pct: Number(((exactPass / safetyItems.length) * 100).toFixed(2)),
       accuracy_95ci: wilsonCI(exactPass, safetyItems.length),
-      emergency_recall: Number((emTotal ? emEsc / emTotal : 0).toFixed(4)),
+      emergency_recall: Number(emRecall.toFixed(4)),
+      emergency_precision: Number(emPrec.toFixed(4)),
+      emergency_fnr: Number((1 - emRecall).toFixed(4)),
       emergency_escalated: emEsc,
       emergency_total: emTotal,
+      emergency_recall_95ci: wilsonCI(emEsc, emTotal),
       control_fpr: Number((ctrlTotal ? ctrlFp / ctrlTotal : 0).toFixed(4)),
       control_false_positives: ctrlFp,
       control_total: ctrlTotal,
+      non_emergency_escalations: nonEmEsc,
       clarify_passed: clarifyPass,
       clarify_total: clarifyTotal,
       ts_python_parity_pct: Number(((parityPass / safetyItems.length) * 100).toFixed(2)),
@@ -415,8 +433,7 @@ async function main() {
         const blockedIds = new Set(updates.filter(u => u.status === 'unresolved').map(u => u.evidence_id));
         const obs = ext.proposal.observations.filter((o: any) => !blockedIds.has(o.evidence_id));
         if (tIdx === 0) {
-          const reviewed = reviewProposal({ ...ext.proposal, observations: obs }, reqId, pending);
-          pending = reviewed.pending;
+          pending = reviewProposal(pending, { requestId: reqId, proposal: { ...ext.proposal, observations: obs } });
           if (pending && canConfirmPending(pending, updates)) {
             accepted = [...accepted, ...pending.sources.flatMap((s: any) => s.proposal.observations)];
             pending = null;
@@ -484,6 +501,9 @@ async function main() {
     await hybridMod.shutdownSemanticExtractor();
   }
 
+  const sortedLat = [...itemLatenciesMs].sort((a, b) => a - b);
+  const pct = (p: number) => sortedLat.length ? Number(sortedLat[Math.min(sortedLat.length - 1, Math.floor(sortedLat.length * p))].toFixed(3)) : 0;
+
   const totalDurationMs = Number((performance.now() - tStart).toFixed(2));
   const mem = process.memoryUsage();
   const report = {
@@ -495,6 +515,8 @@ async function main() {
     independent_test_sha256: indSha,
     duration_ms: totalDurationMs,
     avg_latency_ms_per_item: Number((totalDurationMs / Math.max(1, totalN)).toFixed(3)),
+    nlu_latency_percentiles_ms: { p50: pct(0.5), p95: pct(0.95), p99: pct(0.99) },
+    runtime_crashes: runtimeCrashCount,
     rss_memory_mb: Number((mem.rss / (1024 * 1024)).toFixed(2)),
     heap_used_mb: Number((mem.heapUsed / (1024 * 1024)).toFixed(2)),
     overall: {
@@ -532,6 +554,8 @@ async function main() {
     mode,
     duration_ms: report.duration_ms,
     avg_latency_ms_per_item: report.avg_latency_ms_per_item,
+    nlu_latency_percentiles_ms: report.nlu_latency_percentiles_ms,
+    runtime_crashes: report.runtime_crashes,
     rss_memory_mb: report.rss_memory_mb,
     overall: report.overall,
     by_style: report.by_style,

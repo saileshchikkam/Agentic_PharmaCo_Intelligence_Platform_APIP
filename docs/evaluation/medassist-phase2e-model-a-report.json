@@ -1,0 +1,49 @@
+{
+  "schema_version": "medassist.phase2e-model-a.v1",
+  "campaign_id": "campaign-2026-v1",
+  "filter_version": "soft-boost-global.v3",
+  "cold_start_ms": 10057.51,
+  "validation_episodes": 120,
+  "locked_test_partition_touched": false,
+  "metrics": {
+    "macro_recall@1": 0.0589,
+    "macro_recall@3": 0.1796,
+    "macro_recall@5": 0.294,
+    "macro_recall@8": 0.4063,
+    "useful_yield@8": 0.6771,
+    "micro_question_hit_rate": 0.6771,
+    "total_questions_asked": 960,
+    "total_positive_hits": 650,
+    "distinct_questions_used": 97,
+    "conditional_children_asked": 457,
+    "conditional_child_hit_rate": 1.0,
+    "repeats": 0,
+    "quarantined_leaks": 0,
+    "ineligible_leaks": 0,
+    "avg_turns_used": 8,
+    "termination_reasons": {
+      "question_budget": 120
+    },
+    "latency_ms": {
+      "p50": 119.88,
+      "p95": 294.02,
+      "p99": 391.17
+    }
+  },
+  "correction_and_control_probes": {
+    "baseline_q_after_cough": "E_53",
+    "q_with_fever_disclosure": "E_53",
+    "fever_disclosure_not_repeated": true,
+    "retract_fever_restores_baseline_next_q": true,
+    "contradiction_status": "abstained",
+    "contradiction_reason": "unresolved_contradiction",
+    "contradiction_stopped_cleanly": true,
+    "user_stop_status": "abstained",
+    "user_stop_reason": "user_stopped"
+  },
+  "baseline_comparison": {
+    "step6_macro_recall@8_baseline": 0.4063,
+    "phase2e_macro_recall@8": 0.4063,
+    "delta_vs_step6": -0.0
+  }
+}

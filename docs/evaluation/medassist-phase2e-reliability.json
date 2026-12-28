@@ -1,0 +1,14 @@
+{
+  "schema_version": "medassist.phase2e-reliability.v1",
+  "semantic_cold_start_ms": 1530.21,
+  "worker_rss_mb_after_warmup": 106.95,
+  "concurrent_8_requests_ok": true,
+  "worker_crash_simulated": true,
+  "recovered_after_crash_ok": false,
+  "worker_crash_detail": {
+    "exit_code": 4294967295,
+    "stderr": ""
+  },
+  "model_a_unavailable_fails_closed_503": true,
+  "emergency_independent_when_model_a_offline_409": true
+}
