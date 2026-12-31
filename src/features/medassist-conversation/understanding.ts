@@ -27,8 +27,11 @@ export function questionCompatibility(text:string,question:Question|null,vocabul
     || /^(?:yes and no|my answer is conflicting|my answer is contradictory)[.!?]*$/i.test(qPrefixStripped.trim()))return{status:'contradictory',message:'Those answers conflict. I will preserve the conflict without choosing an answer.'};
   if(/^(?:not sure|unknown|i don't know|i do not know)$/.test(n))return{status:'valid',message:null};
   if(/\b(?:not only|either|neither)\b/i.test(text))return{status:'ambiguous',message:'Please clarify the current answer directly, or choose Not sure. I will not choose an interpretation of that wording.'};
+  const isRecentE204Window = question.evidence_id === 'E_204'
+    && /\b(?:(?:1|2|3|4|one|two|three|four|few|a)\s+weeks?|last\s+week|last\s+month|recently)\s*(?:ago|back|earlier)?\b/i.test(text)
+    && !/\b(?:years?|decades?|many\s+months?|\d+\s+months?)\s+(?:ago|back|earlier)\b/i.test(text);
   const scoped=reportClauses(text).filter(c=>question.data_type!=='B'||anchors[question.evidence_id]?.pattern.test(c.quote));
-  if(scoped.length&&scoped.every(c=>c.context!=='current'))return{status:'ambiguous',message:'That describes history, another person or a hypothetical situation. Please give the current fictional person’s answer, or choose Not sure.'};
+  if(!isRecentE204Window && scoped.length && scoped.every(c=>c.context!=='current'))return{status:'ambiguous',message:'That describes history, another person or a hypothetical situation. Please give the current fictional person’s answer, or choose Not sure.'};
   if(question.data_type==='B')return /^(?:yes|no)$/.test(n)||anchors[question.evidence_id]?.pattern.test(text)
     ?{status:'valid',message:null}:{status:'unrelated',message:'Please answer the current question, or choose Not sure. Other details can be kept separately.'};
   if(question.data_type==='C') {
@@ -55,7 +58,7 @@ export function questionCompatibility(text:string,question:Question|null,vocabul
   return{status:'valid',message:null};
 }
 function exactLabelValues(text:string,q:Question,labels:Record<string,string>={}) {
-  const n=normal(text); const found=q.possible_values.filter(v=>{
+  const n=normal(text).replace(/\bshoulder\s+blades?\b/gi, ' scapula_blade '); const found=q.possible_values.filter(v=>{
     const label=labels[String(v)]??String(v);
     if (typeof label !== 'string') return false;
     const side=label.match(/^(.*)\(([RL])\)$/);
@@ -88,6 +91,8 @@ function extractNaturalCategoricalValue(text: string, q: Question, labels: Recor
   const isNumericScale = q.possible_values.includes(0) && q.possible_values.includes(10);
   if (isNumericScale) {
     const cleanedScale = stripped
+      .replace(/\b(?:(?:on|using|from)\s+(?:a\s+|the\s+)?)?(?:0\s+to\s+10|zero\s+to\s+ten)(?:\s+(?:point\s+|pain\s+)?(?:scale|rating))?\b/gi, '')
+      .replace(/\b(?:ten|10)[\s-]+point(?:\s+(?:pain\s+)?(?:scale|rating))?\b/gi, '')
       .replace(/\b(?:(?:out\s+of|on\s+a|\/)\s*(?:10(?:\s*(?:point\s+)?scale)?)|(?:scale\s+of\s+10))\b/gi, '')
       .replace(/\b\d+\s*(?:hours?|days?|weeks?|months?)\b/gi, '');
     const digitMatches = [...cleanedScale.matchAll(/\b(10|[0-9])\b/g)].map(m => Number(m[1]));
@@ -119,7 +124,7 @@ function extractNaturalCategoricalValue(text: string, q: Question, labels: Recor
 
   // E_130 Rash color
   if (q.evidence_id === 'E_130') {
-    if (/\bdark\s+red\b/i.test(stripped)) return 'V_157';
+    if (/\bdark\s+(?:purplish\s+)?red\b/i.test(stripped)) return 'V_157';
     if (/\b(?:pink|pinkish|rose)\b/i.test(stripped)) return 'V_156';
     if (/\b(?:yellow|yellowish)\b/i.test(stripped)) return 'V_107';
     if (/\b(?:dark|dusky|blackish)\b/i.test(stripped)) return 'V_86';
@@ -258,11 +263,12 @@ function extractNaturalMultiValues(text: string, q: Question, labels: Record<str
       const oppSide = side === 'R' ? 'left' : 'right';
       const explicitForm = `${side === 'R' ? 'right' : 'left'} ${base}`;
       const oppositeForm = `${oppSide} ${base}`;
-      const hasExplicitOpposite = (' ' + n + ' ').includes(' ' + oppositeForm + ' ');
-      const hasExplicitBilateralBase = new RegExp(`\\bboth\\s+(?:of\\s+(?:the\\s+|my\\s+)?)?${base}s?\\b`, 'i').test(n);
-      if ((' ' + n + ' ').includes(' ' + explicitForm + ' ')) {
+      const nScoped = base === 'shoulder' ? n.replace(/\bshoulder\s+blades?\b/gi, ' scapula_blade ') : n;
+      const hasExplicitOpposite = (' ' + nScoped + ' ').includes(' ' + oppositeForm + ' ');
+      const hasExplicitBilateralBase = new RegExp(`\\bboth\\s+(?:of\\s+(?:the\\s+|my\\s+)?)?${base}s?\\b`, 'i').test(nScoped);
+      if ((' ' + nScoped + ' ').includes(' ' + explicitForm + ' ')) {
         found.add(v);
-      } else if ((sideHint === side || (sideHint === 'BOTH' && (!hasExplicitOpposite || hasExplicitBilateralBase))) && base.length >= 3 && ((' ' + n + ' ').includes(' ' + base + ' ') || (' ' + n + ' ').includes(' ' + base + 's '))) {
+      } else if ((sideHint === side || (sideHint === 'BOTH' && (!hasExplicitOpposite || hasExplicitBilateralBase))) && base.length >= 3 && ((' ' + nScoped + ' ').includes(' ' + base + ' ') || (' ' + nScoped + ' ').includes(' ' + base + 's '))) {
         found.add(v);
       }
     } else if (!/\bnowhere\b/i.test(label)) {
@@ -273,6 +279,10 @@ function extractNaturalMultiValues(text: string, q: Question, labels: Record<str
         found.add(v);
       }
     }
+  }
+  if (q.possible_values.includes('V_77') && !Object.values(cleanLabels).some(l => /^hand\(/i.test(l)) && !/\bpalm\b/i.test(n)) {
+    if (/\bleft\s+hand\b/i.test(n)) found.add('V_77');
+    if (/\bright\s+hand\b/i.test(n) && q.possible_values.includes('V_76')) found.add('V_76');
   }
   if (/\blips?\b/i.test(n)) {
     for (const lipCode of ['V_116', 'V_117']) {
@@ -336,6 +346,10 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
     if (concepts.some(c => c.evidence_id === 'E_203')
       && /\bcoughing\s+(?:fits?|spells?|paroxysms?)\b/i.test(clause.quote)
       && !/\b(?:intense|severe|violent|prolonged|constant|uncontrollable|cough(?!ing))\b/i.test(clause.quote)) {
+      concepts = concepts.filter(c => c.evidence_id !== 'E_201');
+    }
+    if (concepts.some(c => c.evidence_id === 'E_166')
+      && /\bvomit\w*\s+after\s+cough(?:ing)?\b/i.test(clause.quote)) {
       concepts = concepts.filter(c => c.evidence_id !== 'E_201');
     }
     if (concepts.some(c => c.evidence_id === 'E_128')) {

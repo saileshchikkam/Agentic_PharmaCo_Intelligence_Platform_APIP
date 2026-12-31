@@ -18,6 +18,7 @@ import {
   holdPending,
   canConfirmPending,
   currentEvidence,
+  resolveReaffirmedUpdateIds,
 } from '../src/features/medassist-conversation/evidence-state';
 import { reviewProposal } from '../src/features/medassist-conversation/pending-proposal';
 import type { Answer, Question } from '../src/features/model-a-research/contracts';
@@ -459,24 +460,30 @@ async function main() {
             pending = null;
           }
         } else {
-          // Handle re-affirmation of retracted evidence (e.g. "sorry wait I actually do still have that dry cough")
+          // Handle re-affirmation of retracted evidence (e.g. "sorry wait I actually do still have that dry cough" or "Wait, I have both symptoms after all")
+          const reaffirmedIds = resolveReaffirmedUpdateIds(txt, updates);
+          for (const rid of reaffirmedIds) {
+            for (let ui = updates.length - 1; ui >= 0; ui--) {
+              if (updates[ui].evidence_id === rid && updates[ui].status === 'unresolved') {
+                updates[ui].status = 'reconciled_by_confirmation';
+              }
+            }
+          }
           for (const o of obs) {
             if (!accepted.some(a => a.evidence_id === o.evidence_id)) {
               accepted.push(o);
             }
           }
-          // Reconcile if explicitly reaffirmed in a positive non-retracted turn
-          const hasRetractionInTurn = upds.some(u => u.evidence_id);
-          if (!hasRetractionInTurn) {
-            for (const o of ext.proposal.observations) {
-              for (let ui = updates.length - 1; ui >= 0; ui--) {
-                if (updates[ui].evidence_id === o.evidence_id && updates[ui].status === 'unresolved') {
-                  updates[ui].status = 'reconciled_by_confirmation';
-                }
+          const retractedThisTurn = new Set(upds.map(u => u.evidence_id).filter(Boolean));
+          for (const o of ext.proposal.observations) {
+            if (retractedThisTurn.has(o.evidence_id)) continue;
+            for (let ui = updates.length - 1; ui >= 0; ui--) {
+              if (updates[ui].evidence_id === o.evidence_id && updates[ui].status === 'unresolved') {
+                updates[ui].status = 'reconciled_by_confirmation';
               }
-              if (o.state === 'confirmed' && o.value === true && !accepted.some(a => a.evidence_id === o.evidence_id)) {
-                accepted.push(o);
-              }
+            }
+            if (o.state === 'confirmed' && o.value === true && !accepted.some(a => a.evidence_id === o.evidence_id)) {
+              accepted.push(o);
             }
           }
         }

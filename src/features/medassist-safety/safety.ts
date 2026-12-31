@@ -51,7 +51,7 @@ export function normalizeSafetyText(raw: string): string {
   return text.replace(/[^a-z0-9'?]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-const STROKES_LIST_NEG_START = /^(?:no|neither|nothing|without|deny|denied|denies|free of|absent|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\b/i;
+const STROKES_LIST_NEG_START = /^(?:no|neither|nothing|without|deny|denied|denies|denying|completely\s+free\s+of|free\s+of|negative\s+for|absent|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\b/i;
 const STROKES_LIST_NEG_TAIL = /(?:no|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\s+[a-z']+(?:\s+[a-z']+){0,3}$/i;
 const MENSTRUAL_BLEEDING_ONLY = /\b(?:menstrual|period)\s+bleeding\b/i;
 const SEVERE_HEMORRHAGE_CUE = /\b(?:gushing|spurting|pouring|soaking|passing out|unconscious|unresponsive|fainting|cannot stop|will not stop|losing lots of blood)\b/i;
@@ -137,7 +137,28 @@ export function evaluateStatement(raw: string): SafetyDecision {
       const contrastNorm = normalizeSafetyText(contrastClause);
       if (EDUCATIONAL_OR_META.test(contrastNorm) && !CURRENT_OVERRIDE.test(contrastNorm)) continue;
       let listNegated = false;
-      for (const rawPiece of contrastClause.split(/,\s*/)) {
+      const rawPieces = contrastClause.split(/,\s*/);
+      if (rawPieces.length > 1 && !STROKES_LIST_NEG_START.test(contrastNorm) && !NEGATION_BEFORE.test(contrastNorm)) {
+        const evalWholeClause = nonAssertedClause(contrastNorm) ? false : !STROKES_LIST_NEG_START.test(contrastNorm);
+        if (evalWholeClause) {
+          for (const rule of rules.rules) {
+            if (!['airway_swelling_warning', 'cardiac_warning', 'explicit_cannot_breathe'].includes(rule.id)) continue;
+            for (const patternStr of rule.patterns) {
+              const pattern = re(patternStr, true);
+              for (const match of contrastNorm.matchAll(pattern)) {
+                const start = match.index ?? 0;
+                const end = start + match[0].length;
+                if (!isNegated(contrastNorm, start, end, false)) {
+                  if (rule.kind === 'clarify') clarifyIds.add(rule.id);
+                  else if (UNCERTAIN_FRAMING.test(contrastNorm) && !CURRENT_OVERRIDE.test(contrastNorm)) clarifyIds.add(rule.id);
+                  else escalateIds.add(rule.id);
+                }
+              }
+            }
+          }
+        }
+      }
+      for (const rawPiece of rawPieces) {
         const clause = normalizeSafetyText(rawPiece);
         if (!clause) continue;
         const startsListNegation = STROKES_LIST_NEG_START.test(clause) || STROKES_LIST_NEG_TAIL.test(clause);
@@ -172,7 +193,10 @@ export function evaluateStatement(raw: string): SafetyDecision {
               if (rule.kind === 'clarify') {
                 clarifyIds.add(rule.id);
               } else if (
-                (isUncertain && ['explicit_emergency_request', 'self_harm_crisis', 'reported_cardiac_emergency', 'reported_stroke_emergency', 'poisoning_overdose_emergency', 'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'].includes(rule.id))
+                (isUncertain && (
+                  ['explicit_emergency_request', 'self_harm_crisis', 'reported_cardiac_emergency', 'reported_stroke_emergency', 'poisoning_overdose_emergency', 'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'].includes(rule.id)
+                  || (rule.id === 'stroke_warning' && /\bwords?\s+slurr(?:ed|ing)\s+briefly\b/i.test(clause))
+                ))
                 || (isBarePastEvent && ['reported_cardiac_emergency', 'reported_stroke_emergency'].includes(rule.id))
               ) {
                 clarifyIds.add(rule.id);

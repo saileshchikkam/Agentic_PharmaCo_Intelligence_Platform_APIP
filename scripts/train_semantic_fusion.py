@@ -326,6 +326,33 @@ SYNONYM_BRIDGES = [
     (re.compile(r"\bfilling\s+up\s+(?:super\s+)?fast\b|\bfull\s+after\s+(?:a\s+)?(?:tiny\s+bit|small\s+bites?|nibbles?)\b", re.I), "early satiety premature fullness poor appetite"),
     (re.compile(r"\b(?:feel\s+like\s+touching\s+food|touching\s+food|no\s+interest\s+in\s+food)\b", re.I), "decreased poor appetite anorexia not hungry"),
     (re.compile(r"\bnew\s+antipsychotic\b|\bantipsychotic\s+(?:pills?|meds?|medication)\b", re.I), "started antipsychotic medication psychiatric pills recently"),
+    (re.compile(r"\bprofuse\s+diaphoresis\b", re.I), "heavy excessive sweating diaphoresis"),
+    (re.compile(r"\b(?:pyrexia|febrile\s+elevation|elevated\s+temperature)\b", re.I), "fever high temperature"),
+    (re.compile(r"\b(?:postprandial\s+worsening|worse\s+(?:after|following)\s+meals?)\b", re.I), "symptoms worse after eating food"),
+    (re.compile(r"\bpharyngeal\s+(?:soreness|pain)\b", re.I), "sore throat painful throat"),
+    (re.compile(r"\bocular\s+pruritus\b", re.I), "itchy eyes rubbing eyes"),
+    (re.compile(r"\b(?:diminished|reduced)\s+appetite\b", re.I), "poor decreased appetite anorexia"),
+    (re.compile(r"\bdysphonia\b", re.I), "hoarse softer altered voice"),
+    (re.compile(r"\bresting\s+dyspnea\b|\bshort(?:ness)?\s+of\s+breath\s+(?:at\s+)?rest\b", re.I), "shortness of breath while at rest resting"),
+    (re.compile(r"\brectal\s+bleeding\b|\bbloody\s+(?:red\s+)?stools?\b", re.I), "bright red blood in stool hematochezia"),
+    (re.compile(r"\bmucopurulent\s+expectoration\b|\bpurulent\s+sputum\b", re.I), "cough yellow greenish colored sputum phlegm"),
+    (re.compile(r"\bmucosal\s+ulcerations?\b[^.!?;]{0,30}\b(?:oral|mouth)\b", re.I), "mouth canker sores oral ulcers inside mouth"),
+    (re.compile(r"\b(?:heart\s+sack?\s+swelling|pericardial\s+(?:swelling|inflammation))\b", re.I), "pericarditis heart lining inflammation"),
+    (re.compile(r"\b(?:carry\s+(?:way\s+)?extra\s+pounds|compared\s+to\s+my\s+height)\b", re.I), "overweight obese high bmi"),
+    (re.compile(r"\b(?:throat\s+feels\s+squeezed|cuts?\s+off\s+(?:my\s+)?air)\b", re.I), "choking feeling airway cut off tightness"),
+    (re.compile(r"\bsleeping\s+\d+\s+hours\s+leaves?\s+me\s+(?:wiped\s+out|exhausted)\b|\bleaves?\s+me\s+wiped\s+out\b", re.I), "unrefreshing sleep daytime fatigue tired"),
+    (re.compile(r"\b(?:weakens?\s+faster\s+the\s+longer|fatigues?\s+with\s+(?:use|holding))\b", re.I), "muscle power drops fatigues faster used"),
+    (re.compile(r"\b(?:head\s+cold\s+bug|common\s+cold\s+bug)\b", re.I), "recent viral infection upper airway bug"),
+    (re.compile(r"\bdiarrheal(?:\s+stools?)?\b", re.I), "diarrhea loose watery stools"),
+    (re.compile(r"\bkidney\s+machine\b", re.I), "dialysis hemodialysis renal machine"),
+    (re.compile(r"\bcancer\s+doctor\b", re.I), "oncologist cancer active chemotherapy"),
+    (re.compile(r"\bperipheral\s+ankle\s+edema\b|\bankle\s+edema\b", re.I), "swollen puffy ankles edema fluid buildup"),
+    (re.compile(r"\bgeneralized\s+myalgia\b|\bmuscle\s+soreness\s+all\s+over\b", re.I), "diffuse muscle aches pain all over myalgia"),
+    (re.compile(r"\baphthous\s+(?:oral\s+)?(?:lesions?|ulcers?)\b|\bmucosal\s+ulcerations?\b", re.I), "painful mouth canker sores oral ulcers inside mouth"),
+    (re.compile(r"\b(?:polishing\s+off|drinking)\s+heavy\s+liquor\b|\bheavy\s+liquor\b", re.I), "excessive alcohol drinking heavy whiskey habit"),
+    (re.compile(r"\b(?:dry\s+cough\s+keeps?\s+hacking|hacking\s+non[\s-]*stop)\b", re.I), "persistent hacking dry cough spells"),
+    (re.compile(r"\bthermometer\s+hit\s+(?:10\d|99)\b|\bforehead\s+feels?\s+burning\s+hot\b", re.I), "fever high body temperature"),
+    (re.compile(r"\bcannot\s+smell\b[^.!?;]{0,25}\banymore\b", re.I), "completely lost sense of smell anosmia"),
 ]
 
 CYCLE2_DOMAIN_BANK = {
@@ -353,7 +380,38 @@ CYCLE2_DOMAIN_BANK = {
     "E_151": ["fluid buildup puffy ankles legs swollen skin", "soft puffy tissue swelling legs eyes feet", "swollen fluid retained ankles wrists"],
     "E_154": ["washed out pale complexion skin lost color", "noticeably pale ghostly face complexion pallor"],
     "E_167": ["pregnant carrying fetus positive pregnancy test", "missed period positive home pregnancy test expecting"],
-    "E_170": ["started new antipsychotic medication pills recently", "began taking antipsychotic psychiatric drug days ago", "newly prescribed antipsychotic tablet medicine"],
+    "E_8": ["going to kidney dialysis machine clinic three mornings a week", "regular hemodialysis treatments at renal dialysis center", "chronic kidney failure treated on dialysis machine"],
+    "E_13": ["getting winded doing far less effort than two weeks ago", "symptoms worsened noticeably over past two weeks on less effort"],
+    "E_15": ["started new antipsychotic medication pills recently", "began taking antipsychotic psychiatric drug days ago", "newly prescribed antipsychotic tablet medicine", "initiated antipsychotic agent within the past week"],
+    "E_170": ["severe intense eye itching ocular pruritus", "eyes itching fiercely cannot stop rubbing them", "itchy eyes watery allergy eye irritation"],
+    "E_0": ["got over a recent head cold bug viral infection", "recovered days ago from a mild respiratory viral cold bug"],
+    "E_3": ["past heart sac inflammation pericarditis treated by doctors", "prior swelling around pericardial heart sac recovered"],
+    "E_23": ["bedpartner hears breathing pauses during sleep", "stops breathing momentarily asleep observed by partner"],
+    "E_34": ["seeing oncologist cancer doctor actively for chemotherapy", "active malignancy undergoing current cancer therapy"],
+    "E_39": ["brain feels foggy lost track of time today", "episodes of confusion temporal disorientation muddled thinking"],
+    "E_42": ["accidentally ate allergenic trigger food despite known allergy", "inadvertent food allergy exposure recent allergic ingestion"],
+    "E_43": ["blacked out convulsing limbs jerking uncontrollably", "loss of consciousness with violent generalized muscular contractions"],
+    "E_62": ["using recreational stimulants speed uppers methamphetamine", "active stimulant drug use amphetamines cocaine"],
+    "E_70": ["carrying substantial extra pounds high body mass index obesity", "clinically obese overweight compared to height"],
+    "E_75": ["throat feels squeezed tight choking off air without trapped object", "suffocating choking sensation throat cutting off air"],
+    "E_78": ["heavy chronic daily liquor whiskey drinking habit years", "polishing off heavy liquor almost nightly alcohol dependence", "longstanding excessive alcohol liquor abuse"],
+    "E_88": ["confined to bed with exhaustion lacking energy for basic chores", "severe fatigue keeping me in bed all day"],
+    "E_90": ["muscle strength weakens faster the longer I hold or use muscles", "grip weakens faster holding pan with repeated use stress", "fatigable limb power dropping on sustained exertion"],
+    "E_91": ["fever fvr high temperature pyrexia thermometer 102 forehead hot", "febrile elevation high temperature documented today", "pyrexia elevated fever temperature"],
+    "E_96": ["rapid unexpected weight gain over recent weeks without eating more", "sudden increase in body weight recently"],
+    "E_148": ["nausea queasy sick feeling in stomach today", "feeling nauseous queasy wave of nausea", "stomach queasy wanting to vomit"],
+    "E_156": ["mouth corner slack uneven smile facial paralysis one side", "right mouth corner drooping unable smile evenly yesterday", "unilateral facial weakness drooping lip unable smile evenly"],
+    "E_166": ["coughing spasms repeatedly followed by vomiting emesis", "no vomiting after coughing fits post-tussive emesis", "paroxysmal cough spasms inducing vomiting post-tussive emesis", "throwing up right after brutal coughing bout"],
+    "E_168": ["trouble keeping tongue pulled back inside oral cavity", "tongue protruding difficulty retracting inside mouth"],
+    "E_173": ["acidic reflux discomfort heartburn sour rising throat today", "burning acid reflux chest heartburn currently"],
+    "E_201": ["persistent dry barking hacking cough keeps going nonstop", "ongoing cough spells present today", "continuous coughing bouts"],
+    "E_203": ["violent paroxysmal coughing spasms cough fits attacks", "repeated paroxysmal cough spasms causing choking emesis"],
+    "E_211": ["vomiting throwing up emesis episodes", "multiple emesis vomiting bouts"],
+    "E_51": ["loose watery diarrheal stools multiple times today", "recurrent diarrhea watery bowel movements", "diarrheal stools persisting without stopping"],
+    "E_144": ["generalized myalgia widespread muscle soreness aching all over", "muscles sore aching head to toe diffuse body myalgia"],
+    "E_151": ["peripheral ankle edema puffy swollen ankles feet legs", "swelling fluid retention around ankles and eyelids"],
+    "E_206": ["painful mucosal ulcerations inside oral cavity cheeks mouth", "multiple painful aphthous oral canker ulcers lesions inside mouth"],
+    "E_222": ["roommate smokes cigarettes right beside me indoors daily", "ongoing passive secondhand indoor tobacco cigarette smoke"],
     "E_193": ["painful muscle spasms twisting neck jaw face", "involuntary stiff tics spasms pulling jaw neck"],
 }
 
@@ -575,6 +633,10 @@ def main():
 
     # Extra non-leaking OOS & sibling contrast bank
     extra_oos_seeds = [
+        "nocturnal gastrocnemius cramps awaken during rest", "calf leg muscle cramps waking asleep",
+        "vague sensations signify illness unsure feeling off", "today vague sensations unclear meaning",
+        "eyelid keeps twitching lightly from too much screen glare", "benign eyelid twitching computer monitor fatigue",
+        "car motion sickness queasy reading in back seat only", "carsickness nausea riding in moving vehicle",
         "broken tooth throbbing pain", "toothache dental cavity", "gums bleeding around molar tooth",
         "ears humming ringing high pitch", "tinnitus buzzing noise inside ears",
         "nighttime calf cramp sleeping", "charley horse muscle cramp calf",
@@ -613,7 +675,7 @@ def main():
         a = len(proto_flat)
         proto_flat.extend(proto_bank[eid])
         proto_slices.append((a, len(proto_flat)))
-    proto_embs_all = embedder.encode_cached(proto_flat, "proto_218_p3c3")
+    proto_embs_all = embedder.encode_cached(proto_flat, "proto_218_p4c3")
     P_218 = []
     for a, b in proto_slices:
         v = np.mean(proto_embs_all[a:b], axis=0)

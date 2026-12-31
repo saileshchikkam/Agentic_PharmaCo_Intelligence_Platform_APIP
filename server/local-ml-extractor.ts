@@ -651,6 +651,39 @@ const SYNONYM_BRIDGES: Array<[RegExp, string]> = [
   [/\bfilling\s+up\s+(?:super\s+)?fast\b|\bfull\s+after\s+(?:a\s+)?(?:tiny\s+bit|small\s+bites?|nibbles?)\b/gi, 'early satiety premature fullness poor appetite'],
   [/\b(?:feel\s+like\s+touching\s+food|touching\s+food|no\s+interest\s+in\s+food)\b/gi, 'decreased poor appetite anorexia not hungry'],
   [/\bnew\s+antipsychotic\b|\bantipsychotic\s+(?:pills?|meds?|medication)\b/gi, 'started antipsychotic medication psychiatric pills recently'],
+  [/\bprofuse\s+diaphoresis\b/gi, 'heavy excessive sweating diaphoresis'],
+  [/\b(?:pyrexia|febrile\s+elevation|elevated\s+temperature)\b/gi, 'fever high temperature'],
+  [/\b(?:postprandial\s+worsening|worse\s+(?:after|following)\s+meals?)\b/gi, 'symptoms worse after eating food'],
+  [/\bpharyngeal\s+(?:soreness|pain)\b/gi, 'sore throat painful throat'],
+  [/\bocular\s+pruritus\b/gi, 'itchy eyes rubbing eyes'],
+  [/\b(?:diminished|reduced)\s+appetite\b/gi, 'poor decreased appetite anorexia'],
+  [/\bdysphonia\b/gi, 'hoarse softer altered voice'],
+  [/\bresting\s+dyspnea\b|\bshort(?:ness)?\s+of\s+breath\s+(?:at\s+)?rest\b/gi, 'shortness of breath while at rest resting'],
+  [/\brectal\s+bleeding\b|\bbloody\s+(?:red\s+)?stools?\b/gi, 'bright red blood in stool hematochezia'],
+  [/\bmucopurulent\s+expectoration\b|\bpurulent\s+sputum\b/gi, 'cough yellow greenish colored sputum phlegm'],
+  [/\b(?:partner|spouse|bedpartner)\s+(?:hears|notices|observes)\b[^.!?;]{0,40}\bpaus(?:e|ing)\s+breathing\b/gi, 'stop breathing pauses while asleep sleep apnea'],
+  [/\brecreational\s+(?:speed|uppers)\b/gi, 'stimulant drugs amphetamine speed abuse'],
+  [/\b(?:polishing\s+off|drinking)\s+heavy\s+liquor\b/gi, 'excessive alcohol drinking heavy alcohol'],
+  [/\bmucosal\s+ulcerations?\b[^.!?;]{0,30}\b(?:oral|mouth)\b/gi, 'mouth canker sores oral ulcers inside mouth'],
+  [/\bmouth\s+corner\b[^.!?;]{0,20}\b(?:slack|droop)\b|\bunable\s+to\s+smile\b/gi, 'facial weakness paralysis one side face'],
+  [/\b(?:roommate|housemate)\s+(?:puffs|smokes)\s+cigarettes\b/gi, 'secondhand cigarette smoke indoor exposure'],
+  [/\b(?:heart\s+sack?\s+swelling|pericardial\s+(?:swelling|inflammation))\b/gi, 'pericarditis heart lining inflammation'],
+  [/\b(?:carry\s+(?:way\s+)?extra\s+pounds|compared\s+to\s+my\s+height)\b/gi, 'overweight obese high bmi'],
+  [/\b(?:throat\s+feels\s+squeezed|cuts?\s+off\s+(?:my\s+)?air)\b/gi, 'choking feeling airway cut off tightness'],
+  [/\bsleeping\s+\d+\s+hours\s+leaves?\s+me\s+(?:wiped\s+out|exhausted)\b|\bleaves?\s+me\s+wiped\s+out\b/gi, 'unrefreshing sleep daytime fatigue tired'],
+  [/\b(?:weakens?\s+faster\s+the\s+longer|fatigues?\s+with\s+(?:use|holding))\b/gi, 'muscle power drops fatigues faster used'],
+  [/\b(?:head\s+cold\s+bug|common\s+cold\s+bug)\b/gi, 'recent viral infection upper airway bug'],
+  [/\bdiarrheal(?:\s+stools?)?\b/gi, 'diarrhea loose watery stools'],
+  [/\bkidney\s+machine\b/gi, 'dialysis hemodialysis renal machine'],
+  [/\bcancer\s+doctor\b/gi, 'oncologist cancer active chemotherapy'],
+  [/\bperipheral\s+ankle\s+edema\b|\bankle\s+edema\b/gi, 'swollen puffy ankles edema fluid buildup'],
+  [/\bgeneralized\s+myalgia\b|\bmuscle\s+soreness\s+all\s+over\b/gi, 'diffuse muscle aches pain all over myalgia'],
+  [/\baphthous\s+(?:oral\s+)?(?:lesions?|ulcers?)\b|\bmucosal\s+ulcerations?\b/gi, 'painful mouth canker sores oral ulcers inside mouth'],
+  [/\b(?:polishing\s+off|drinking)\s+heavy\s+liquor\b|\bheavy\s+liquor\b/gi, 'excessive alcohol drinking heavy whiskey habit'],
+  [/\b(?:wont|won't|will\s+not|cannot)\s+open\s+mouth\b|\brestriction\s+opening\s+(?:my\s+)?mouth\b/gi, 'unable open mouth lockjaw trismus'],
+  [/\b(?:dry\s+cough\s+keeps?\s+hacking|hacking\s+non[\s-]*stop)\b/gi, 'persistent hacking dry cough spells'],
+  [/\bthermometer\s+hit\s+(?:10\d|99)\b|\bforehead\s+feels?\s+burning\s+hot\b/gi, 'fever high body temperature'],
+  [/\bcannot\s+smell\b[^.!?;]{0,25}\banymore\b/gi, 'completely lost sense of smell anosmia'],
 ];
 
 function enrichWithClinicalSynonyms(text: string): string {
@@ -744,18 +777,33 @@ const PROTECTED_JOINERS: Array<[RegExp, string]> = [
   [/\bcoming\s+and\s+going\b/i, 'coming_and_going'],
   [/\bpuffiness\s+and\s+soft[\s-]tissue\s+edema\b/i, 'puffiness_and_edema'],
   [/\b(?:mother|mom|dad|father|brother|sister)\s+and\s+(?:sister|brother|sibling|mom|mother|dad|father)\b/i, 'family_pair'],
+  [/\b(?:rigors?\s+and\s+chills|chills\s+and\s+rigors?)\b/i, 'rigors_and_chills'],
+  [/\b(?:ankles?\s+and\s+fingers|fingers\s+and\s+ankles?)\b/i, 'ankles_and_fingers'],
+  [/\bjaw\s+pain\s+and\s+restriction\s+opening\s+(?:my\s+)?mouth\b/i, 'jaw_pain_and_restriction'],
+  [/\b(?:inside\s+)?(?:my\s+)?(?:nose|nostrils?|nasal\s+passages?)\s+and\s+(?:(?:at\s+)?(?:the\s+)?(?:back\s+of\s+(?:my\s+)?|posterior\s+))?throat\b/i, 'nose_and_throat_itch'],
 ];
 
-const LEVEL1_MULTI_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+also|but|however|though|although|plus|along\s+with|alongside|in\s+addition\s+to|as\s+well\s+as)\s+|\s+\b(?:and\s+also|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|plus|along\s+with|alongside|in\s+addition\s+to|accompanied\s+by|as\s+well\s+as|combined\s+with|on\s+top\s+of|besides)\b\s+)/i;
-const SUB_CLAUSE_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+|but\s+|however\s+|though\s+|although\s+|nor\s+|plus\s+|along\s+with\s+|alongside\s+|in\s+addition\s+to\s+|with\s+|as\s+well\s+as\s+)?|\s+\b(?:and\s+also|and|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|nor|plus|along\s+with|alongside|in\s+addition\s+to|accompanied\s+by|as\s+well\s+as|combined\s+with|on\s+top\s+of|besides)\b\s+)/i;
+const LEVEL1_MULTI_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+also|but|however|though|although|plus|along\s+with|alongside|coexists?\s+with|coexisting\s+with|accompan(?:y|ies|ied\s+by)|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|culminating\s+in|ending\s+in|associated\s+with)\s+|\s+\b(?:and\s+also|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|plus|along\s+with|alongside|coexists?\s+with|coexisting\s+with|coexists?|accompan(?:y|ies|ied\s+by)|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|on\s+top\s+of|besides|culminating\s+in|ending\s+in|associated\s+with)\b\s+)/i;
+const SUB_CLAUSE_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+|but\s+|however\s+|though\s+|although\s+|nor\s+|plus\s+|along\s+with|alongside|accompan(?:y|ies|ied\s+by)|together\s+with|combined\s+with|in\s+addition\s+to|with\s+|as\s+well\s+as\s+)?|\s+\b(?:and\s+also|and|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|nor|plus|along\s+with|alongside|coexists?\s+with|coexisting\s+with|coexists?|accompan(?:y|ies|ied\s+by)|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|on\s+top\s+of|besides|culminating\s+in|ending\s+in|associated\s+with)\b\s+)/i;
+
+const MUTUALLY_EXCLUSIVE_PAIRS = new Set([
+  'E_16|E_81', 'E_23|E_186', 'E_63|E_168', 'E_112|E_202', 'E_162|E_174',
+  'E_76|E_82', 'E_43|E_159', 'E_181|E_182', 'E_74|E_170', 'E_53|E_97',
+  'E_14|E_53', 'E_0|E_116', 'E_31|E_72', 'E_75|E_128', 'E_157|E_177',
+  'E_24|E_26', 'E_9|E_151', 'E_2|E_189', 'E_53|E_144',
+]);
+const isMutuallyExclusivePair = (a: string, b: string) => {
+  const [x, y] = a < b ? [a, b] : [b, a];
+  return MUTUALLY_EXCLUSIVE_PAIRS.has(`${x}|${y}`);
+};
 
 const SPECIFIC_PAIN_IDS = new Set([
   'E_14', 'E_38', 'E_54', 'E_55', 'E_127', 'E_173', 'E_205', 'E_215', 'E_216', 'E_217', 'E_218', 'E_220', 'E_221',
 ]);
 
 const CARRIER_AND_WRAPPER_STRIP_RE = [
-  /^(?:currently|presently|lately|recently|honestly|over the past \w+ (?:hours?|days?|weeks?|months?)|over the last (?:several|few|\d+) (?:hours?|days?|weeks?)|across the course of today|since (?:yesterday|this morning|morning)|all (?:morning|afternoon|evening|day)|at the present time|intermittently throughout today|for approximately [a-z0-9-]+ hours|with gradual progression since onset|as part of my current presentation|without obvious prior relief|currently presenting with|currently reporting|hey im dealing with|i am experiencing|experiencing|i feel|i have|ive had|i've had|i had|i got|got|noting|patient notes|monitoring|recent onset|symptom profile includes|i definitely do not have|definitely do not have|i definitely dont have|definitely dont have|i never had|never had|completely free of|negative for|i experience zero|i experience|there is zero|i do not have|do not have|denying any|i am unsure if|uncertain whether i have|not certain whether|unclear whether|hard to tell if|i doubt or cannot confirm|unsure about|i think maybe|i think|not sure if|not really sure|perhaps|possibly|maybe|zero|no|not|never|neither|nor|without any|without)\b[,:\s]*/i,
-  /[,:\s]*\b(?:kicking in now and then|persisting over recent hours|keeps hanging around|during evaluation|going on since morning|for two days now|bothering me (?:off and on|yesterday)|at all|not really sure|is actually present|applies|is occurring|is present|present today|presently|right now|today|on and off|yet)\.?$/i,
+  /^(?:currently|presently|lately|recently|honestly|over the past \w+ (?:hours?|days?|weeks?|months?)|over the last (?:several|few|\d+) (?:hours?|days?|weeks?)|across the course of today|since (?:yesterday|this morning|morning)|all (?:morning|afternoon|evening|day)|at the present time|intermittently throughout today|for approximately [a-z0-9-]+ hours|with gradual progression since onset|as part of my current presentation|without obvious prior relief|currently presenting with|currently reporting|hey im dealing with|i am experiencing|experiencing|i feel|i have|ive had|i've had|i had|i got|got|noting|patient notes|monitoring|recent onset|symptom profile includes|i definitely do not have|definitely do not have|i definitely dont have|definitely dont have|i never had|never had|completely free of|negative for|i experience zero|i experience|there is zero|i do not have|do not have|denying any|i am unsure if|uncertain whether i have|not certain whether|unclear whether|hard to tell if|i doubt or cannot confirm|unsure about|i think maybe|i think|not sure if|not really sure|perhaps|possibly|maybe|zero|no|not|never|neither|nor|without any|without|(?:i\s+)?cannot\s+(?:honestly\s+|truly\s+|really\s+)?(?:claim|say|pretend|assert)(?:\s+that(?:\s+the)?)?|far\s+from\s+(?:being\s+)?(?:free\s+of|over|resolved|gone))\b[,:\s]*/i,
+  /[,:\s]*(?:\b(?:kicking in now and then|persisting over recent hours|over recent hours|keeps hanging around|during evaluation|going on since morning|for two days now|bothering me (?:off and on|yesterday)|at all|not really sure|is actually present|applies|is occurring|(?:is|are|remains?)\s+(?:present|documented|active|absent|denied)|present today|presently|right now|yesterday|today|on and off|yet|simultaneously|at the same time)|(?:developed|appeared|occurred)\s+(?:together|simultaneously)(?:\s+today)?|(?:still\s+)?(?:has|have|hasn['’]?t|haven['’]?t)\s+(?:not\s+)?(?:yet\s+)?(?:abated|improved|lessened|subsided|resolved|cleared|stopped|gone(?:\s+away)?)(?:\s+(?:yet|today|over recent hours))?|has\s+not\s+(?:appeared|subsided|abated|lessened|improved)|is\s+gone|has\s+resolved)\.?$/i,
 ];
 
 function stripForClassifier(text: string): string {
@@ -1005,7 +1053,7 @@ const LIFETIME_HISTORY_ANTECEDENT_IDS = new Set([
   'E_187', 'E_189', 'E_191', 'E_196', 'E_197', 'E_226', 'E_227',
 ]);
 const RECENT_EVENT_ANTECEDENT_IDS = new Set(['E_0', 'E_73', 'E_116', 'E_196']);
-const EPISODIC_EXPERIENCE_SYMPTOMS = new Set(['E_42', 'E_43', 'E_111', 'E_159', 'E_166', 'E_210', 'E_211']);
+const EPISODIC_EXPERIENCE_SYMPTOMS = new Set(['E_42', 'E_43', 'E_111', 'E_156', 'E_159', 'E_166', 'E_210', 'E_211']);
 const SENTENCE_LEAD_NEG_RE = /^(?:never\s+had|i\s+never\s+had|definitely\s+do\s+not\s+have|i\s+definitely\s+do\s+not\s+have|i\s+do\s+not\s+have|completely\s+free\s+of|negative\s+for|there\s+is\s+zero|without\s+any|denying\s+any)\b/i;
 const SENTENCE_LEAD_UNC_RE = /^(?:unsure\s+(?:about|if|whether)|hard\s+to\s+tell\s+(?:if|whether)|unclear\s+(?:if|whether)|not\s+(?:really\s+|quite\s+|totally\s+|100%\s+)?(?:certain|sure)\s+(?:if|whether)|do\s+not\s+know\s+(?:if|whether)|uncertain\s+(?:if|whether)|i\s+doubt\s+or\s+cannot\s+confirm|maybe|perhaps|possibly)\b/i;
 
@@ -1144,7 +1192,7 @@ export function extractWithLocalMl(
     if (eid === 'E_206' && /\b(?:dental|tooth|toothache|molar|cavity|filling)\b/i.test(spanText) && !/\b(?:ulcer|canker|blister|sores?|cheek|gums?)\b/i.test(spanText)) {
       return true;
     }
-    if (eid === 'E_81' && (!/\b(?:anxiet|anxious|panic|worry|nervous|phobi|gad)\b/i.test(spanText) || /\b(?:situational|acute\s+stress)\b/i.test(spanText))) {
+    if (eid === 'E_81' && (!/\b(?:anxiet(?:y|ies)|anxious|panic|worry|nervous|phobi|gad)\b/i.test(spanText) || /\b(?:situational|acute\s+stress)\b/i.test(spanText))) {
       return true;
     }
     if (eid === 'E_103' && /\b(?:halitosis|breath\s+odor|bad\s+breath|stale\s+breath)\b/i.test(spanText) && !/\b(?:smell|scent|olfact|nose)\b/i.test(spanText)) {
@@ -1168,6 +1216,40 @@ export function extractWithLocalMl(
       /\b(?:insomnia|sleeplessness|wide\s+awake\b[^.!?;]{0,20}\b(?:morning|night)|inability\s+to\s+(?:initiate|fall|stay)\b[^.!?;]{0,20}\bsleep|difficulty\s+falling\s+asleep|unable\s+to\s+fall\s+(?:back\s+)?asleep)\b/i.test(spanText) &&
       !/\b(?:fatigu|tired|exhaust|unrefreshed|always\s+beat|drained|aches?|hurts?|sore)\b/i.test(spanText)
     ) {
+      return true;
+    }
+    if (eid === 'E_141' && !/\b(?:period|periods|menstrua\w*|menarche|cycle|menses)\b/i.test(spanText)) {
+      return true;
+    }
+    if (
+      eid === 'E_72' &&
+      /\b(?:without\s+(?:acute\s+)?flares?|no\s+(?:acute\s+)?(?:copd\s+)?flares?|stable\s+(?:mild\s+)?copd|mild\s+(?:baseline\s+|stable\s+)?copd)\b/i.test(spanText) &&
+      !/\b(?:having|experiencing|active|recent)\s+(?:a\s+)?(?:copd\s+)?(?:flare|exacerbation)\b/i.test(spanText)
+    ) {
+      return true;
+    }
+    if (eid === 'E_101' && /\bpneumonia\b/i.test(spanText) && !/\basthma\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_177' && /\bsunburn\b/i.test(spanText) && !/\b(?:numb|tingl|pins\s+and\s+needles|lost?\s+(?:sensation|feeling)|paresthesia)\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_193' && /\beyelids?\b[^.!?;]{0,25}\btwitch/i.test(spanText) && /\b(?:screen|monitor|glare|laptop|computer|coffee|caffeine)\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_148' && /\b(?:motion\s+sickness|carsick|sea\s*sick)\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_201' && /\bvomit\w*\s+after\s+cough(?:ing)?\b/i.test(spanText) && !/\bdry\s+cough|hacking|persistent\s+cough\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_158' && /\bdiabet(?:es|ic)\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_67' && /\b(?:calf|gastrocnemius|leg)\s+cramps?\b/i.test(spanText) && !/\b(?:breath|chok|suffocat|air|gasp)\b/i.test(spanText)) {
+      return true;
+    }
+    if (eid === 'E_175' && /\bvague\s+sensations?\b/i.test(spanText)) {
       return true;
     }
     return false;
@@ -1216,8 +1298,12 @@ export function extractWithLocalMl(
       const pB = sB.bestOos >= model.oosThreshold ? (sB.bestRanked[0]?.prob ?? 0) : 0;
       const pM = sM.bestOos >= model.oosThreshold ? (sM.bestRanked[0]?.prob ?? 0) : 0;
       const sameWinner = sA.bestRanked[0]?.evidence_id === sB.bestRanked[0]?.evidence_id;
-      const shortFragment = cur.quote.trim().split(/\s+/).length <= 3;
-      if (pM >= model.probThreshold && (pA < model.probThreshold || pB < model.probThreshold || sameWinner || (pM >= 0.65 && pM >= Math.max(pA, pB) - 0.03) || shortFragment)) {
+      const detA = det.proposal.observations.filter(o => cur.quote.includes(o.quote) || o.quote.includes(cur.quote)).map(o => o.evidence_id);
+      const detB = det.proposal.observations.filter(o => nxt.quote.includes(o.quote) || o.quote.includes(nxt.quote)).map(o => o.evidence_id);
+      const distinctDetConcepts = detA.length > 0 && detB.length > 0 && detA.some(id => !detB.includes(id));
+      const distinctConfidence = (pA >= model.probThreshold && pB >= model.probThreshold && !sameWinner) || distinctDetConcepts;
+      const shortFragment = cur.quote.trim().split(/\s+/).length <= 3 && !distinctConfidence;
+      if (!distinctConfidence && pM >= model.probThreshold && (pA < model.probThreshold || pB < model.probThreshold || sameWinner || (pM >= 0.65 && pM >= Math.max(pA, pB) - 0.03) || shortFragment)) {
         mergedClauses.push({
           ...cur,
           end: nxt.end,
@@ -1236,7 +1322,25 @@ export function extractWithLocalMl(
   const sentenceLeadNeg = !hasContrastInText && SENTENCE_LEAD_NEG_RE.test(text.trim());
   const sentenceLeadUnc = !hasContrastInText && SENTENCE_LEAD_UNC_RE.test(text.trim());
 
-  for (const clause of mergedClauses) {
+  let inRetractList = false;
+  let sawRetraction = false;
+  for (let cIdx = 0; cIdx < mergedClauses.length; cIdx++) {
+    const clause = mergedClauses[cIdx];
+    const prevC = mergedClauses[cIdx - 1];
+    const boundaryBetween = prevC ? text.slice(prevC.end, clause.start) : '';
+    if (prevC && /[.!?;]/.test(boundaryBetween)) inRetractList = false;
+    if (/\b(?:but|however|although|though|yet)\b/i.test(boundaryBetween) || /^(?:but|however|i\s+(?:still\s+)?(?:have|feel|got))\b/i.test(clause.quote)) {
+      inRetractList = false;
+    }
+    const startsRetractVerb = /^(?:(?:actually|wait|sorry|my mistake|oops|correction)[,\s]+){0,3}(?:(?:i\s+)?scratch|(?:i\s+)?take\s+back|never\s+mind(?:\s+about)?|forget(?:\s+about)?|drop|remove|ignore)\b/i.test(clause.quote);
+    if (startsRetractVerb) {
+      inRetractList = true;
+      sawRetraction = true;
+      continue;
+    }
+    if (inRetractList && (!prevC || !/[.!?;]/.test(boundaryBetween))) {
+      continue;
+    }
     if (clause.context === 'hypothetical' || clause.context === 'non_asserted' || clause.context === 'suspected_condition') {
       continue;
     }
@@ -1247,7 +1351,21 @@ export function extractWithLocalMl(
     const level1Chunks = clause.quote.split(LEVEL1_MULTI_SPLIT_RE).map(p => p.trim()).filter(Boolean);
     const subClauses: string[] = [];
     for (const chunk of level1Chunks) {
-      const l2Parts = splitProtectedSubClauses(chunk);
+      let l2Parts = splitProtectedSubClauses(chunk);
+      if (l2Parts.length <= 1 && /\bwith\b/i.test(chunk) && !/\bwith\s+(?:blood|clots?|sputum|phlegm|pus|fever\s+free|no|without)\b/i.test(chunk)) {
+        const withParts = chunk.split(/\s+\bwith\b\s+/i).map(p => p.trim()).filter(Boolean);
+        if (withParts.length >= 2) {
+          const wScores = withParts.map(scoreSubSpan);
+          const wIds = new Set(
+            wScores
+              .filter(ss => ss.bestOos >= model.oosThreshold && (ss.bestRanked[0]?.prob ?? 0) >= model.probThreshold)
+              .map(ss => ss.bestRanked[0]!.evidence_id)
+          );
+          if (wIds.size >= withParts.length) {
+            l2Parts = withParts;
+          }
+        }
+      }
       if (l2Parts.length <= 1) {
         subClauses.push(chunk);
         continue;
@@ -1262,11 +1380,10 @@ export function extractWithLocalMl(
       const distinctPartIds = new Set(strongParts.map(ss => ss.bestRanked[0]!.evidence_id));
       const minPartProb = partScores.reduce((m, ss) => Math.min(m, ss.bestOos >= model.oosThreshold ? (ss.bestRanked[0]?.prob ?? 0) : 0), 1);
 
-      const keepUnified =
-        wholeProb >= model.probThreshold &&
-        (distinctPartIds.size < l2Parts.length ||
-          (wholeEid !== 'E_53' && minPartProb < 0.62) ||
-          (wholeProb >= 0.62 && minPartProb < wholeProb - 0.04));
+      const allPartsDistinctStrong = distinctPartIds.size >= l2Parts.length && minPartProb >= model.probThreshold;
+      const keepUnified = !allPartsDistinctStrong
+        && wholeProb >= model.probThreshold
+        && (distinctPartIds.size < l2Parts.length || (wholeEid !== 'E_53' && minPartProb < 0.62) || (wholeProb >= 0.62 && minPartProb < wholeProb - 0.04));
       if (keepUnified) {
         subClauses.push(chunk);
       } else {
@@ -1308,7 +1425,7 @@ export function extractWithLocalMl(
         let pick = bestRanked[0];
         if (
           pick.evidence_id === 'E_16' &&
-          /\b(?:chronic\s+anxiety|generalized\s+anxiety(?:\s+disorder)?|gad|managed\s+for\s+(?:chronic\s+)?anxiety|anxiety\s+(?:disorder|for\s+years))\b/i.test(sub) &&
+          /\b(?:chronic\s+anxiety|generalized\s+anxiety(?:\s+disorder)?|gad|managed\s+for\s+(?:chronic\s+)?anxiety|anxiety\s+(?:disorder|year\s+after\s+year|for\s+years)|longstanding\s+(?:chronic\s+)?anxiety)\b/i.test(sub) &&
           !model.quarantined.has('E_81')
         ) {
           pick = { evidence_id: 'E_81', prob: pick.prob };
@@ -1347,13 +1464,13 @@ export function extractWithLocalMl(
         const subUncertain = clauseUncertain || uncertaintyCue.test(sub);
         const isAntecedent = antecedentSet.has(pick.evidence_id);
         const isLifetime = isAntecedent || LIFETIME_HISTORY_ANTECEDENT_IDS.has(pick.evidence_id);
-        const remoteHistoryCue = /\b(?:childhood|years?\s+(?:ago|back)|decades?\s+(?:ago|back)|long\s+ago|used\s+to|past\s+(?:medical\s+)?history)\b/i.test(clause.quote)
-          || (clause.context === 'historical_or_resolved' && /\b(?:in\s+childhood|resolved\s+(?:years?\s+back|long\s+ago))\b/i.test(text));
+        const remoteHistoryCue = /\b(?:childhood|adolescence|years?\s+(?:ago|back|earlier)|decades?\s+(?:ago|back|earlier)|winters?\s+ago|summers?\s+ago|months?\s+ago|last\s+(?:year|winter|summer|month)|long\s+ago|used\s+to|formerly|past\s+(?:medical\s+)?history)\b/i.test(clause.quote)
+          || (clause.context === 'historical_or_resolved' && /\b(?:in\s+childhood|resolved\s+(?:years?\s+back|long\s+ago)|completely\s+over|fully\s+recovered|cleared\s+up|last\s+year|formerly)\b/i.test(text));
         const isEpisodic = EPISODIC_EXPERIENCE_SYMPTOMS.has(pick.evidence_id) && !remoteHistoryCue && !reportsResolution(clause.quote);
         const allowsHistory =
           clause.context === 'historical_or_resolved' &&
           (isEpisodic ||
-            isAntecedent ||
+            (isAntecedent && !(RECENT_EVENT_ANTECEDENT_IDS.has(pick.evidence_id) && remoteHistoryCue)) ||
             (isLifetime && (subNegative || (!reportsResolution(clause.quote) && !remoteHistoryCue))));
         const allowsFamily =
           clause.context === 'other_person' &&
@@ -1372,10 +1489,40 @@ export function extractWithLocalMl(
         };
         evidenceMap.set(pick.evidence_id, [...(evidenceMap.get(pick.evidence_id) ?? []), obs]);
         mlUsed = true;
+        // Conservative multi-label Top-2 ONLY when single sub-clause explicitly links two actions/triggers AND secondary confidence is high (>= 0.66)
+        const second = bestRanked[1];
+        const hasInternalLink = /\b(?:worsens?\s+(?:following|after)|after\s+(?:meals?|eating)|induce[sd]?|culminat(?:e|ed|ing)\s+in|plus|along\s+with|accompanied\s+by|together\s+with)\b/i.test(sub);
+        if (
+          second &&
+          hasInternalLink &&
+          second.evidence_id !== pick.evidence_id &&
+          second.prob >= Math.max(model.probThreshold + 0.10, 0.64) &&
+          !isMutuallyExclusivePair(pick.evidence_id, second.evidence_id) &&
+          !model.quarantined.has(second.evidence_id) &&
+          !isQuarantinedSiblingConfusion(second.evidence_id, sub) &&
+          !isQuarantinedSiblingConfusion(second.evidence_id, clause.quote) &&
+          !isNonSchemaToothOrInsomnia(second.evidence_id, sub) &&
+          !isNonSchemaToothOrInsomnia(second.evidence_id, text)
+        ) {
+          const secondObs = {
+            evidence_id: second.evidence_id,
+            quote: rawQuote,
+            state: subUncertain ? ('unknown' as const) : ('confirmed' as const),
+            value: subUncertain ? null : !subNegative,
+          };
+          evidenceMap.set(second.evidence_id, [...(evidenceMap.get(second.evidence_id) ?? []), secondObs]);
+        }
         continue;
       }
 
-      if (bestOos > 0 && bestOos < model.oosThreshold) {
+      const STRICT_OOS_GUARDED_IDS = new Set(['E_53', 'E_38', 'E_129', 'E_193', 'E_67', 'E_175']);
+      const subHasDetAnchor = applyLeadSentenceScope(det.proposal.observations, text).some(
+        detObs => !model.quarantined.has(detObs.evidence_id)
+          && !STRICT_OOS_GUARDED_IDS.has(detObs.evidence_id)
+          && !isNonSchemaToothOrInsomnia(detObs.evidence_id, text)
+          && (sub.includes(detObs.quote) || detObs.quote.includes(sub) || MULTI_CLAUSE_IDIOM_IDS.has(detObs.evidence_id))
+      );
+      if (bestOos > 0 && bestOos < model.oosThreshold && !subHasDetAnchor) {
         continue;
       }
 
@@ -1415,8 +1562,13 @@ export function extractWithLocalMl(
   }
   if (evidenceMap.has('E_53') && (evidenceMap.has('E_99') || Array.from(evidenceMap.keys()).some(eid => SPECIFIC_PAIN_IDS.has(eid)))) {
     const pClaims = evidenceMap.get('E_53')!;
-    if (evidenceMap.has('E_99') || pClaims.every(c => !/\band\s+(?:general\s+)?pain\b/i.test(text))) {
-      evidenceMap.delete('E_53');
+    const migraineFamilyOnly = evidenceMap.has('E_99')
+      && /\b(?:family\s+history|mother|father|parent|sibling|sister|brother)\b[^.!?;]{0,35}\bmigraine/i.test(text)
+      && /\b(?:pain|ache|hurts?|headache)\b/i.test(pClaims[0]?.quote ?? '');
+    if ((evidenceMap.has('E_99') && !migraineFamilyOnly) || pClaims.every(c => !/\band\s+(?:general\s+)?pain\b/i.test(text))) {
+      if (Array.from(evidenceMap.keys()).some(eid => SPECIFIC_PAIN_IDS.has(eid)) || !migraineFamilyOnly) {
+        evidenceMap.delete('E_53');
+      }
     }
   }
 
@@ -1442,20 +1594,49 @@ export function extractWithLocalMl(
     }
   }
 
+  if (evidenceMap.has('E_174')) {
+    const c174 = evidenceMap.get('E_174')![0];
+    if (evidenceMap.has('E_32') && evidenceMap.get('E_32')![0].value === c174.value && evidenceMap.get('E_32')![0].state === c174.state) {
+      evidenceMap.delete('E_32');
+    }
+    if (evidenceMap.has('E_162') && evidenceMap.get('E_162')![0].value === c174.value && evidenceMap.get('E_162')![0].state === c174.state) {
+      evidenceMap.delete('E_162');
+    }
+  }
+  if (evidenceMap.has('E_157') && /\b(?:mouth|lips)\b/i.test(text) && /\b(?:arms?|legs?|hands?|feet|extremities)\b/i.test(text)) {
+    const c157 = evidenceMap.get('E_157')![0];
+    for (const redId of ['E_177', 'E_84']) {
+      if (evidenceMap.has(redId) && evidenceMap.get(redId)![0].value === c157.value && evidenceMap.get(redId)![0].state === c157.state) {
+        evidenceMap.delete(redId);
+      }
+    }
+  }
+  if (evidenceMap.has('E_125') && !/\b(?:diagnosed|history|ulcer|gerd|condition|past|years?)\b/i.test(text) && /\bacid(?:ic)?\s+(?:reflux|heartburn)\b/i.test(text)) {
+    const c125 = evidenceMap.get('E_125')!;
+    evidenceMap.delete('E_125');
+    if (!evidenceMap.has('E_173')) evidenceMap.set('E_173', c125.map(c => ({ ...c, evidence_id: 'E_173' })));
+  }
+
   // Merge deterministic observations ONLY when ML found nothing at all and OOS wasn't confidently negative
-  if (!evidenceMap.size && det.proposal.observations.length) {
+  if (!evidenceMap.size && !sawRetraction && det.proposal.observations.length) {
     const detNorm = normalizeForMl(text);
     const wholeScore = scoreClauseWithMl(enrichWithClinicalSynonyms(detNorm), detNorm, model, allowed, boolSet);
     if (wholeScore.oosProb >= model.oosThreshold) {
       for (const detObs of applyLeadSentenceScope(det.proposal.observations, text)) {
+        const fixedId =
+          detObs.evidence_id === 'E_16' &&
+          /\b(?:chronic\s+anxiety|generalized\s+anxiety(?:\s+disorder)?|gad|managed\s+for\s+(?:chronic\s+)?anxiety|anxiety\s+(?:disorder|year\s+after\s+year|for\s+years)|longstanding\s+(?:chronic\s+)?anxiety)\b/i.test(text) &&
+          !model.quarantined.has('E_81')
+            ? 'E_81'
+            : detObs.evidence_id;
         if (
-          model.quarantined.has(detObs.evidence_id) ||
-          isQuarantinedSiblingConfusion(detObs.evidence_id, text) ||
-          isNonSchemaToothOrInsomnia(detObs.evidence_id, text)
+          model.quarantined.has(fixedId) ||
+          isQuarantinedSiblingConfusion(fixedId, text) ||
+          isNonSchemaToothOrInsomnia(fixedId, text)
         ) {
           continue;
         }
-        evidenceMap.set(detObs.evidence_id, [detObs]);
+        evidenceMap.set(fixedId, [{ ...detObs, evidence_id: fixedId }]);
       }
     }
   }

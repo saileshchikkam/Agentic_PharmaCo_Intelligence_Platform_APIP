@@ -134,12 +134,34 @@ class ProvisionalSafety:
                 if self._educational_or_meta.search(contrast_norm) and not self._current_override.search(contrast_norm):
                     continue
                 list_negated = False
-                for raw_piece in re.split(r',\s*', contrast_clause):
+                raw_pieces = re.split(r',\s*', contrast_clause)
+                if len(raw_pieces) > 1 and not (
+                    re.match(r"^(?:no|neither|nothing|without|deny|denied|denies|denying|completely\s+free\s+of|free\s+of|negative\s+for|absent|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\b", contrast_norm, re.I)
+                    or self._negation_before.search(contrast_norm)
+                ):
+                    if not self._non_asserted(contrast_norm):
+                        for rule in self.rules['rules']:
+                            if rule['id'] not in ('airway_swelling_warning', 'cardiac_warning', 'explicit_cannot_breathe'):
+                                continue
+                            for pattern_str in rule['patterns']:
+                                for match in re.finditer(pattern_str, contrast_norm, re.IGNORECASE):
+                                    if not self._is_negated(contrast_norm, match.start(), match.end(), False):
+                                        rid = rule['id']
+                                        if rule['kind'] == 'clarify':
+                                            if rid not in clarify_ids:
+                                                clarify_ids.append(rid)
+                                        elif self._uncertain_framing.search(contrast_norm) and not self._current_override.search(contrast_norm):
+                                            if rid not in clarify_ids:
+                                                clarify_ids.append(rid)
+                                        else:
+                                            if rid not in escalate_ids:
+                                                escalate_ids.append(rid)
+                for raw_piece in raw_pieces:
                     clause = self._normalize(raw_piece)
                     if not clause:
                         continue
                     starts_list_neg = bool(
-                        re.match(r"^(?:no|neither|nothing|without|deny|denied|denies|free of|absent|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\b", clause, re.I)
+                        re.match(r"^(?:no|neither|nothing|without|deny|denied|denies|denying|completely\s+free\s+of|free\s+of|negative\s+for|absent|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\b", clause, re.I)
                         or re.search(r"(?:no|zero(?!\s+(?:air|oxygen|breath(?:ing)?)\b))\s+[a-z']+(?:\s+[a-z']+){0,3}$", clause, re.I)
                     )
                     if re.search(r'\b(?:i|he|she|they|we|you|my|his|her|their|there is|there are|is|are|am|was|were|have|has|had|yes)\b', clause, re.I) and not starts_list_neg:
@@ -181,10 +203,13 @@ class ProvisionalSafety:
                                     if rid not in clarify_ids:
                                         clarify_ids.append(rid)
                                 elif (
-                                    (is_uncertain and rid in (
-                                        'explicit_emergency_request', 'self_harm_crisis', 'reported_cardiac_emergency',
-                                        'reported_stroke_emergency', 'poisoning_overdose_emergency',
-                                        'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'
+                                    (is_uncertain and (
+                                        rid in (
+                                            'explicit_emergency_request', 'self_harm_crisis', 'reported_cardiac_emergency',
+                                            'reported_stroke_emergency', 'poisoning_overdose_emergency',
+                                            'airway_swelling_warning', 'unresponsive_warning', 'severe_bleeding_warning'
+                                        )
+                                        or (rid == 'stroke_warning' and bool(re.search(r'\bwords?\s+slurr(?:ed|ing)\s+briefly\b', clause, re.I)))
                                     ))
                                     or (is_bare_past and rid in ('reported_cardiac_emergency', 'reported_stroke_emergency'))
                                 ):

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31
+
+### MedAssist Phase 4 — Accuracy Optimization Cycles, Unseen 1,332-Case Benchmark & 69-Journey Model A E2E (`NO-GO` for Clinical / `main` Merge Gates)
+
+- Completed final safety, evidence-state, NLU, and `E_170`/`E_15` training corrections across `models/medassist_ai/safety/{provisional-rules.v2.json,provisional.py}`, `src/features/medassist-safety/safety.ts`, `src/features/medassist-conversation/{evidence-state.ts,language-context.ts,understanding.ts}`, `server/local-ml-extractor.ts`, and `scripts/{train_semantic_fusion.py,evaluate-human-language.ts}`, training 3 leak-free cycles (`models/medassist_ai/nlu/nlu-fusion.v1.json`, `8.94 MB`, `val` `93.96%`, `dev,val` **`97.06%`**, Phase 3 dev suite **`95.39%`** NLU / **`100%`** safety / **`30/30`** lifecycle).
+- Authored, overlap-audited (`0` normalized overlap), froze (`SHA-256 1657FA23...` / `7EFD3468...`), and executed single-shot Phase 4 prospective benchmarks (`models/medassist_ai/evaluation/phase4-independent-v1/`, `models/medassist_ai/evaluation/phase4-e2e-journeys-v1/`): strict Model A E2E **`66/69` (`95.65%`, `420` calls, `0` scripted fallback)**, unseen emergency recall **`91.67%` (`66/72`, `+29.77 pp`, `100%` parity)**, multi-symptom **`73.33%` (`+13.61 pp`)**, lifecycle **`76.67%` (`+13.34 pp`)**, unseen NLU **`87.50%` (`903/1,032`, `217/218` fields, `0` quarantined leaks)**, alongside semantic/reliability verification, live Model A browser verification, `npm run lint`, and `npm run build` ([Phase 4 report](docs/evaluation/medassist-phase4-closure-and-evaluation.md)). Left `main` unchanged and Model B `not_enabled`.
+
 ## 2026-12-28
 
 ### MedAssist Phase 3 — Comprehensive Optimization, Remediation, Unseen 1,050-Case Evaluation & E2E Validation (`NO-GO` on Unseen Safety Recall)
