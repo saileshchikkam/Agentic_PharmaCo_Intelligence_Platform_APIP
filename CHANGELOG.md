@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01
+
+### MedAssist — Targeted Multi-Symptom NLU (`90.56%`) & Correction/Retraction Lifecycle (`99.17%`) Stabilization
+
+- Resolved polite `"please"`/`"kindly"` retraction prefixes, `"drop/remove/ignore/cancel/omit"`, guarded `"clear"`, `E_192`/`E_193` neck-spasm separation, `"instead of"` keep-part routing, INT8 dynamic quantization batch-padding drift (`server/semantic_embedder.py` `batch=1` unpadded BGE embeddings), multi-symptom segmentation (`language-context.ts`, `server/local-ml-extractor.ts`), and `SYNONYM_BRIDGES` with zero changes to emergency safety rules, sealed Model A artifacts, ADR, UI, or `main`, alongside one leak-free fusion retrain (`models/medassist_ai/nlu/nlu-fusion.v1.json`, `8.99 MB`, `val` `94.1%`, `Micro-F1 0.97`).
+- Executed a single-shot locked `420`-case unseen prospective benchmark (`models/medassist_ai/evaluation/phase5-prospective-v1/suite.json`, `SHA-256 E8FD4A62...`, `0` normalized overlap vs all prior corpora and training seeds): **multiple-symptom recognition rose `+17.23 pp` to `90.56%` (`163/180`)**, **symptom correction/retraction rose `+22.50 pp` to `99.17%` (`119/120`, only `P5P-LC-013`)**, overall NLU reached `90.98%` (`232/255`, `Micro-F1 0.9702`), with strict `66/69` (`95.65%`) Model A E2E (`420` calls, `0` scripted fallback), `23/23` active TS/MJS suites, `23/23` Python `medassist_ai` tests, `npm run lint`, `npm run build`, worker reliability checks, and live Model A browser verification passing ([targeted evaluation report](docs/evaluation/medassist-phase5-targeted-evaluation.md)). Left `main` untouched and Model B `not_enabled`.
+
 ## 2026-12-31
 
 ### MedAssist Phase 4 — Accuracy Optimization Cycles, Unseen 1,332-Case Benchmark & 69-Journey Model A E2E (`NO-GO` for Clinical / `main` Merge Gates)

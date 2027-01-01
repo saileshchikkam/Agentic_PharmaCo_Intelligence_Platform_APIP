@@ -6,7 +6,7 @@ export type ReportContext = 'current' | 'historical_or_resolved' | 'other_person
 // Treat that narrow orthographic normalization as the same polarity marker while
 // preserving the original source text, offsets and evidence confirmation step.
 export const uncertaintyCue = /\b(?:not\s+(?:really\s+|quite\s+|totally\s+|completely\s+|100%\s+)?(?:sure|certain)|unsure|uncertain|unclear(?:\s+(?:if|whether))?|unknown|maybe|(?<!like\s+i\s+|as\s+if\s+i\s+)might|may (?:have|be)|perhaps|possible|possibly|could (?:it |this )?be|don['’]?t know|do not know|don not know|dont know|do nt know|dunno|no (?:idea|clue)|not a clue|think i(?![^.!?;]{0,40}\b(?:positive\s+(?:home\s+)?pregnancy\s+test|missed\s+cycle)\b)|i think(?![^.!?;]{0,40}\b(?:positive\s+(?:home\s+)?pregnancy\s+test|missed\s+cycle)\b)|not convinced|feels? (?:a bit|kind of|sort of) like|(?:kind|sort) of feels?|wonder(?:ing)? (?:if|whether)|whether this (?:counts|is)|doubt(?:ing)?(?:\s+(?:if|whether|or))?|(?:hard|difficult) to (?:tell|say|determine|confirm|ascertain|verify)(?:\s+with\s+certainty)?|can(?:not|['’]?t) (?:tell|decide|confirm)|my guess)\b/i;
-export const negationCue = /\b(?:no|not(?!\s+(?:(?:really|quite|totally|completely|100%)\s+)?(?:sure|certain|know\s+(?:if|whether))\b)|neither|nor|none|nope|nah|never|nothing|negative(?:\s+for)?|zero(?!\s+(?:air|oxygen|breath(?:ing)?|appetite(?:\s+left)?|hunger(?:\s+left)?|strength(?:\s+left)?|sensation|farts?|poop|gas|flatus|stools?|bowel\s+movements?|scents?|smells?|odors?|olfaction|energy(?:\s+left)?|fresh\s+(?:veggies|vegetables|fruits?|greens)|(?:veggies|vegetables|fruits?)\b)\b)|without|deny|denied|denies|absent|free of|don['’]?t|haven['’]?t|hasn['’]?t|didn['’]?t|doesn['’]?t|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t|dont|havent|hasnt|didnt|doesnt|isnt|arent|wasnt|werent|ledu|ledhu|kaadu|kaadhu)\b|(?<=^|[^\p{L}\p{N}])(?:లేదు|కాదు)(?=$|[^\p{L}\p{N}])/iu;
+export const negationCue = /\b(?:no|not(?!\s+(?:(?:really|quite|totally|completely|100%)\s+)?(?:sure|certain|know\s+(?:if|whether))\b)|neither|nor|none|nope|nah|never|nothing|negative(?:\s+for)?|zero(?!\s+(?:air|oxygen|breath(?:ing)?|appetite(?:\s+left)?|hunger(?:\s+left)?|strength(?:\s+left)?|sensation|farts?|poops?|gas|flatus|stools?|bowel\s+movements?|scents?|smells?|odors?|olfaction|energy(?:\s+left)?|fresh\s+(?:veggies|vegetables|fruits?|greens)|(?:veggies|vegetables|fruits?)\b)\b)|without|deny|denied|denies|denying|absent|free of|don['’]?t|haven['’]?t|hasn['’]?t|didn['’]?t|doesn['’]?t|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t|dont|havent|hasnt|didnt|doesnt|isnt|arent|wasnt|werent|ledu|ledhu|kaadu|kaadhu)\b|(?<=^|[^\p{L}\p{N}])(?:లేదు|కాదు)(?=$|[^\p{L}\p{N}])/iu;
 export const correctionCue = /\b(?:actually|correction|i meant|instead|scratch that|take that back|wait\s+no|wait|my mistake|sorry)\b/i;
 export const doubleNegAffirm = (text: string) => {
   const clean = text.replaceAll('’', "'");
@@ -25,10 +25,10 @@ export const doubleNegAffirm = (text: string) => {
 export const stripMannerWithout = (text: string) =>
   text
     .replace(/\bnot\s+(?:been\s+)?able\s+to\s+(?:pass\s+(?:stools?|gas|wind)|open\s+(?:my\s+)?mouth|control\s+(?:the\s+)?direction\s+of\s+(?:my\s+)?eyes|keep\s+(?:my\s+)?eyes?\s+pointed)\b/gi, ' unable_pred ')
-    .replace(/\b(?:no|zero)\s+(?:stools?|bowel\s+movements?|poop)\s+and\s+(?:zero|no)\s+(?:gas|flatus|wind|farts?)\b/gi, ' unable_pass_stools_gas ')
-    .replace(/\bneither\s+(?:gas|flatus|stools?|bowel\s+movements?)\s+nor\s+(?:intestinal\s+)?(?:gas|flatus|stools?|bowel\s+movements?)\s+(?:have\s+)?passed\b/gi, ' unable_pass_stools_gas ')
+    .replace(/\b(?:no|zero|(?:total|complete)\s+inability\s+to\s+pass|(?:absent|no)\s+passage\s+of)\s+(?:feces|fecal\s+stools?|stools?|bowel\s+movements?|poops?)\s+and\s+(?:(?:zero|no)\s+)?(?:gas|flatus|wind|farts?)\b/gi, ' unable_pass_stools_gas ')
+    .replace(/\bneither\s+(?:fecal\s+)?(?:gas|flatus|stools?|bowel\s+movements?)\s+nor\s+(?:intestinal\s+)?(?:gas|flatus|stools?|bowel\s+movements?)\s+(?:have\s+)?passed\b/gi, ' unable_pass_stools_gas ')
     .replace(/\bneither\s+air\s+nor\s+words\s+(?:came|coming|got|getting|could\s+come)\s+out\b/gi, ' airway_laryngospasm ')
-    .replace(/\bsleep\s+never\s+refreshes\s+me\b/gi, ' unrefreshing sleep ')
+    .replace(/\b(?:sleep(?:ing)?|rest)(?:\s+(?:long|all|enough|full)\s+hours)?\s+(?:never|doesn['’]?t|does\s+not)\s+(?:refreshes?|leaves?)\s+(?:me\s+)?(?:rested|refreshed)?\b/gi, ' unrefreshing sleep ')
     .replace(/\bwithout\s+(?:any\s+)?swallowed\s+object\b/gi, ' ')
     .replace(/\bwithout\s+(?:major\s+)?diet(?:ary)?\s+changes?\b/gi, ' ')
     .replace(/\bwithout\s+(?:gaze|eye)\s+control\b/gi, ' ')
@@ -43,12 +43,12 @@ export const stripMannerWithout = (text: string) =>
     .replace(/\b(?:for\s+|with\s+)?no\s+(?:clear|obvious|apparent|known)\s+(?:reason|cause|explanation|trigger)\b/gi, ' ')
     .replace(/\bnever\s+(?:miss(?:ed|es|ing)?|skipp(?:ed|ing)|omitt(?:ed|ing))\b/gi, ' always ')
     .replace(/\bno\s+(?:any\s+)?(?:barrier\s+)?(?:protection|condoms?|contraception)|\bwithout\s+(?:any\s+)?(?:barrier\s+)?(?:protection|condoms?|contraception)\b/gi, ' unprotected ')
-    .replace(/\b(?:zero|no)\s+(?:interest(?:\s+(?:in|to)\s+(?:eat|eating|food|dinner|lunch|breakfast|meals?))?|desire(?:\s+(?:for|to)\s+(?:eat|eating|food|dinner|lunch|breakfast))?|appetite(?:\s+left)?|hunger(?:\s+left)?|strength(?:\s+left)?|energy(?:\s+left)?|fresh\s+(?:veggies|vegetables|fruits?|greens)|(?:veggies|vegetables|fruits?)|scents?|smells?|odors?|gas|flatus|stools?|poop|farts?)\b/gi, ' ');
+    .replace(/\b(?:zero|no)\s+(?:interest(?:\s+(?:in|to)\s+(?:eat|eating|food|dinner|lunch|breakfast|meals?))?|desire(?:\s+(?:for|to)\s+(?:eat|eating|food|dinner|lunch|breakfast))?|appetite(?:\s+left)?|hunger(?:\s+left)?|strength(?:\s+left)?|energy(?:\s+left)?|fresh\s+(?:veggies|vegetables|fruits?|greens)|(?:veggies|vegetables|fruits?)|scents?|smells?|odors?|gas|flatus|stools?|poops?|farts?)\b/gi, ' ');
 export const hasNegationCue = (text: string) => negationCue.test(stripMannerWithout(text));
 export const negatedResolution = (text:string) => /\b(?:(?:hasn'?t|has not|haven'?t|have not|isn'?t|is not|aren'?t|are not|wasn'?t|was not|weren'?t|were not|didn'?t|did not|can'?t|cannot|hasnt|havent|isnt|arent|wasnt|werent|didnt|cant)\s+(?:still\s+|ever\s+|yet\s+)?|(?:still|just)\s+not\s+(?:yet\s+)?|(?:never|not)\s+(?:completely\s+|truly\s+|really\s+|fully\s+)?)(?:shak(?:e|en)|kick(?:ed)?|get\s+rid\s+of|rid|stopped?(?!\s+(?:passing|producing|urinating|breathing|moving|eating|sleeping)\b)|resolved?|gone(?:\s+away)?|go\s+away|went\s+away|cleared?(?:\s+up)?|over|subsided?|disappeared?|ended?|abated?|improved?|eas(?:e|ed|es|ing)|lessen(?:ed|ing)?|reliev(?:e|ed|ing)|lift(?:ed)?|let\s+up|faded?|vanish(?:ed)?|settled?(?:\s+down)?)\b/i.test(text.replaceAll('’',"'"))
   || /\brefuses?\s+to\s+(?:go\s+away|subside|stop|fade|clear|resolve|ease)\b/i.test(text.replaceAll('’',"'"));
 const resolvedCue = /\b(?:resolved|recovered|cleared up|no longer|stopped(?!\s+(?:passing|producing|urinating|breathing|moving|eating|sleeping)\b)|gone now|(?:is|has) gone|went away|(?:is|are|completely|totally|fully) over|not now|anymore|any more|disappeared|subsided|abated|faded(?!\s+(?:pale|pink|red|yellow|light|color|hue|look|rash)\b)|settled down)\b/i;
-export const reportsResolution = (text:string) => resolvedCue.test(text) && !negatedResolution(text) && !doubleNegAffirm(text) && !/\bresolves?(?:\s+promptly)?\s+(?:once|when)\s+(?:i\s+)?(?:stop|rest)\b/i.test(text);
+export const reportsResolution = (text:string) => resolvedCue.test(text) && !negatedResolution(text) && !doubleNegAffirm(text) && !/\bresolves?(?:\s+promptly)?\s+(?:once|when)\s+(?:i\s+)?(?:stop|rest)\b/i.test(text) && !/(?<!\b(?:lost|loss of|double|blurred)\s+)\b(?:smell|scents?|odors?|taste|appetite|hunger|hearing)\b[^.!?;]{0,20}\b(?:disappeared|vanished)\b/i.test(text);
 const pastCue = /\b(?:used to|last (?:year|month|week|night|winter|summer|spring|autumn|november|december|january|february|march|april|may|june|july|august|september|october)|as a (?:child|teenager|teen|kid)|in (?:childhood|adolescence)|earlier in (?:adolescence|childhood|youth|college|school|life)|in the past|past\s+episodes?|previously|formerly|long ago|once had|history of|past history of|back in (?:19|20)\d\d|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|several|many|a few)\s+(?:years?|months?|weeks?|winters?|summers?|springs?|autumns?|decades?)\s+(?:ago|back|earlier|before)|(?:\byears?|decades?|months?)\s+(?:ago|back|earlier|before)|years?\s+earlier)\b/i;
 const progressionComparisonCue = /\b(?:(?:far|much)?\s*less|more|worse|better|harder|easier)\s+than\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|several|a\s+few)?\s*(?:weeks?|days?|months?)\s+(?:ago|back)\b/i;
 const pastDate = /\b(?:yesterday|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/i;
@@ -62,7 +62,7 @@ function initialClauses(sentence: string) {
   let maskedSentence = sentence.replace(protectedIntraAnd, m => m.replace(/\b(?:and|nor)\b/gi, tok => '_'.repeat(tok.length)).replace(/,/g, '_'));
   maskedSentence = maskedSentence.replace(protectedCommaModifier, m => '_' + m.slice(1));
   const teSplit = '(?:(?<=^|[\\s,;])(?:కానీ|మరియు|kaani|kani|mariyu)(?=$|[\\s,;]))';
-  const conj = '(?<!-)\\b(?:and\\s+also|and|(?<!\\bnothing\\s+)but|however|(?<!\\beven\\s+|\\bas\\s+)though|although|nor|plus|alongside|along\\s+with|coexists?\\s+with|coexisting\\s+with|coexists?|accompan(?:y|ies|ied\\s+by)|together\\s+with|combined\\s+with|as\\s+well\\s+as|in\\s+addition\\s+to|whereas|while(?=\\s+(?:i|my|we|he|she|they)\\b))\\b(?!-)';
+  const conj = '(?<!-)\\b(?:and\\s+also|and|(?<!\\bnothing\\s+)but|however|(?<!\\beven\\s+|\\bas\\s+)though|although|nor|plus|alongside|along\\s+with|paired\\s+with|coexist(?:s|ed)?\\s+with|coexisting\\s+with|coexist(?:s|ed)?|accompan(?:y|ies|ied\\s+by)|(?:concurrently|simultaneously)\\s+with|together\\s+with|combined\\s+with|as\\s+well\\s+as|in\\s+addition\\s+to|whereas|while(?=\\s+(?:i|my|we|he|she|they|the\\s+room|room|everything|[^.!?;]{1,45}\\b(?:remain|is|are|stay)\\w*\\s+(?:absent|gone|missing|denied|not\\s+present))\\b))\\b(?!-)';
   const colonTag = ':(?!\\s*(?:yes|no|present|absent|none|positive|negative|true|false|confirmed|denied|not sure|unknown)\\b)';
   const splitter = new RegExp(`${conj}|${teSplit}|,|;|${colonTag}|—|--|((?:(?!${conj}|${teSplit}|${colonTag})(?:[^,;:\\r\\n—]|:(?=\\s*(?:yes|no|present|absent|none|positive|negative|true|false|confirmed|denied|not sure|unknown)\\b)))+)`, 'giu');
   const rawParts = [...maskedSentence.matchAll(splitter)]
@@ -93,12 +93,16 @@ function initialClauses(sentence: string) {
         && languageConcepts.some(c => c.pattern.test(after));
       const keepNegatedResolution = /\b(?:has|have|had|is|are|am|was|were|do|does|did|can|could|will|would|shall|should|may|might|must|still|yet)\s*$/i.test(before)
         || /^not\s+(?:yet\s+|ever\s+|still\s+)?(?:stopped?|resolved?|gone|go\s+away|cleared?|over|subsided?|disappeared?|ended?|abated?|improved?|eas(?:e|ed|es|ing)|lessen(?:ed|ing)?|reliev(?:e|ed|ing)|lift(?:ed)?|let\s+up|faded?|vanish(?:ed)?|settled?)\b/i.test(after);
-      const keepMannerUnified = /^without\b/i.test(after) && !stripMannerWithout(after).trim();
+      const keepMannerUnified = /^without\b/i.test(after) && (
+        !stripMannerWithout(after).trim() ||
+        doubleNegAffirm(currentText) ||
+        /\b(?:not|never|hardly|by\s+no\s+means|far\s+from(?:\s+being)?|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t)\s*$/i.test(before)
+      );
       if (keepExceptionUnified || keepUncertainComparison || keepNegatedResolution || keepMannerUnified) {
         searchOffset = matchIndex + 1;
         continue;
       }
-      if (before.trim() && languageConcepts.some(c => c.pattern.test(before))) {
+      if (before.trim() && (languageConcepts.some(c => c.pattern.test(before)) || (/^without\b/i.test(after) && (before.trim().split(/\s+/).length >= 2 || /\b(?:wheez(?:e|es|ing)|expectoration|dyspnea|rhinorrhea|diaphoresis|myalgia|edema|vertigo|emesis|vomiting|diarrhea|fever|chills|cough)\b/i.test(before))))) {
         pieces.push({ text: before, index: currentIndex });
         currentIndex += matchIndex;
         currentText = after;
@@ -229,13 +233,26 @@ export function reportClauses(text:string) {
       const sameDayRecent = /\b(?:today|since|for|still|now|just|recently|momentarily|briefly|at\s+midnight|this morning|this afternoon|this evening|tonight|(?<!(?:years?|months?|weeks?|days?)\s+)earlier|(?:\d+|an|a\s+few|several|one|two|three|four|five|six|ten|fifteen|twenty|thirty|forty|fifty)\s+(?:seconds?|minutes?|mins?|hours?|hrs?)\s+ago|(?:once|twice|(?:two|three|four|five|several)\s+times)(?!\s+(?:a|per)\s+(?:year|month|week))|i have|i am)\b/i.test(normalized)
         || ongoingRecencySpan.test(normalized);
       const continuesCurrent = continuing.test(normalized) || ongoingRecencySpan.test(normalized);
+      let trailSameDayContinuation = false;
+      if (!pastCue.test(normalized) && !pastDate.test(normalized) && !resolved && /\bhad\b/.test(normalized)) {
+        for (let np = partIdx + 1; np < rawListParts.length; np++) {
+          const between = sentence[0].slice(rawListParts[np - 1].index + rawListParts[np - 1].text.length, rawListParts[np].index);
+          if (/\b(?:but|however|though|although|whereas|yet)\b/i.test(between)) break;
+          const nt = rawListParts[np].text.trim().toLowerCase().replaceAll('’', "'");
+          if (/^(?:i|my|now|currently|but|however)\b/i.test(nt)) break;
+          if (/\b(?:since\s+(?:breakfast|noon|lunch|dinner|this\s+morning|this\s+afternoon|this\s+evening|midnight|last\s+night)|all\s+(?:morning|afternoon|evening|day)|this\s+(?:morning|afternoon|evening)|today)\b/i.test(nt)) {
+            trailSameDayContinuation = true;
+            break;
+          }
+        }
+      }
       const inheritedHistory = boundary === 'and' && previous?.context === 'historical_or_resolved'
         && !freshSubject && !continuesCurrent && !sameDayRecent;
       const historical=resolved || inheritedHistory || (pastCue.test(normalized) && !continuesCurrent && !progressionComparisonCue.test(normalized))
         || (pastDate.test(normalized) && !continuesCurrent && !hasPerfectOrDidNeg.test(normalized) && !/\brelated\s+to\s+this\s+illness\b/i.test(normalized))
         || /\b(?:coughed|was coughing|vomited|threw up|fainted|passed out|collapsed(?!\s+(?:lung\b|with\s+(?:complete\s+)?blackout\b))|sweated|shivered|ached|swelled|bled)\b/i.test(normalized)&&!sameDayRecent
         || /\b(?:was|were|wasn't|weren't)\b/.test(normalized)&&!continuesCurrent&&!/\b(?:was|were)\s+about\s+to\s+die\b/i.test(normalized)
-        || /\bhad\b/.test(normalized)&&!continuesCurrent && !sameDayRecent && !/\b(?:feeling\s+like\s+(?:i\s+(?:am|was)\s+)?dying|sexual\s+(?:contact|encounters?)|(?:a\s+)?(?:brief|short)\s+(?:suffocating|choking)\s+episode)\b/i.test(normalized) && !hasPerfectOrDidNeg.test(normalized);
+        || /\bhad\b/.test(normalized)&&!continuesCurrent && !trailSameDayContinuation && !sameDayRecent && !/\b(?:feeling\s+like\s+(?:i\s+(?:am|was)\s+)?dying|sexual\s+(?:contact|encounters?)|(?:a\s+)?(?:brief|short)\s+(?:suffocating|choking)\s+episode)\b/i.test(normalized) && !hasPerfectOrDidNeg.test(normalized);
       const uncertain=uncertaintyCue.test(normalized);
       const inheritedUncertainty: boolean = sharedUncertainty && (boundary === 'and' || boundary === ',' || boundary === 'plus') && !uncertain
         && !/^(?:i|my|the fictional person|definitely|certainly)\b|\b(?:clearly|definitely|certainly)\b/i.test(normalized);
@@ -310,7 +327,7 @@ export function reportClauses(text:string) {
     if((previous.context==='current' || (previous.context==='non_asserted' && previous.inheritedUncertainty)) && marker.context==='current' &&
       !/^(?:actually|wait|sorry|my mistake|oops|correction)$/i.test(previous.quote) &&
       !languageConcepts.some(c=>c.pattern.test(marker.quote)) &&
-      /^(?:(?:but|and)\s+)?(?:i(?: am|'m)?\s+)?(?:honestly\s+|really\s+|truly\s+)?(?:not sure|unsure|uncertain|cannot tell|can't tell|hard to (?:tell|say))(?:\s+at all)?$/i.test(marker.quote) &&
+      /^(?:(?:but|and)\s+)?(?:i(?: am|'m)?\s+)?(?:honestly\s+|really\s+|truly\s+)?(?:not sure|unsure|uncertain|cannot tell|can't tell|hard to (?:tell|say))(?:\s+(?:with\s+certainty|for\s+sure|at\s+all))?$/i.test(marker.quote) &&
       (/^[?,\s]*(?:(?:but|and|or)\s*)?$/i.test(text.slice(previous.end,marker.start)) ||
         /\bor\b/i.test(previous.quote)&&/^[;\s]*$/i.test(text.slice(previous.end,marker.start)))){
       for(let k=i-1;k>=0;k--){

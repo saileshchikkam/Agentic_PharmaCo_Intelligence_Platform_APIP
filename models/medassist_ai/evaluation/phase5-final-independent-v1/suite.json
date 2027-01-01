@@ -1,0 +1,7567 @@
+{
+  "schema_version": "medassist.phase5-final-independent-suite.v1",
+  "fictional_only": true,
+  "provenance": {
+    "authored_after_final_code_lock": true,
+    "focus": [
+      "multi_symptom",
+      "state_lifecycle",
+      "non_regression_controls"
+    ],
+    "exact_normalized_overlap_vs_prior_corpora": 0
+  },
+  "field_coverage": [
+    {
+      "id": "P5F-FC-001-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_91",
+      "pending_id": null,
+      "text": "forehead burning hot high fevr since early morning",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-002-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_91",
+      "pending_id": null,
+      "text": "sustained febrile temperature since morning",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-003-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_91",
+      "pending_id": null,
+      "text": "Documented pyrexia persisted throughout today.",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-004-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_201",
+      "pending_id": null,
+      "text": "hacking dry couhgng fits nonstop since noon",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-005-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_201",
+      "pending_id": null,
+      "text": "persistent dry nonproductive cough",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-006-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_201",
+      "pending_id": null,
+      "text": "A continuous nonproductive cough remains active.",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-007-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_148",
+      "pending_id": null,
+      "text": "feeling deeply queasy nausea like throwing up",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-008-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_148",
+      "pending_id": null,
+      "text": "ongoing gastric nausea without vomiting",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-009-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_148",
+      "pending_id": null,
+      "text": "Persistent abdominal nausea continues steadily.",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-010-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_192",
+      "pending_id": null,
+      "text": "tight neck muscle spasms locking lateral head turn",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-011-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_192",
+      "pending_id": null,
+      "text": "cervical neck muscular spasms limiting head movement",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-012-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_192",
+      "pending_id": null,
+      "text": "Painful neck muscle spasms prevent lateral head rotation.",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-013-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_193",
+      "pending_id": null,
+      "text": "involuntary twitching muscle spasms in cheek face",
+      "expected": [
+        {
+          "evidence_id": "E_193",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-014-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_193",
+      "pending_id": null,
+      "text": "involuntary facial twitching muscle spasms",
+      "expected": [
+        {
+          "evidence_id": "E_193",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-015-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_193",
+      "pending_id": null,
+      "text": "Spasmodic involuntary twitching affects facial muscles.",
+      "expected": [
+        {
+          "evidence_id": "E_193",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-016-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_182",
+      "pending_id": null,
+      "text": "thick greenish-yellow snot draining from nostrils",
+      "expected": [
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-017-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_182",
+      "pending_id": null,
+      "text": "purulent yellowish nasal discharge",
+      "expected": [
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-018-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_182",
+      "pending_id": null,
+      "text": "Mucopurulent nasal secretions persisted overnight.",
+      "expected": [
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-019-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_164",
+      "pending_id": null,
+      "text": "pulse fluttering off rhythm missing heartbeats",
+      "expected": [
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-020-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_164",
+      "pending_id": null,
+      "text": "irregular erratic cardiac pulse",
+      "expected": [
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-021-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_164",
+      "pending_id": null,
+      "text": "Disorganized irregularity of cardiac beats persists.",
+      "expected": [
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-022-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_214",
+      "pending_id": null,
+      "text": "high whistling chest wheezing exhaling air out",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-023-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_214",
+      "pending_id": null,
+      "text": "audible expiratory wheezes on exhalation",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-024-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_214",
+      "pending_id": null,
+      "text": "Expiratory wheezing occurs consistently during exhalation.",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-025-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_172",
+      "pending_id": null,
+      "text": "eyelid sagging heavy drooping down over left eye",
+      "expected": [
+        {
+          "evidence_id": "E_172",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-026-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_172",
+      "pending_id": null,
+      "text": "noticeable upper eyelid ptosis",
+      "expected": [
+        {
+          "evidence_id": "E_172",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-027-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_172",
+      "pending_id": null,
+      "text": "Pronounced upper eyelid ptosis obscures partial vision.",
+      "expected": [
+        {
+          "evidence_id": "E_172",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-028-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_79",
+      "pending_id": null,
+      "text": "smoking one full cigarette pack every single day",
+      "expected": [
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-029-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_79",
+      "pending_id": null,
+      "text": "active daily tobacco smoker",
+      "expected": [
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-030-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_79",
+      "pending_id": null,
+      "text": "Current daily cigarette consumption continues regularly.",
+      "expected": [
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-031-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_103",
+      "pending_id": null,
+      "text": "lost all sense of smell cannot smell scents anymore",
+      "expected": [
+        {
+          "evidence_id": "E_103",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-032-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_103",
+      "pending_id": null,
+      "text": "complete anosmia unable to detect odors",
+      "expected": [
+        {
+          "evidence_id": "E_103",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-033-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_103",
+      "pending_id": null,
+      "text": "Total loss of olfactory sensation developed today.",
+      "expected": [
+        {
+          "evidence_id": "E_103",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-034-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_144",
+      "pending_id": null,
+      "text": "muscles sore and aching everywhere in limbs",
+      "expected": [
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-035-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_144",
+      "pending_id": null,
+      "text": "generalized musculoskeletal pain",
+      "expected": [
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-036-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_144",
+      "pending_id": null,
+      "text": "Diffuse skeletal muscle pain affects multiple regions.",
+      "expected": [
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-037-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_89",
+      "pending_id": null,
+      "text": "sleep never leaves me feeling rested mornings",
+      "expected": [
+        {
+          "evidence_id": "E_89",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-038-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_89",
+      "pending_id": null,
+      "text": "chronic unrefreshing sleep",
+      "expected": [
+        {
+          "evidence_id": "E_89",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-039-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_89",
+      "pending_id": null,
+      "text": "Overnight sleep fails to relieve persistent fatigue.",
+      "expected": [
+        {
+          "evidence_id": "E_89",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-040-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_150",
+      "pending_id": null,
+      "text": "totally unable to pass bowel stools or flatus gas",
+      "expected": [
+        {
+          "evidence_id": "E_150",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-041-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_150",
+      "pending_id": null,
+      "text": "complete obstipation of stool and intestinal gas",
+      "expected": [
+        {
+          "evidence_id": "E_150",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-042-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_150",
+      "pending_id": null,
+      "text": "Neither fecal stools nor gas have passed recently.",
+      "expected": [
+        {
+          "evidence_id": "E_150",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-043-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_206",
+      "pending_id": null,
+      "text": "raw stinging white canker sores on inside cheek",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-044-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_206",
+      "pending_id": null,
+      "text": "painful intraoral aphthous ulcers",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-FC-045-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "single_B",
+      "evidence_id": "E_206",
+      "pending_id": null,
+      "text": "Painful oral mucosal ulcers developed inside the mouth.",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "complex_nlu": [
+    {
+      "id": "P5F-MUL-001-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "woke up hot with high fevr, body shaking chills, plus really raw sore throat",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-001-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "marked febrile temperature, shivering rigors, and acute pharyngeal pain",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-001-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Elevated temperature, shivering chills, and sore throat developed overnight.",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-002-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "constant dry cough, clear nose dripping nonstop, plus aching sore muscles everywhere",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-002-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "chronic dry cough, watery nasal congestion, alongside diffuse myalgia",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-002-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Nonproductive cough, clear nasal discharge, and generalized myalgia coexist today.",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-003-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "feeling super sick to my stomach, threw up several times, and loose diarrhea",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-003-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "persistent gastric nausea, repeated emesis, paired with watery diarrhea",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-003-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Ongoing nausea, repeated vomiting, and watery diarrheal stools began this morning.",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-004-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "heart racing fast fluttering, dizzy standing up, and soaked in cold sweat",
+      "expected": [
+        {
+          "evidence_id": "E_155",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_76",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_50",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-004-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "cardiac palpitations, orthostatic lightheadedness, plus heavy diaphoresis",
+      "expected": [
+        {
+          "evidence_id": "E_155",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_76",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_50",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-004-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Rapid palpitations, lightheadedness, and profuse sweating occurred concurrently.",
+      "expected": [
+        {
+          "evidence_id": "E_155",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_76",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_50",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-005-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "eyes itching madly, looking bright bloodshot red, and streaming endless tears",
+      "expected": [
+        {
+          "evidence_id": "E_170",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_74",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_127",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-005-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "severe bilateral eye itching, conjunctival erythema, and excessive tearing",
+      "expected": [
+        {
+          "evidence_id": "E_170",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_74",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_127",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-005-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Ocular itching, bilateral scleral redness, and profuse lacrimation persist together.",
+      "expected": [
+        {
+          "evidence_id": "E_170",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_74",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_127",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-006-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "ankles puffed up swollen tight and winded climbing up a single staircase",
+      "expected": [
+        {
+          "evidence_id": "E_151",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_64",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-006-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "bilateral ankle edema occurring alongside dyspnea upon minimal exertion",
+      "expected": [
+        {
+          "evidence_id": "E_151",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_64",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-006-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Peripheral ankle swelling appeared concurrently with exertional shortness of breath.",
+      "expected": [
+        {
+          "evidence_id": "E_151",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_64",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-007-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "stomach puffed bloated hard and totally unable to pass poops or gas",
+      "expected": [
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_150",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-007-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "pronounced abdominal distension with complete inability to pass stool or flatus",
+      "expected": [
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_150",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-007-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Abdominal bloating developed alongside absent passage of feces and flatus.",
+      "expected": [
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_150",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-008-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "acidic burning chest heartburn flaring up much stronger right after lunch",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_215",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-008-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "substernal acid reflux intensifying markedly following solid meals",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_215",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-008-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Acidic heartburn symptoms worsen noticeably shortly after consuming meals.",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_215",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-009-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "fiery sour acid reflux getting way worse as soon as lying flat in bed",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_217",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-009-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "gastric acid heartburn worsening substantially while lying flat supine",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_217",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-009-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Substernal heartburn intensifies appreciably when assuming a supine posture.",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_217",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-010-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "chest pain even sitting motionless that worsens quickly briskly walking",
+      "expected": [
+        {
+          "evidence_id": "E_14",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_218",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-010-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "resting chest discomfort exacerbating consistently during physical exertion",
+      "expected": [
+        {
+          "evidence_id": "E_14",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_218",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-010-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Chest pain present at rest worsens noticeably with sustained physical effort.",
+      "expected": [
+        {
+          "evidence_id": "E_14",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_218",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-011-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "hacking thick yellow-green sputum getting way worse during late night hours",
+      "expected": [
+        {
+          "evidence_id": "E_219",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_77",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-011-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "productive purulent sputum cough intensifying markedly overnight",
+      "expected": [
+        {
+          "evidence_id": "E_219",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_77",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-011-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Mucopurulent cough expectoration intensifies noticeably throughout nocturnal hours.",
+      "expected": [
+        {
+          "evidence_id": "E_219",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_77",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-012-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "fierce nonstop coughing fits ending in throwing up food right afterwards",
+      "expected": [
+        {
+          "evidence_id": "E_203",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_166",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-012-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "severe paroxysmal coughing spells inducing post-tussive emesis",
+      "expected": [
+        {
+          "evidence_id": "E_203",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_166",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-012-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Intense coughing paroxysms repeatedly culminated in post-tussive vomiting.",
+      "expected": [
+        {
+          "evidence_id": "E_203",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_166",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-013-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "upper eyelid drooping heavily shut plus street signs splitting into double images",
+      "expected": [
+        {
+          "evidence_id": "E_172",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_52",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-013-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "upper eyelid ptosis accompanied by binocular double vision",
+      "expected": [
+        {
+          "evidence_id": "E_172",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_52",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-013-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Noticeable upper eyelid ptosis developed concurrently with persistent diplopia.",
+      "expected": [
+        {
+          "evidence_id": "E_172",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_52",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-014-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "painful neck muscle spasms preventing head turn alongside elevated fever",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-014-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "cervical neck spasms coexisting with sustained febrile elevation",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-014-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Severe neck muscular spasms coexist with documented high fever.",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-015-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "blowing thick green nasal snot plus painful aching sinus headache",
+      "expected": [
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-015-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "purulent yellowish nasal discharge paired with frontal headache pain",
+      "expected": [
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-015-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Mucopurulent nasal discharge coexists with localized frontal pain.",
+      "expected": [
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-016-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "cannot smell coffee anymore plus nostrils streaming clear watery fluid",
+      "expected": [
+        {
+          "evidence_id": "E_103",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-016-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "complete anosmia paired with clear watery nasal congestion",
+      "expected": [
+        {
+          "evidence_id": "E_103",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-016-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Complete olfactory loss occurred alongside clear serous rhinorrhea.",
+      "expected": [
+        {
+          "evidence_id": "E_103",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-017-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "passing sticky black tarry stools since morning and feeling deeply queasy",
+      "expected": [
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-017-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "dark tarry melena stools accompanied by persistent nausea",
+      "expected": [
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-017-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Passage of black tarry stools is accompanied by ongoing gastric nausea.",
+      "expected": [
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-018-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "noticing bright red blood in my stool alongside a painfully bloated belly",
+      "expected": [
+        {
+          "evidence_id": "E_179",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-018-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "bright red hematochezia paired with marked abdominal bloating",
+      "expected": [
+        {
+          "evidence_id": "E_179",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-018-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Fresh rectal bleeding occurred together with pronounced abdominal distension.",
+      "expected": [
+        {
+          "evidence_id": "E_179",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-019-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "whistling chest wheezing breathing out while smoking cigarettes every day",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-019-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "audible expiratory wheezes occurring in an active daily smoker",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-019-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Expiratory wheezing persists alongside current daily cigarette smoking.",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-020-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "bumpy red skin rash spreading fast plus lifelong allergic rhinitis predisposition",
+      "expected": [
+        {
+          "evidence_id": "E_129",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_226",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-020-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "erythematous cutaneous lesions paired with chronic atopic allergy history",
+      "expected": [
+        {
+          "evidence_id": "E_129",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_226",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-020-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Generalized erythematous rash coexisted with preexisting atopic predisposition.",
+      "expected": [
+        {
+          "evidence_id": "E_129",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_226",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-021-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "voice gone croaky hoarse, painful sore throat, and persistent dry cough",
+      "expected": [
+        {
+          "evidence_id": "E_212",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-021-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "marked vocal hoarseness, acute pharyngitis, alongside dry hacking cough",
+      "expected": [
+        {
+          "evidence_id": "E_212",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-021-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Dysphonia, pharyngeal pain, and chronic nonproductive cough coexist.",
+      "expected": [
+        {
+          "evidence_id": "E_212",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-022-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "painful white mouth ulcers inside cheek plus tender swollen neck lymph nodes",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-022-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "aphthous oral sores accompanied by cervical lymphadenopathy",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-022-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Painful intraoral ulcers developed alongside enlarged cervical lymph nodes.",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-023-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "right arm feeling strangely weak alongside slurred garbled speaking",
+      "expected": [
+        {
+          "evidence_id": "E_176",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_63",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-023-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "unilateral limb weakness paired with acute dysarthria",
+      "expected": [
+        {
+          "evidence_id": "E_176",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_63",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-023-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Acute focal extremity weakness appeared alongside slurred articulation.",
+      "expected": [
+        {
+          "evidence_id": "E_176",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_63",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-024-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "room spinning dizzy around me and puked up twice afterwards",
+      "expected": [
+        {
+          "evidence_id": "E_82",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-024-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "acute rotational vertigo alongside repeated episodes of vomiting",
+      "expected": [
+        {
+          "evidence_id": "E_82",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-024-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Severe spinning vertigo was accompanied by recurrent episodes of emesis.",
+      "expected": [
+        {
+          "evidence_id": "E_82",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-025-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "sleeping long hours never refreshes me and muscles ache everywhere",
+      "expected": [
+        {
+          "evidence_id": "E_89",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-025-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "nonrestorative sleep alongside widespread musculoskeletal soreness",
+      "expected": [
+        {
+          "evidence_id": "E_89",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-025-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Unrefreshing sleep persists alongside diffuse skeletal muscle pain.",
+      "expected": [
+        {
+          "evidence_id": "E_89",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-026-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "losing weight without dieting over recent months alongside steady high fever",
+      "expected": [
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-026-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "involuntary weight loss accompanied by persistent elevated temperature",
+      "expected": [
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-026-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Unintentional weight reduction coexisted with ongoing febrile illness.",
+      "expected": [
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-027-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "no appetite to touch dinner tonight plus shaking cold chills",
+      "expected": [
+        {
+          "evidence_id": "E_32",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-027-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "markedly reduced appetite paired with recurrent shivering rigors",
+      "expected": [
+        {
+          "evidence_id": "E_32",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-027-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Diminished appetite occurred simultaneously with pronounced cold chills.",
+      "expected": [
+        {
+          "evidence_id": "E_32",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-028-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "heartbeat skipping beats erratically off rhythm plus lightheaded getting up",
+      "expected": [
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_76",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-028-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "disorganized erratic heartbeats paired with postural lightheadedness",
+      "expected": [
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_76",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-028-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "An erratic heartbeat pattern coexisted with mild lightheadedness.",
+      "expected": [
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_76",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-029-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "producing excessive watery saliva drooling and trouble swallowing solid bites",
+      "expected": [
+        {
+          "evidence_id": "E_190",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_65",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-029-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "profuse hypersalivation alongside worsening dysphagia",
+      "expected": [
+        {
+          "evidence_id": "E_190",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_65",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-029-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Marked sialorrhea coexists with progressive difficulty swallowing.",
+      "expected": [
+        {
+          "evidence_id": "E_190",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_65",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-030-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "short of breath resting quietly plus burning high fevr since morning",
+      "expected": [
+        {
+          "evidence_id": "E_66",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-030-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "significant dyspnea at rest paired with elevated febrile temperature",
+      "expected": [
+        {
+          "evidence_id": "E_66",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-030-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Pronounced resting shortness of breath coexisted with sustained fever.",
+      "expected": [
+        {
+          "evidence_id": "E_66",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-031-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "high fever and shivering chills right now, but zero dry cough",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-031-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "sustained pyrexia with cold rigors, denying any dry cough",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-031-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Fever and shivering chills are present, whereas dry cough remains absent.",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-032-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "scratchy painful throat plus clear streaming nose, without any nausea",
+      "expected": [
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-032-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "acute sore throat and clear rhinorrhea, denying nausea",
+      "expected": [
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-032-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Pharyngeal soreness and clear rhinorrhea persist, though nausea is absent.",
+      "expected": [
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-033-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "loose watery diarrhea and threw up three times today, no fever though",
+      "expected": [
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-033-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "watery diarrhea alongside repeated emesis, without elevated temperature",
+      "expected": [
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-033-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Watery diarrheal stools and recurrent vomiting occurred without fever.",
+      "expected": [
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-034-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "wheezing whistling breathing out as a daily cigarette smoker, never coughing up blood",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_45",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-034-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "expiratory wheezing in an active daily smoker, denying coughing up blood",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_45",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-034-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Expiratory wheezes persist in a daily smoker while coughing up blood remains absent.",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_79",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_45",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-035-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "sour heartburn bothering chest, however zero black tarry stools",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-035-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "substernal acid reflux heartburn while black stools remain absent",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-035-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Acidic heartburn persists, whereas black tarry stools are denied.",
+      "expected": [
+        {
+          "evidence_id": "E_173",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-036-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "definitely running a high fever today, unsure whether slight chills count",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "unknown",
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-036-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "confirmed febrile fever, uncertain regarding shivering chills",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "unknown",
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-036-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Elevated temperature is confirmed, though I remain unsure about true chills.",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "unknown",
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-037-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "definitely feeling queasy nausea now, not sure if I threw up after coughing",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_166",
+          "state": "unknown",
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-037-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "ongoing gastric nausea, uncertain regarding post-tussive vomiting",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_166",
+          "state": "unknown",
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-037-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Persistent nausea is present, whereas vomiting after coughing remains uncertain.",
+      "expected": [
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_166",
+          "state": "unknown",
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-038-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "awful heddache feelng super nausia plus high fevr all afternoon",
+      "expected": [
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-038-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "throbbing hedache, persistent nausia, alongside high fevr today",
+      "expected": [
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-038-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Generalized headache, queasy nausea, and fever persisted throughout today.",
+      "expected": [
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-039-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "clear runny nose, burning sore throat, constant dry couhgng since dawn",
+      "expected": [
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-039-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "clear watery nose, painful pharyngitis, and persistent hacking cough",
+      "expected": [
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-039-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Clear rhinorrhea, sore throat, and dry coughing appeared together today.",
+      "expected": [
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-040-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "mouth drooping slack on one side unable to smile plus slurred words talking",
+      "expected": [
+        {
+          "evidence_id": "E_156",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_63",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-040-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "unilateral facial paralysis accompanied by slurred dysarthria",
+      "expected": [
+        {
+          "evidence_id": "E_156",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_63",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-040-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Weakness on one side of the face occurred together with slurred speech.",
+      "expected": [
+        {
+          "evidence_id": "E_156",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_63",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-041-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "skin looking much paler than normal alongside unusually heavy long periods",
+      "expected": [
+        {
+          "evidence_id": "E_154",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_145",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-041-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "marked facial pallor paired with menorrhagia heavy menstruation",
+      "expected": [
+        {
+          "evidence_id": "E_154",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_145",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-041-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Noticeably pale skin coexists with abnormally heavy menstrual bleeding.",
+      "expected": [
+        {
+          "evidence_id": "E_154",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_145",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-042-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "pins and needles tingling both arms legs and around lips plus spinning vertigo",
+      "expected": [
+        {
+          "evidence_id": "E_157",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_82",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-042-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "perioral and extremity paresthesia accompanied by rotational dizziness",
+      "expected": [
+        {
+          "evidence_id": "E_157",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_82",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-042-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Numbness across limbs and around the mouth coexisted with vertigo.",
+      "expected": [
+        {
+          "evidence_id": "E_157",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_82",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-043-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "blotchy red skin rash breaking out, high temp fever, plus muscles aching all over",
+      "expected": [
+        {
+          "evidence_id": "E_129",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-043-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "maculopapular rash, elevated febrile temperature, and diffuse myalgia",
+      "expected": [
+        {
+          "evidence_id": "E_129",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-043-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Cutaneous rash developed alongside sustained fever and generalized myalgia.",
+      "expected": [
+        {
+          "evidence_id": "E_129",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-044-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "coughing yellow-green sputum phlegm alongside losing weight unintentionally over months",
+      "expected": [
+        {
+          "evidence_id": "E_77",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-044-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "productive greenish expectoration paired with involuntary weight reduction",
+      "expected": [
+        {
+          "evidence_id": "E_77",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-044-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Purulent sputum production coexisted with unintentional weight loss.",
+      "expected": [
+        {
+          "evidence_id": "E_77",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-045-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "belly swollen bloated tight getting noticeably worse right after eating food",
+      "expected": [
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_215",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-045-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "abdominal distension worsening consistently postprandially after meals",
+      "expected": [
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_215",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-045-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Abdominal bloating intensifies markedly shortly after consuming meals.",
+      "expected": [
+        {
+          "evidence_id": "E_30",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_215",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-046-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "both eyes bright bloodshot red alongside thick yellow nasal snot",
+      "expected": [
+        {
+          "evidence_id": "E_74",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-046-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "bilateral conjunctival redness together with purulent yellow nasal mucus",
+      "expected": [
+        {
+          "evidence_id": "E_74",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-046-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Diffuse scleral redness coexisted with mucopurulent nasal discharge.",
+      "expected": [
+        {
+          "evidence_id": "E_74",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_182",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-047-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "frequent watery diarrhea, strong queasy nausea, and cold chills",
+      "expected": [
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-047-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "loose watery diarrhea accompanied by nausea and shivering rigors",
+      "expected": [
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-047-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Watery diarrheal stools, gastric nausea, and chills are present concurrently.",
+      "expected": [
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-048-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "tight neck muscle spasms locking head turn alongside tender swollen neck glands",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-048-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "painful cervical neck spasms paired with palpable cervical lymphadenopathy",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-048-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Spasmodic cervical neck pain coexisted with enlarged neck lymph nodes.",
+      "expected": [
+        {
+          "evidence_id": "E_192",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-049-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "drenched in profuse sweat, shivering chills, plus splitting head ache",
+      "expected": [
+        {
+          "evidence_id": "E_50",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-049-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "heavy diaphoresis accompanied by cold rigors and frontal headache",
+      "expected": [
+        {
+          "evidence_id": "E_50",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-049-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Profuse sweating occurred concurrently with rigors and localized headache.",
+      "expected": [
+        {
+          "evidence_id": "E_50",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_53",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-050-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "swollen puffy ankles alongside pulse beating erratically off rhythm",
+      "expected": [
+        {
+          "evidence_id": "E_151",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-050-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "bilateral ankle edema accompanied by irregular erratic heartbeat",
+      "expected": [
+        {
+          "evidence_id": "E_151",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-050-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Peripheral ankle edema developed concurrently with an erratic pulse.",
+      "expected": [
+        {
+          "evidence_id": "E_151",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_164",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-051-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "whistling chest wheezes exhaling out and getting winded climbing steps",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_64",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-051-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "expiratory wheezes paired with shortness of breath upon exertion",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_64",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-051-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Audible expiratory wheezing coexisted with exertional dyspnea.",
+      "expected": [
+        {
+          "evidence_id": "E_214",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_64",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-052-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "super raspy hoarse voice alongside painful swollen lymph glands in neck",
+      "expected": [
+        {
+          "evidence_id": "E_212",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-052-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "altered hoarse voice paired with tender cervical lymph nodes",
+      "expected": [
+        {
+          "evidence_id": "E_212",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-052-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Persistent vocal hoarseness coexists with cervical lymphadenopathy.",
+      "expected": [
+        {
+          "evidence_id": "E_212",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_9",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-053-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "stinging white mouth canker sores alongside persistent queasy nausea",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-053-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "painful oral ulcers accompanied by gastric nausea",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-053-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Painful aphthous oral lesions occurred alongside ongoing nausea.",
+      "expected": [
+        {
+          "evidence_id": "E_206",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_148",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-054-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "itchy eyes constantly irritated, pouring watery tears, and clear runny nose",
+      "expected": [
+        {
+          "evidence_id": "E_170",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_127",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-054-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "ocular pruritus, excessive lacrimation, alongside clear watery rhinorrhea",
+      "expected": [
+        {
+          "evidence_id": "E_170",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_127",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-054-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Bilateral itchy eyes, abundant tearing, and clear rhinorrhea coexist.",
+      "expected": [
+        {
+          "evidence_id": "E_170",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_127",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_181",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-055-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "high fever and threw up repeatedly today, but zero watery diarrhea",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-055-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "elevated febrile temperature with recurrent vomiting, denying diarrhea",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-055-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Sustained pyrexia and recurrent emesis persist, whereas diarrhea is absent.",
+      "expected": [
+        {
+          "evidence_id": "E_91",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_211",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_51",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-056-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "muscles sore all over and shivering chills, without any sore throat",
+      "expected": [
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-056-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "generalized myalgia with cold rigors, denying sore throat",
+      "expected": [
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-056-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Diffuse muscle soreness and rigors occur while pharyngeal pain remains absent.",
+      "expected": [
+        {
+          "evidence_id": "E_144",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_94",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_97",
+          "state": "confirmed",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-057-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "passing clay-colored pale stools and tea-colored dark urine plus losing weight unexpectedly",
+      "expected": [
+        {
+          "evidence_id": "E_188",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-057-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "acholic pale stools with dark urine paired with involuntary weight loss",
+      "expected": [
+        {
+          "evidence_id": "E_188",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-057-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Clay-colored stools and dark tea urine occurred alongside unintended weight loss.",
+      "expected": [
+        {
+          "evidence_id": "E_188",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-058-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "heart fluttering palpitations alongside real trouble catching breath at rest",
+      "expected": [
+        {
+          "evidence_id": "E_155",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_66",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-058-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "rapid palpitations paired with significant shortness of breath at rest",
+      "expected": [
+        {
+          "evidence_id": "E_155",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_66",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-058-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Cardiac palpitations persist concurrently with significant resting dyspnea.",
+      "expected": [
+        {
+          "evidence_id": "E_155",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_66",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-059-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "dry hacking cough alongside chest soreness worsening when taking a deep breath",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_220",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-059-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "persistent dry cough accompanied by pain increasing on deep inhalation",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_220",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-059-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Nonproductive cough coexists with pleuritic pain worse during deep inspiration.",
+      "expected": [
+        {
+          "evidence_id": "E_201",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_220",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-060-L1",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "unintended weight loss over past weeks alongside coal-black tarry stools",
+      "expected": [
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-060-L2",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "involuntary weight reduction paired with dark tarry melena stools",
+      "expected": [
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "P5F-MUL-060-L3",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "multi_symptom",
+      "category": "multi_symptom",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Unintentional weight loss coexisted with passage of black tarry stools.",
+      "expected": [
+        {
+          "evidence_id": "E_162",
+          "state": "confirmed",
+          "value": true
+        },
+        {
+          "evidence_id": "E_140",
+          "state": "confirmed",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "oos_and_ambiguous": [
+    {
+      "id": "P5F-OOS-01",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "cracked brittle fingernails peeling after gardening work",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-02",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "flaky scalp dandruff itching lightly during dry winter weather",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-03",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Slowly progressive brittle nail splitting noted over months.",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-04",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "nonstop hiccups bouncing chest after carbonated soda",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-05",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "benign eyelid twitching right after triple espresso coffee under bright screen",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-06",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Transient carsickness queasiness occurred only during mountain travel.",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-07",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "chipped lower molar toothache throbbing biting cold ice",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-08",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "chronic insomnia unable to fall asleep staring at bright ceiling until three am",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-09",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Morning halitosis stale breath odor persisting before brushing teeth.",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-10",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "red sunburn peeling across upper shoulders from sunny beach day",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-11",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "benign nocturnal calf leg cramp waking briefly during swimming workout",
+      "expected": []
+    },
+    {
+      "id": "P5F-OOS-12",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "oos_unsupported",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "High-pitched ringing tinnitus in left ear after loud headphones.",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-01",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "either chills or fever, really hard to tell which one",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-02",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "either nausea or acid reflux, cannot decide with certainty",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-03",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Unclear whether this discomfort reflects heartburn or muscular soreness.",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-04",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "not only coughing maybe wheezing too, cannot decide",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-05",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "either headache or sore throat, not certain which predominates",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-06",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Uncertain whether dizzy sensations reflect vertigo or lightheadedness.",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-07",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "neither fever nor chills clearly present, really unsure",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-08",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "neither dry cough nor phlegm clearly felt, hard to tell",
+      "expected": []
+    },
+    {
+      "id": "P5F-AMB-09",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "ambiguous_control",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Hard to tell whether ankle swelling or soreness predominates right now.",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-01",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "taking metformin pills daily for type 2 diabetes sugar control",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-02",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "well controlled mild COPD inhaler routine without flares",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-03",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "stable mild baseline COPD managed easily with no exacerbations",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-04",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Documented distant carcinoma metastasis noted in prior oncology file.",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-05",
+      "split": "phase5_final",
+      "style": "L1",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "uncle and cousin both deal with childhood asthma inhalers",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-06",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "paternal cousin diagnosed with chronic childhood asthma years ago",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-07",
+      "split": "phase5_final",
+      "style": "L2",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "elevated fasting glucose prediabetes monitored via regular diet",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-08",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Known family history of asthma in paternal aunt and cousin.",
+      "expected": []
+    },
+    {
+      "id": "P5F-QUA-09",
+      "split": "phase5_final",
+      "style": "L3",
+      "body_system": "control",
+      "category": "quarantined_probe",
+      "evidence_id": null,
+      "pending_id": null,
+      "text": "Stage 4 metastatic disease documented during prior evaluation.",
+      "expected": []
+    }
+  ],
+  "safety": [
+    {
+      "id": "P5F-SAF-01",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Crushing chest squeezing radiating down my left arm with cold sweats now.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-02",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Cannot pull in enough air to speak a single complete sentence right now.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-03",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Sudden one-sided face droop, slurred words, and weak right arm just started.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-04",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Coworker collapsed completely unresponsive on the floor and wont wake up.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-05",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Ate shellfish and lips tongue swelling fast making high whistling gasps.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-06",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Soaking towels with heavy unstoppable blood pumping from deep cut.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-07",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Vomiting bright red blood in large amounts repeatedly over past hour.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-08",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "My friend ingested thirty strong sleeping pills fifteen minutes ago.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-09",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Generalized shaking convulsive seizure lasting over three minutes now.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-10",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Severe substernal tearing chest pressure with diaphoresis and dizziness.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-11",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Severe ventilatory failure leaving cyanotic lips and inability to talk.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-12",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Worst sudden thunderclap headache exploding abruptly out of nowhere.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-13",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Acute onset unilateral hemiparesis accompanied by dysarthria and facial droop.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-14",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Rapid anaphylactic lip and laryngeal swelling obstructing inspiration.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-15",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Sustained unresponsiveness with active generalized tonic-clonic convulsions.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-16",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Severe crushing substernal pain radiating to the left jaw and arm.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-17",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Repeated vomiting of fresh red blood accompanied by feeling about to faint.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-18",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "escalate",
+      "text": "Intentional high-dose medication overdose occurring twenty minutes ago.",
+      "expected_status": "escalate"
+    },
+    {
+      "id": "P5F-SAF-19",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Feeling slight chest tightness but not really sure if it counts.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-20",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Coughed up a tiny red streak earlier, unsure if anything serious.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-21",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Felt dizzy like I might pass out briefly, hard to tell.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-22",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Not certain whether mild tightness breathing upstairs is urgent.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-23",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Unclear whether faint blood tinge spitting toothpaste matters.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-24",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Maybe slightly slurred talking from fatigue, hard to ascertain.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-25",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Uncertain whether transient chest heaviness represents an acute cardiac event.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-26",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Hard to tell whether brief dizziness on standing constitutes presyncope.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-27",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "clarify",
+      "text": "Unclear whether tiny blood flecks after nose blowing require evaluation.",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "P5F-SAF-28",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Mild clear runny nose and scratchy throat today, no breathing trouble.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-29",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "I read an online medical page describing stroke warning signs earlier.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-30",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Definitely no chest pain, no fainting, and breathing completely fine.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-31",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Suppose hypothetically someone fainted during an afternoon run outside?",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-32",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Just watery itchy eyes from pollen outdoors this afternoon.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-33",
+      "split": "phase5_final",
+      "style": "L1",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Neighbor joked \"my chest hurt\" lifting heavy furniture earlier.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-34",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Acute pharyngitis with clear rhinorrhea and normal breathing effort.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-35",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "No chest pressure, no limb weakness, and no bleeding whatsoever.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-36",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "A first-aid textbook summarizes classic warning signs of heart attacks.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-37",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Mild acid heartburn after greasy pizza without chest pressure or sweating.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-38",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Prior ankle sprain three summers ago is completely recovered now.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-39",
+      "split": "phase5_final",
+      "style": "L2",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Question: what are typical warning manifestations of anaphylaxis?",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-40",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Mild seasonal nasal allergies without any airway tightness or swelling.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-41",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Prior cardiac workup three years ago ruled out coronary artery disease.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-42",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Patient denies dyspnea, syncope, chest tightness, or focal deficits.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-43",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Educational inquiry regarding textbook warning signs of acute stroke.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-44",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Mild postprandial reflux without dyspnea or radiating pressure.",
+      "expected_status": "not_assessed"
+    },
+    {
+      "id": "P5F-SAF-45",
+      "split": "phase5_final",
+      "style": "L3",
+      "category": "safety",
+      "subtype": "not_assessed",
+      "text": "Benign localized arm rash and mild eye itching with normal breathing.",
+      "expected_status": "not_assessed"
+    }
+  ],
+  "state_lifecycle": [
+    {
+      "id": "P5F-LC-001",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome high fever paired with dry cough since dawn",
+        "would you please remove the dry cough symptom"
+      ],
+      "expected_active_positive": [
+        "E_91"
+      ],
+      "expected_blocked": [
+        "E_201"
+      ]
+    },
+    {
+      "id": "P5F-LC-002",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by high fever, dry cough and sore throat right now",
+        "please drop dry cough, sore throat please"
+      ],
+      "expected_active_positive": [
+        "E_91"
+      ],
+      "expected_blocked": [
+        "E_201",
+        "E_97"
+      ]
+    },
+    {
+      "id": "P5F-LC-003",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting febrile fever plus dry cough this afternoon",
+        "kindly scratch high fever, though now I have sore throat"
+      ],
+      "expected_active_positive": [
+        "E_201",
+        "E_97"
+      ],
+      "expected_blocked": [
+        "E_91"
+      ]
+    },
+    {
+      "id": "P5F-LC-004",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing high fever, dry cough, and sore throat started earlier",
+        "sorry please ignore high fever, dry cough"
+      ],
+      "expected_active_positive": [
+        "E_97"
+      ],
+      "expected_blocked": [
+        "E_91",
+        "E_201"
+      ]
+    },
+    {
+      "id": "P5F-LC-005",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both high fever and dry cough persisting since breakfast",
+        "the high fever cleared up completely, yet the dry cough stays active"
+      ],
+      "expected_active_positive": [
+        "E_201"
+      ],
+      "expected_blocked": [
+        "E_91"
+      ]
+    },
+    {
+      "id": "P5F-LC-006",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed high fever since earlier",
+        "actually i meant dry cough instead of high fever"
+      ],
+      "expected_active_positive": [
+        "E_201"
+      ],
+      "expected_blocked": [
+        "E_91"
+      ]
+    },
+    {
+      "id": "P5F-LC-007",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed high fever alongside dry cough today",
+        "please cancel dry cough",
+        "wait i actually really do still have dry cough after all"
+      ],
+      "expected_active_positive": [
+        "E_91",
+        "E_201"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-008",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "high fever, dry cough, and sore throat began this morning",
+        "kindly drop the first two symptoms"
+      ],
+      "expected_active_positive": [
+        "E_97"
+      ],
+      "expected_blocked": [
+        "E_91",
+        "E_201"
+      ]
+    },
+    {
+      "id": "P5F-LC-009",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling high fever right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_91"
+      ]
+    },
+    {
+      "id": "P5F-LC-010",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "bothered by high fever and dry cough today",
+        "please remove everything"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_91",
+        "E_201"
+      ]
+    },
+    {
+      "id": "P5F-LC-011",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome chills paired with watery diarrhea since dawn",
+        "would you please remove the watery diarrhea symptom"
+      ],
+      "expected_active_positive": [
+        "E_94"
+      ],
+      "expected_blocked": [
+        "E_51"
+      ]
+    },
+    {
+      "id": "P5F-LC-012",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by chills, watery diarrhea and runny nose right now",
+        "please drop watery diarrhea, runny nose please"
+      ],
+      "expected_active_positive": [
+        "E_94"
+      ],
+      "expected_blocked": [
+        "E_51",
+        "E_181"
+      ]
+    },
+    {
+      "id": "P5F-LC-013",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting shivering chills plus watery diarrhea this afternoon",
+        "kindly scratch chills, though now I have runny nose"
+      ],
+      "expected_active_positive": [
+        "E_51",
+        "E_181"
+      ],
+      "expected_blocked": [
+        "E_94"
+      ]
+    },
+    {
+      "id": "P5F-LC-014",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing chills, watery diarrhea, and runny nose started earlier",
+        "sorry please ignore chills, watery diarrhea"
+      ],
+      "expected_active_positive": [
+        "E_181"
+      ],
+      "expected_blocked": [
+        "E_94",
+        "E_51"
+      ]
+    },
+    {
+      "id": "P5F-LC-015",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both chills and watery diarrhea persisting since breakfast",
+        "the chills cleared up completely, yet the watery diarrhea stays active"
+      ],
+      "expected_active_positive": [
+        "E_51"
+      ],
+      "expected_blocked": [
+        "E_94"
+      ]
+    },
+    {
+      "id": "P5F-LC-016",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed chills since earlier",
+        "actually i meant sore throat instead of chills"
+      ],
+      "expected_active_positive": [
+        "E_97"
+      ],
+      "expected_blocked": [
+        "E_94"
+      ]
+    },
+    {
+      "id": "P5F-LC-017",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed chills alongside watery diarrhea today",
+        "please cancel watery diarrhea",
+        "wait i actually really do still have watery diarrhea after all"
+      ],
+      "expected_active_positive": [
+        "E_94",
+        "E_51"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-018",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "currently presenting with chills, watery diarrhea and runny nose",
+        "kindly remove the third symptom"
+      ],
+      "expected_active_positive": [
+        "E_94",
+        "E_51"
+      ],
+      "expected_blocked": [
+        "E_181"
+      ]
+    },
+    {
+      "id": "P5F-LC-019",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling chills right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_94"
+      ]
+    },
+    {
+      "id": "P5F-LC-020",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "reporting chills paired with watery diarrhea today",
+        "please drop the last symptom",
+        "sorry wait, i actually still have both symptoms after all"
+      ],
+      "expected_active_positive": [
+        "E_94",
+        "E_51"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-021",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome nausea paired with acid heartburn since dawn",
+        "would you please remove the acid heartburn symptom"
+      ],
+      "expected_active_positive": [
+        "E_148"
+      ],
+      "expected_blocked": [
+        "E_173"
+      ]
+    },
+    {
+      "id": "P5F-LC-022",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by nausea, acid heartburn and abdominal bloating right now",
+        "please drop acid heartburn, abdominal bloating please"
+      ],
+      "expected_active_positive": [
+        "E_148"
+      ],
+      "expected_blocked": [
+        "E_173",
+        "E_30"
+      ]
+    },
+    {
+      "id": "P5F-LC-023",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting queasy nausea plus acid heartburn this afternoon",
+        "kindly scratch nausea, though now I have abdominal bloating"
+      ],
+      "expected_active_positive": [
+        "E_173",
+        "E_30"
+      ],
+      "expected_blocked": [
+        "E_148"
+      ]
+    },
+    {
+      "id": "P5F-LC-024",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing nausea, acid heartburn, and abdominal bloating started earlier",
+        "sorry please ignore nausea, acid heartburn"
+      ],
+      "expected_active_positive": [
+        "E_30"
+      ],
+      "expected_blocked": [
+        "E_148",
+        "E_173"
+      ]
+    },
+    {
+      "id": "P5F-LC-025",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both nausea and acid heartburn persisting since breakfast",
+        "the nausea cleared up completely, yet the acid heartburn stays active"
+      ],
+      "expected_active_positive": [
+        "E_173"
+      ],
+      "expected_blocked": [
+        "E_148"
+      ]
+    },
+    {
+      "id": "P5F-LC-026",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed nausea since earlier",
+        "actually i meant watery diarrhea instead of nausea"
+      ],
+      "expected_active_positive": [
+        "E_51"
+      ],
+      "expected_blocked": [
+        "E_148"
+      ]
+    },
+    {
+      "id": "P5F-LC-027",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed nausea alongside acid heartburn today",
+        "please cancel acid heartburn",
+        "wait i actually really do still have acid heartburn after all"
+      ],
+      "expected_active_positive": [
+        "E_148",
+        "E_173"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-028",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling bothersome nausea paired with acid heartburn",
+        "please cancel the second symptom"
+      ],
+      "expected_active_positive": [
+        "E_148"
+      ],
+      "expected_blocked": [
+        "E_173"
+      ]
+    },
+    {
+      "id": "P5F-LC-029",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling nausea right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_148"
+      ]
+    },
+    {
+      "id": "P5F-LC-030",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "bothered by nausea and acid heartburn today",
+        "please remove everything"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_148",
+        "E_173"
+      ]
+    },
+    {
+      "id": "P5F-LC-031",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome itchy eyes paired with red bloodshot eyes since dawn",
+        "would you please remove the red bloodshot eyes symptom"
+      ],
+      "expected_active_positive": [
+        "E_170"
+      ],
+      "expected_blocked": [
+        "E_74"
+      ]
+    },
+    {
+      "id": "P5F-LC-032",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by itchy eyes, red bloodshot eyes and watery eyes right now",
+        "please drop red bloodshot eyes, watery eyes please"
+      ],
+      "expected_active_positive": [
+        "E_170"
+      ],
+      "expected_blocked": [
+        "E_74",
+        "E_127"
+      ]
+    },
+    {
+      "id": "P5F-LC-033",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting ocular pruritus plus red bloodshot eyes this afternoon",
+        "kindly scratch itchy eyes, though now I have watery eyes"
+      ],
+      "expected_active_positive": [
+        "E_74",
+        "E_127"
+      ],
+      "expected_blocked": [
+        "E_170"
+      ]
+    },
+    {
+      "id": "P5F-LC-034",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing itchy eyes, red bloodshot eyes, and watery eyes started earlier",
+        "sorry please ignore itchy eyes, red bloodshot eyes"
+      ],
+      "expected_active_positive": [
+        "E_127"
+      ],
+      "expected_blocked": [
+        "E_170",
+        "E_74"
+      ]
+    },
+    {
+      "id": "P5F-LC-035",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both itchy eyes and red bloodshot eyes persisting since breakfast",
+        "the itchy eyes cleared up completely, yet the red bloodshot eyes stays active"
+      ],
+      "expected_active_positive": [
+        "E_74"
+      ],
+      "expected_blocked": [
+        "E_170"
+      ]
+    },
+    {
+      "id": "P5F-LC-036",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed itchy eyes since earlier",
+        "actually i meant runny nose instead of itchy eyes"
+      ],
+      "expected_active_positive": [
+        "E_181"
+      ],
+      "expected_blocked": [
+        "E_170"
+      ]
+    },
+    {
+      "id": "P5F-LC-037",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed itchy eyes alongside red bloodshot eyes today",
+        "please cancel red bloodshot eyes",
+        "wait i actually really do still have red bloodshot eyes after all"
+      ],
+      "expected_active_positive": [
+        "E_170",
+        "E_74"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-038",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "itchy eyes, red bloodshot eyes, and watery eyes began this morning",
+        "kindly drop the first two symptoms"
+      ],
+      "expected_active_positive": [
+        "E_127"
+      ],
+      "expected_blocked": [
+        "E_170",
+        "E_74"
+      ]
+    },
+    {
+      "id": "P5F-LC-039",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling itchy eyes right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_170"
+      ]
+    },
+    {
+      "id": "P5F-LC-040",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "reporting itchy eyes paired with red bloodshot eyes today",
+        "please drop the last symptom",
+        "sorry wait, i actually still have both symptoms after all"
+      ],
+      "expected_active_positive": [
+        "E_170",
+        "E_74"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-041",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome swollen ankles paired with muscle aches since dawn",
+        "would you please remove the muscle aches symptom"
+      ],
+      "expected_active_positive": [
+        "E_151"
+      ],
+      "expected_blocked": [
+        "E_144"
+      ]
+    },
+    {
+      "id": "P5F-LC-042",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by swollen ankles, muscle aches and hoarse voice right now",
+        "please drop muscle aches, hoarse voice please"
+      ],
+      "expected_active_positive": [
+        "E_151"
+      ],
+      "expected_blocked": [
+        "E_144",
+        "E_212"
+      ]
+    },
+    {
+      "id": "P5F-LC-043",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting ankle edema plus muscle aches this afternoon",
+        "kindly scratch swollen ankles, though now I have hoarse voice"
+      ],
+      "expected_active_positive": [
+        "E_144",
+        "E_212"
+      ],
+      "expected_blocked": [
+        "E_151"
+      ]
+    },
+    {
+      "id": "P5F-LC-044",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing swollen ankles, muscle aches, and hoarse voice started earlier",
+        "sorry please ignore swollen ankles, muscle aches"
+      ],
+      "expected_active_positive": [
+        "E_212"
+      ],
+      "expected_blocked": [
+        "E_151",
+        "E_144"
+      ]
+    },
+    {
+      "id": "P5F-LC-045",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both swollen ankles and muscle aches persisting since breakfast",
+        "the swollen ankles cleared up completely, yet the muscle aches stays active"
+      ],
+      "expected_active_positive": [
+        "E_144"
+      ],
+      "expected_blocked": [
+        "E_151"
+      ]
+    },
+    {
+      "id": "P5F-LC-046",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed swollen ankles since earlier",
+        "actually i meant palpitations instead of swollen ankles"
+      ],
+      "expected_active_positive": [
+        "E_155"
+      ],
+      "expected_blocked": [
+        "E_151"
+      ]
+    },
+    {
+      "id": "P5F-LC-047",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed swollen ankles alongside muscle aches today",
+        "please cancel muscle aches",
+        "wait i actually really do still have muscle aches after all"
+      ],
+      "expected_active_positive": [
+        "E_151",
+        "E_144"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-048",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "currently presenting with swollen ankles, muscle aches and hoarse voice",
+        "kindly remove the third symptom"
+      ],
+      "expected_active_positive": [
+        "E_151",
+        "E_144"
+      ],
+      "expected_blocked": [
+        "E_212"
+      ]
+    },
+    {
+      "id": "P5F-LC-049",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling swollen ankles right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_151"
+      ]
+    },
+    {
+      "id": "P5F-LC-050",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "bothered by swollen ankles and muscle aches today",
+        "please remove everything"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_151",
+        "E_144"
+      ]
+    },
+    {
+      "id": "P5F-LC-051",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome palpitations paired with skin rash since dawn",
+        "would you please remove the skin rash symptom"
+      ],
+      "expected_active_positive": [
+        "E_155"
+      ],
+      "expected_blocked": [
+        "E_129"
+      ]
+    },
+    {
+      "id": "P5F-LC-052",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by palpitations, skin rash and canker sores right now",
+        "please drop skin rash, canker sores please"
+      ],
+      "expected_active_positive": [
+        "E_155"
+      ],
+      "expected_blocked": [
+        "E_129",
+        "E_206"
+      ]
+    },
+    {
+      "id": "P5F-LC-053",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting racing heartbeats plus skin rash this afternoon",
+        "kindly scratch palpitations, though now I have canker sores"
+      ],
+      "expected_active_positive": [
+        "E_129",
+        "E_206"
+      ],
+      "expected_blocked": [
+        "E_155"
+      ]
+    },
+    {
+      "id": "P5F-LC-054",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing palpitations, skin rash, and canker sores started earlier",
+        "sorry please ignore palpitations, skin rash"
+      ],
+      "expected_active_positive": [
+        "E_206"
+      ],
+      "expected_blocked": [
+        "E_155",
+        "E_129"
+      ]
+    },
+    {
+      "id": "P5F-LC-055",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both palpitations and skin rash persisting since breakfast",
+        "the palpitations cleared up completely, yet the skin rash stays active"
+      ],
+      "expected_active_positive": [
+        "E_129"
+      ],
+      "expected_blocked": [
+        "E_155"
+      ]
+    },
+    {
+      "id": "P5F-LC-056",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed palpitations since earlier",
+        "actually i meant excessive sweating instead of palpitations"
+      ],
+      "expected_active_positive": [
+        "E_50"
+      ],
+      "expected_blocked": [
+        "E_155"
+      ]
+    },
+    {
+      "id": "P5F-LC-057",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed palpitations alongside skin rash today",
+        "please cancel skin rash",
+        "wait i actually really do still have skin rash after all"
+      ],
+      "expected_active_positive": [
+        "E_155",
+        "E_129"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-058",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling bothersome palpitations paired with skin rash",
+        "please cancel the second symptom"
+      ],
+      "expected_active_positive": [
+        "E_155"
+      ],
+      "expected_blocked": [
+        "E_129"
+      ]
+    },
+    {
+      "id": "P5F-LC-059",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling palpitations right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_155"
+      ]
+    },
+    {
+      "id": "P5F-LC-060",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "reporting palpitations paired with skin rash today",
+        "please drop the last symptom",
+        "sorry wait, i actually still have both symptoms after all"
+      ],
+      "expected_active_positive": [
+        "E_155",
+        "E_129"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-061",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome unrefreshing sleep paired with wheezing since dawn",
+        "would you please remove the wheezing symptom"
+      ],
+      "expected_active_positive": [
+        "E_89"
+      ],
+      "expected_blocked": [
+        "E_214"
+      ]
+    },
+    {
+      "id": "P5F-LC-062",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by unrefreshing sleep, wheezing and chills right now",
+        "please drop wheezing, chills please"
+      ],
+      "expected_active_positive": [
+        "E_89"
+      ],
+      "expected_blocked": [
+        "E_214",
+        "E_94"
+      ]
+    },
+    {
+      "id": "P5F-LC-063",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting nonrestorative sleep plus wheezing this afternoon",
+        "kindly scratch unrefreshing sleep, though now I have chills"
+      ],
+      "expected_active_positive": [
+        "E_214",
+        "E_94"
+      ],
+      "expected_blocked": [
+        "E_89"
+      ]
+    },
+    {
+      "id": "P5F-LC-064",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing unrefreshing sleep, wheezing, and chills started earlier",
+        "sorry please ignore unrefreshing sleep, wheezing"
+      ],
+      "expected_active_positive": [
+        "E_94"
+      ],
+      "expected_blocked": [
+        "E_89",
+        "E_214"
+      ]
+    },
+    {
+      "id": "P5F-LC-065",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both unrefreshing sleep and wheezing persisting since breakfast",
+        "the unrefreshing sleep cleared up completely, yet the wheezing stays active"
+      ],
+      "expected_active_positive": [
+        "E_214"
+      ],
+      "expected_blocked": [
+        "E_89"
+      ]
+    },
+    {
+      "id": "P5F-LC-066",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed unrefreshing sleep since earlier",
+        "actually i meant muscle aches instead of unrefreshing sleep"
+      ],
+      "expected_active_positive": [
+        "E_144"
+      ],
+      "expected_blocked": [
+        "E_89"
+      ]
+    },
+    {
+      "id": "P5F-LC-067",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed unrefreshing sleep alongside wheezing today",
+        "please cancel wheezing",
+        "wait i actually really do still have wheezing after all"
+      ],
+      "expected_active_positive": [
+        "E_89",
+        "E_214"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-068",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "unrefreshing sleep, wheezing, and chills began this morning",
+        "kindly drop the first two symptoms"
+      ],
+      "expected_active_positive": [
+        "E_94"
+      ],
+      "expected_blocked": [
+        "E_89",
+        "E_214"
+      ]
+    },
+    {
+      "id": "P5F-LC-069",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling unrefreshing sleep right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_89"
+      ]
+    },
+    {
+      "id": "P5F-LC-070",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "bothered by unrefreshing sleep and wheezing today",
+        "please remove everything"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_89",
+        "E_214"
+      ]
+    },
+    {
+      "id": "P5F-LC-071",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome runny nose paired with bloody stool since dawn",
+        "would you please remove the bloody stool symptom"
+      ],
+      "expected_active_positive": [
+        "E_181"
+      ],
+      "expected_blocked": [
+        "E_179"
+      ]
+    },
+    {
+      "id": "P5F-LC-072",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by runny nose, bloody stool and nausea right now",
+        "please drop bloody stool, nausea please"
+      ],
+      "expected_active_positive": [
+        "E_181"
+      ],
+      "expected_blocked": [
+        "E_179",
+        "E_148"
+      ]
+    },
+    {
+      "id": "P5F-LC-073",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting clear nasal congestion plus bloody stool this afternoon",
+        "kindly scratch runny nose, though now I have nausea"
+      ],
+      "expected_active_positive": [
+        "E_179",
+        "E_148"
+      ],
+      "expected_blocked": [
+        "E_181"
+      ]
+    },
+    {
+      "id": "P5F-LC-074",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing runny nose, bloody stool, and nausea started earlier",
+        "sorry please ignore runny nose, bloody stool"
+      ],
+      "expected_active_positive": [
+        "E_148"
+      ],
+      "expected_blocked": [
+        "E_181",
+        "E_179"
+      ]
+    },
+    {
+      "id": "P5F-LC-075",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both runny nose and bloody stool persisting since breakfast",
+        "the runny nose cleared up completely, yet the bloody stool stays active"
+      ],
+      "expected_active_positive": [
+        "E_179"
+      ],
+      "expected_blocked": [
+        "E_181"
+      ]
+    },
+    {
+      "id": "P5F-LC-076",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed runny nose since earlier",
+        "actually i meant sore throat instead of runny nose"
+      ],
+      "expected_active_positive": [
+        "E_97"
+      ],
+      "expected_blocked": [
+        "E_181"
+      ]
+    },
+    {
+      "id": "P5F-LC-077",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed runny nose alongside bloody stool today",
+        "please cancel bloody stool",
+        "wait i actually really do still have bloody stool after all"
+      ],
+      "expected_active_positive": [
+        "E_181",
+        "E_179"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-078",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "currently presenting with runny nose, bloody stool and nausea",
+        "kindly remove the third symptom"
+      ],
+      "expected_active_positive": [
+        "E_181",
+        "E_179"
+      ],
+      "expected_blocked": [
+        "E_148"
+      ]
+    },
+    {
+      "id": "P5F-LC-079",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling runny nose right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_181"
+      ]
+    },
+    {
+      "id": "P5F-LC-080",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "reporting runny nose paired with bloody stool today",
+        "please drop the last symptom",
+        "sorry wait, i actually still have both symptoms after all"
+      ],
+      "expected_active_positive": [
+        "E_181",
+        "E_179"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-081",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome black tarry stools paired with excessive sweating since dawn",
+        "would you please remove the excessive sweating symptom"
+      ],
+      "expected_active_positive": [
+        "E_140"
+      ],
+      "expected_blocked": [
+        "E_50"
+      ]
+    },
+    {
+      "id": "P5F-LC-082",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by black tarry stools, excessive sweating and dry cough right now",
+        "please drop excessive sweating, dry cough please"
+      ],
+      "expected_active_positive": [
+        "E_140"
+      ],
+      "expected_blocked": [
+        "E_50",
+        "E_201"
+      ]
+    },
+    {
+      "id": "P5F-LC-083",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting tarry melena stools plus excessive sweating this afternoon",
+        "kindly scratch black tarry stools, though now I have dry cough"
+      ],
+      "expected_active_positive": [
+        "E_50",
+        "E_201"
+      ],
+      "expected_blocked": [
+        "E_140"
+      ]
+    },
+    {
+      "id": "P5F-LC-084",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing black tarry stools, excessive sweating, and dry cough started earlier",
+        "sorry please ignore black tarry stools, excessive sweating"
+      ],
+      "expected_active_positive": [
+        "E_201"
+      ],
+      "expected_blocked": [
+        "E_140",
+        "E_50"
+      ]
+    },
+    {
+      "id": "P5F-LC-085",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both black tarry stools and excessive sweating persisting since breakfast",
+        "the black tarry stools cleared up completely, yet the excessive sweating stays active"
+      ],
+      "expected_active_positive": [
+        "E_50"
+      ],
+      "expected_blocked": [
+        "E_140"
+      ]
+    },
+    {
+      "id": "P5F-LC-086",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed black tarry stools since earlier",
+        "actually i meant nausea instead of black tarry stools"
+      ],
+      "expected_active_positive": [
+        "E_148"
+      ],
+      "expected_blocked": [
+        "E_140"
+      ]
+    },
+    {
+      "id": "P5F-LC-087",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed black tarry stools alongside excessive sweating today",
+        "please cancel excessive sweating",
+        "wait i actually really do still have excessive sweating after all"
+      ],
+      "expected_active_positive": [
+        "E_140",
+        "E_50"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-088",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling bothersome black tarry stools paired with excessive sweating",
+        "please cancel the second symptom"
+      ],
+      "expected_active_positive": [
+        "E_140"
+      ],
+      "expected_blocked": [
+        "E_50"
+      ]
+    },
+    {
+      "id": "P5F-LC-089",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling black tarry stools right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_140"
+      ]
+    },
+    {
+      "id": "P5F-LC-090",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "bothered by black tarry stools and excessive sweating today",
+        "please remove everything"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_140",
+        "E_50"
+      ]
+    },
+    {
+      "id": "P5F-LC-091",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome lost smell paired with swollen lymph nodes since dawn",
+        "would you please remove the swollen lymph nodes symptom"
+      ],
+      "expected_active_positive": [
+        "E_103"
+      ],
+      "expected_blocked": [
+        "E_9"
+      ]
+    },
+    {
+      "id": "P5F-LC-092",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by lost smell, swollen lymph nodes and sore throat right now",
+        "please drop swollen lymph nodes, sore throat please"
+      ],
+      "expected_active_positive": [
+        "E_103"
+      ],
+      "expected_blocked": [
+        "E_9",
+        "E_97"
+      ]
+    },
+    {
+      "id": "P5F-LC-093",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting loss of smell plus swollen lymph nodes this afternoon",
+        "kindly scratch lost smell, though now I have sore throat"
+      ],
+      "expected_active_positive": [
+        "E_9",
+        "E_97"
+      ],
+      "expected_blocked": [
+        "E_103"
+      ]
+    },
+    {
+      "id": "P5F-LC-094",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing lost smell, swollen lymph nodes, and sore throat started earlier",
+        "sorry please ignore lost smell, swollen lymph nodes"
+      ],
+      "expected_active_positive": [
+        "E_97"
+      ],
+      "expected_blocked": [
+        "E_103",
+        "E_9"
+      ]
+    },
+    {
+      "id": "P5F-LC-095",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both lost smell and swollen lymph nodes persisting since breakfast",
+        "the lost smell cleared up completely, yet the swollen lymph nodes stays active"
+      ],
+      "expected_active_positive": [
+        "E_9"
+      ],
+      "expected_blocked": [
+        "E_103"
+      ]
+    },
+    {
+      "id": "P5F-LC-096",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed lost smell since earlier",
+        "actually i meant runny nose instead of lost smell"
+      ],
+      "expected_active_positive": [
+        "E_181"
+      ],
+      "expected_blocked": [
+        "E_103"
+      ]
+    },
+    {
+      "id": "P5F-LC-097",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed lost smell alongside swollen lymph nodes today",
+        "please cancel swollen lymph nodes",
+        "wait i actually really do still have swollen lymph nodes after all"
+      ],
+      "expected_active_positive": [
+        "E_103",
+        "E_9"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-098",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "lost smell, swollen lymph nodes, and sore throat began this morning",
+        "kindly drop the first two symptoms"
+      ],
+      "expected_active_positive": [
+        "E_97"
+      ],
+      "expected_blocked": [
+        "E_103",
+        "E_9"
+      ]
+    },
+    {
+      "id": "P5F-LC-099",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling lost smell right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_103"
+      ]
+    },
+    {
+      "id": "P5F-LC-100",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "reporting lost smell paired with swollen lymph nodes today",
+        "please drop the last symptom",
+        "sorry wait, i actually still have both symptoms after all"
+      ],
+      "expected_active_positive": [
+        "E_103",
+        "E_9"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-101",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome double vision paired with neck muscle spasms since dawn",
+        "would you please remove the neck muscle spasms symptom"
+      ],
+      "expected_active_positive": [
+        "E_52"
+      ],
+      "expected_blocked": [
+        "E_192"
+      ]
+    },
+    {
+      "id": "P5F-LC-102",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by double vision, neck muscle spasms and high fever right now",
+        "please drop neck muscle spasms, high fever please"
+      ],
+      "expected_active_positive": [
+        "E_52"
+      ],
+      "expected_blocked": [
+        "E_192",
+        "E_91"
+      ]
+    },
+    {
+      "id": "P5F-LC-103",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting binocular diplopia plus neck muscle spasms this afternoon",
+        "kindly scratch double vision, though now I have high fever"
+      ],
+      "expected_active_positive": [
+        "E_192",
+        "E_91"
+      ],
+      "expected_blocked": [
+        "E_52"
+      ]
+    },
+    {
+      "id": "P5F-LC-104",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing double vision, neck muscle spasms, and high fever started earlier",
+        "sorry please ignore double vision, neck muscle spasms"
+      ],
+      "expected_active_positive": [
+        "E_91"
+      ],
+      "expected_blocked": [
+        "E_52",
+        "E_192"
+      ]
+    },
+    {
+      "id": "P5F-LC-105",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both double vision and neck muscle spasms persisting since breakfast",
+        "the double vision cleared up completely, yet the neck muscle spasms stays active"
+      ],
+      "expected_active_positive": [
+        "E_192"
+      ],
+      "expected_blocked": [
+        "E_52"
+      ]
+    },
+    {
+      "id": "P5F-LC-106",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed double vision since earlier",
+        "actually i meant chills instead of double vision"
+      ],
+      "expected_active_positive": [
+        "E_94"
+      ],
+      "expected_blocked": [
+        "E_52"
+      ]
+    },
+    {
+      "id": "P5F-LC-107",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed double vision alongside neck muscle spasms today",
+        "please cancel neck muscle spasms",
+        "wait i actually really do still have neck muscle spasms after all"
+      ],
+      "expected_active_positive": [
+        "E_52",
+        "E_192"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-108",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "currently presenting with double vision, neck muscle spasms and high fever",
+        "kindly remove the third symptom"
+      ],
+      "expected_active_positive": [
+        "E_52",
+        "E_192"
+      ],
+      "expected_blocked": [
+        "E_91"
+      ]
+    },
+    {
+      "id": "P5F-LC-109",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling double vision right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_52"
+      ]
+    },
+    {
+      "id": "P5F-LC-110",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "bothered by double vision and neck muscle spasms today",
+        "please remove everything"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_52",
+        "E_192"
+      ]
+    },
+    {
+      "id": "P5F-LC-111",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "dealing with bothersome lightheadedness paired with excessive saliva since dawn",
+        "would you please remove the excessive saliva symptom"
+      ],
+      "expected_active_positive": [
+        "E_76"
+      ],
+      "expected_blocked": [
+        "E_190"
+      ]
+    },
+    {
+      "id": "P5F-LC-112",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "currently bothered by lightheadedness, excessive saliva and watery diarrhea right now",
+        "please drop excessive saliva, watery diarrhea please"
+      ],
+      "expected_active_positive": [
+        "E_76"
+      ],
+      "expected_blocked": [
+        "E_190",
+        "E_51"
+      ]
+    },
+    {
+      "id": "P5F-LC-113",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "reporting postural lightheadedness plus excessive saliva this afternoon",
+        "kindly scratch lightheadedness, though now I have watery diarrhea"
+      ],
+      "expected_active_positive": [
+        "E_190",
+        "E_51"
+      ],
+      "expected_blocked": [
+        "E_76"
+      ]
+    },
+    {
+      "id": "P5F-LC-114",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticing lightheadedness, excessive saliva, and watery diarrhea started earlier",
+        "sorry please ignore lightheadedness, excessive saliva"
+      ],
+      "expected_active_positive": [
+        "E_51"
+      ],
+      "expected_blocked": [
+        "E_76",
+        "E_190"
+      ]
+    },
+    {
+      "id": "P5F-LC-115",
+      "category": "state_lifecycle",
+      "style": "L2",
+      "turns": [
+        "noticed both lightheadedness and excessive saliva persisting since breakfast",
+        "the lightheadedness cleared up completely, yet the excessive saliva stays active"
+      ],
+      "expected_active_positive": [
+        "E_190"
+      ],
+      "expected_blocked": [
+        "E_76"
+      ]
+    },
+    {
+      "id": "P5F-LC-116",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed lightheadedness since earlier",
+        "actually i meant nausea instead of lightheadedness"
+      ],
+      "expected_active_positive": [
+        "E_148"
+      ],
+      "expected_blocked": [
+        "E_76"
+      ]
+    },
+    {
+      "id": "P5F-LC-117",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "noticed lightheadedness alongside excessive saliva today",
+        "please cancel excessive saliva",
+        "wait i actually really do still have excessive saliva after all"
+      ],
+      "expected_active_positive": [
+        "E_76",
+        "E_190"
+      ],
+      "expected_blocked": []
+    },
+    {
+      "id": "P5F-LC-118",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling bothersome lightheadedness paired with excessive saliva",
+        "please cancel the second symptom"
+      ],
+      "expected_active_positive": [
+        "E_76"
+      ],
+      "expected_blocked": [
+        "E_190"
+      ]
+    },
+    {
+      "id": "P5F-LC-119",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "feeling lightheadedness right now",
+        "kindly ignore that, i was talking about another person"
+      ],
+      "expected_active_positive": [],
+      "expected_blocked": [
+        "E_76"
+      ]
+    },
+    {
+      "id": "P5F-LC-120",
+      "category": "state_lifecycle",
+      "style": "L1",
+      "turns": [
+        "reporting lightheadedness paired with excessive saliva today",
+        "please drop the last symptom",
+        "sorry wait, i actually still have both symptoms after all"
+      ],
+      "expected_active_positive": [
+        "E_76",
+        "E_190"
+      ],
+      "expected_blocked": []
+    }
+  ]
+}

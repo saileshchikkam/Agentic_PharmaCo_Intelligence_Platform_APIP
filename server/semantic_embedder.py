@@ -42,7 +42,7 @@ class BgeOnnxWorker:
 
         tokenizer = Tokenizer.from_file(tok_path)
         tokenizer.truncation = Truncation(max_length=max_length)
-        tokenizer.padding = Padding(pad_id=0, pad_token="[PAD]")
+        tokenizer.padding = None
         self.compiled = tokenizer.compile()
 
         sess_options = ort.SessionOptions()
@@ -63,28 +63,28 @@ class BgeOnnxWorker:
         if not texts:
             return np.zeros((0, 384), dtype=np.float32)
 
-        chunks: List[np.ndarray] = []
+        # Embed each unpadded sequence independently (batch=1) so INT8 dynamic activation
+        # scaling cannot shift embeddings depending on co-batched padding lengths.
+        vecs: List[np.ndarray] = []
         for start in range(0, len(texts), batch_size):
             batch = texts[start : start + batch_size]
             encodings = self.compiled.encode_batch(batch)
-            input_ids = np.array([enc.ids for enc in encodings], dtype=np.int64)
-            attention_mask = np.array([enc.attention_mask for enc in encodings], dtype=np.int64)
+            for enc in encodings:
+                input_ids = np.array([enc.ids], dtype=np.int64)
+                attention_mask = np.array([enc.attention_mask], dtype=np.int64)
+                feeds = {
+                    "input_ids": input_ids,
+                    "attention_mask": attention_mask,
+                }
+                if "token_type_ids" in self.input_names:
+                    feeds["token_type_ids"] = np.zeros_like(input_ids, dtype=np.int64)
+                outputs = self.session.run(None, feeds)
+                # bge-small-en-v1.5 uses normalized CLS pooling from last_hidden_state[:, 0, :].
+                cls_vec = np.asarray(outputs[0][0, 0, :], dtype=np.float32)
+                norm = max(float(np.linalg.norm(cls_vec)), 1e-12)
+                vecs.append(cls_vec / norm)
 
-            feeds = {
-                "input_ids": input_ids,
-                "attention_mask": attention_mask,
-            }
-            if "token_type_ids" in self.input_names:
-                feeds["token_type_ids"] = np.zeros_like(input_ids, dtype=np.int64)
-
-            outputs = self.session.run(None, feeds)
-            # bge-small-en-v1.5 uses normalized CLS pooling from last_hidden_state[:, 0, :].
-            cls_vec = np.asarray(outputs[0][:, 0, :], dtype=np.float32)
-            norms = np.linalg.norm(cls_vec, axis=1, keepdims=True)
-            norms = np.maximum(norms, 1e-12)
-            chunks.append(cls_vec / norms)
-
-        return np.vstack(chunks)
+        return np.vstack(vecs)
 
 
 def main() -> int:

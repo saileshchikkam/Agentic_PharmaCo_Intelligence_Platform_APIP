@@ -1,7 +1,7 @@
 {
   "schema_version": "medassist.phase2e-reliability.v1",
-  "semantic_cold_start_ms": 1908.32,
-  "worker_rss_mb_after_warmup": 107.1,
+  "semantic_cold_start_ms": 2294.16,
+  "worker_rss_mb_after_warmup": 106.91,
   "concurrent_8_requests_ok": true,
   "worker_crash_simulated": true,
   "recovered_after_crash_ok": true,
@@ -15,10 +15,10 @@
       "embedding_dim": 384,
       "checksums_valid": true,
       "worker_ready": true,
-      "strict_mode": false,
-      "artifact_sha256_prefix": "d7dcc61290e33a1c",
+      "strict_mode": true,
+      "artifact_sha256_prefix": "04c4bb20f6abc09f",
       "model_dir_configured": true,
-      "worker_rss_mb": 112.35,
+      "worker_rss_mb": 110.17,
       "restart_count": 1,
       "last_error": null
     }

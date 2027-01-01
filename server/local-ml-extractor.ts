@@ -684,6 +684,36 @@ const SYNONYM_BRIDGES: Array<[RegExp, string]> = [
   [/\b(?:dry\s+cough\s+keeps?\s+hacking|hacking\s+non[\s-]*stop)\b/gi, 'persistent hacking dry cough spells'],
   [/\bthermometer\s+hit\s+(?:10\d|99)\b|\bforehead\s+feels?\s+burning\s+hot\b/gi, 'fever high body temperature'],
   [/\bcannot\s+smell\b[^.!?;]{0,25}\banymore\b/gi, 'completely lost sense of smell anosmia'],
+  [/\bscleral?\s+erythema\b/gi, 'red bloodshot eyes ocular redness conjunctivitis'],
+  [/\b(?:itchy|itching)\s+(?:in\s+(?:my\s+|both\s+)?)?eyes?\b|\beyes?\s+(?:feel\s+)?itch(?:y|ing)\b|\bocular\s+pruritus\b/gi, 'severe itching in one or both eyes ocular pruritus itchy eyes'],
+  [/\b(?:nose\s+streaming|streaming\s+(?:watery|clear)\s+nose|(?:watery|clear)\s+mucus\b[^.!?;]{0,15}\bnose|dripping\s+(?:clear\s+)?nose)\b/gi, 'nasal congestion or clear runny nose rhinorrhea'],
+  [/\b(?:acute\s+|painful\s+)?pharyngitis\b/gi, 'sore throat painful swallowing pharyngitis'],
+  [/\b(?:marked\s+)?sialorrhea\b|\bprofuse\s+hypersalivation\b/gi, 'excessive saliva producing more saliva drooling hypersalivation'],
+  [/\b(?:profuse|abundant|excessive)\s+lacrimation\b/gi, 'excessive tears watery eyes tearing lacrimation'],
+  [/\bongoing\s+febrile\s+(?:illness|fever)\b/gi, 'high fever elevated temperature pyrexia'],
+  [/\ballergic\s+rhinitis\s+predisposition\b|\b(?:chronic|preexisting)\s+atopic\s+(?:allergy\s+history|predisposition)\b/gi, 'atopy common allergies allergic asthma eczema hayfever'],
+  [/\b(?:recurrent|repeated)\s+emesis\b|\bemesis\b/gi, 'repeated vomiting threw up several times emesis'],
+  [/\b(?:peripheral\s+)?pedal\s+edema\b/gi, 'swollen puffy ankles feet pedal edema fluid buildup'],
+  [/\bnonrestorative\s+sleep\b/gi, 'unrefreshing sleep daytime fatigue tired'],
+  [/\b(?:split\s+into\s+double(?:\s+twin)?\s+images?|double\s+twin\s+images?)\b/gi, 'double vision seeing two images diplopia'],
+  [/\bprecordial\s+(?:discomfort|pain)\b/gi, 'chest pain chest discomfort precordial'],
+  [/\b(?:briskly\s+walking|walking\s+briskly|light\s+exertion)\b/gi, 'physical exertion effort climbing stairs walking briskly'],
+  [/\b(?:productive\s+)?purulent\s+expectoration\b/gi, 'cough yellow greenish colored sputum phlegm'],
+  [/\b(?:clear|watery|serous)\s+(?:nasal\s+)?rhinorrhea\b|\bclear\s+nasal\s+(?:congestion|discharge|rhinorrhea)\b|\bnasal\s+rhinorrhea\b/gi, 'clear runny nose nasal congestion rhinorrhea'],
+  [/\bpulse\s+fluttering\b|\berratic\s+(?:pulse|heart\s*beat|rhythm)\b|\boff\s+rhythm\b/gi, 'irregular erratic heartbeat premature beat extrasystole fluttering pulse'],
+  [/\bpurulent\s+(?:green\s+|yellow\s+)?(?:rhinorrhea|nasal\s+(?:secretions?|discharge|mucus))\b/gi, 'yellow green purulent nasal snot mucus'],
+  [/\bpost[\s-]tussive\s+(?:emesis|vomit\w*)\b/gi, 'vomiting throwing up after coughing posttussive'],
+  [/\bongoing\s+daily\s+tobacco\s+smoking\b|\b(?:daily|everyday)\s+(?:pack[\s-]a[\s-]day\s+)?(?:cigarette\s+)?smoker\b|\bactive\s+daily\s+(?:cigarette\s+)?smoker\b|\bdaily\s+tobacco\s+user\b/gi, 'i smoke cigarettes currently daily active smoker'],
+  [/\bpremature\s+(?:postprandial\s+)?satiety\b/gi, 'early satiety premature fullness feeling full quickly sooner than usual'],
+  [/\b(?:sustained|elevated\s+febrile)\s+(?:pyrexia|temperature)\b|\bsustained\s+pyrexia\b/gi, 'high fever elevated body temperature fever'],
+  [/\blifelong\s+allergy\s+predisposition\b|\ballergy\s+predisposition\b/gi, 'atopy common allergies allergic asthma eczema hayfever'],
+  [/\b(?:huffing|breathless|winded)\b[^.!?;]{0,25}\b(?:sitting|resting\s+still(?:\s+on\s+(?:a\s+)?chair)?|at\s+rest)\b/gi, 'significant shortness of breath difficulty breathing resting dyspnea'],
+  [/\beyelids?\s+(?:sagging|droop\w*|hanging|heavy)\b|\bsagging\s+eyelids?\b/gi, 'drooping eyelid difficulty opening eye ptosis'],
+  [/\b(?:neck|cervical)(?:\s+(?:neck\s+)?musc(?:le|ular))?\s+spasms?\b/gi, 'neck muscle spasms stiff neck torticollis cannot turn head'],
+  [/\b(?:worse|worsen\w*|exacerbat\w*|intensif\w*)\s+(?:markedly\s+|noticeably\s+|consistently\s+)?(?:on|during|with)\s+(?:physical\s+)?(?:effort|exertion)\b|\bgets?\s+worse\s+briskly\s+walking\b/gi, 'symptoms worse with physical exertion effort climbing stairs walking relieved resting'],
+  [/\b(?:worsen(?:s|ing)?|intensifies)\s+(?:markedly\s+|noticeably\s+)?(?:when\s+lying\s+flat(?:\s+supine)?|in\s+(?:the\s+)?supine\s+position)\b|\bworse\s+lying\s+flat\b/gi, 'symptoms worse when lying flat down relieved sitting up'],
+  [/\b(?:worsen(?:s|ing)?|intensifies|flares?)\s+(?:noticeably\s+|deeply\s+|substantially\s+)?(?:during\s+nocturnal\s+hours|overnight|late\s+at\s+night|at\s+night)\b/gi, 'symptoms worse at night nocturnal worsening'],
+  [/\b(?:worsen(?:s|ing)?|intensifies|flares?(?:\s+way\s+rougher)?)\s+(?:noticeably\s+|postprandially\s+|right\s+)?(?:after|following)\s+(?:regular\s+)?(?:meals?|food|lunch|dinner|eating)\b/gi, 'symptoms worse after eating meals food postprandial'],
 ];
 
 function enrichWithClinicalSynonyms(text: string): string {
@@ -716,12 +746,13 @@ const INFORMAL_SPELLING_MAP: Array<[RegExp, string]> = [
   [/\bacheing\b/g, 'aching'],
   [/\bbreth\b/g, 'breath'],
   [/\bbreathng\b/g, 'breathing'],
-  [/\bcoughng\b/g, 'coughing'],
+  [/\bcoughng\b|\bcouhgng\b|\bcoghng\b/g, 'coughing'],
   [/\bvomting\b/g, 'vomiting'],
   [/\btummmy\b/g, 'tummy'],
-  [/\bhedache\b/g, 'headache'],
-  [/\bfevr\b/g, 'fever'],
+  [/\bhedd?ache\b/g, 'headache'],
+  [/\bfe?vr\b/g, 'fever'],
   [/\bnausia\b/g, 'nausea'],
+  [/\bqueesy\b/g, 'queasy'],
   [/\bdiarea\b/g, 'diarrhea'],
   [/\bsweling\b/g, 'swelling'],
   [/\bdizzyness\b/g, 'dizziness'],
@@ -783,8 +814,8 @@ const PROTECTED_JOINERS: Array<[RegExp, string]> = [
   [/\b(?:inside\s+)?(?:my\s+)?(?:nose|nostrils?|nasal\s+passages?)\s+and\s+(?:(?:at\s+)?(?:the\s+)?(?:back\s+of\s+(?:my\s+)?|posterior\s+))?throat\b/i, 'nose_and_throat_itch'],
 ];
 
-const LEVEL1_MULTI_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+also|but|however|though|although|plus|along\s+with|alongside|coexists?\s+with|coexisting\s+with|accompan(?:y|ies|ied\s+by)|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|culminating\s+in|ending\s+in|associated\s+with)\s+|\s+\b(?:and\s+also|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|plus|along\s+with|alongside|coexists?\s+with|coexisting\s+with|coexists?|accompan(?:y|ies|ied\s+by)|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|on\s+top\s+of|besides|culminating\s+in|ending\s+in|associated\s+with)\b\s+)/i;
-const SUB_CLAUSE_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+|but\s+|however\s+|though\s+|although\s+|nor\s+|plus\s+|along\s+with|alongside|accompan(?:y|ies|ied\s+by)|together\s+with|combined\s+with|in\s+addition\s+to|with\s+|as\s+well\s+as\s+)?|\s+\b(?:and\s+also|and|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|nor|plus|along\s+with|alongside|coexists?\s+with|coexisting\s+with|coexists?|accompan(?:y|ies|ied\s+by)|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|on\s+top\s+of|besides|culminating\s+in|ending\s+in|associated\s+with)\b\s+)/i;
+const LEVEL1_MULTI_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+also|but|however|though|although|plus|along\s+with|paired\s+with|alongside|coexist(?:s|ed)?\s+with|coexisting\s+with|accompan(?:y|ies|ied\s+by)|(?:concurrently|simultaneously)\s+with|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|culminat(?:e|ed|ing)\s+in|ending\s+in|induc(?:e|ed|ing)|associated\s+with)\s+|\s+\b(?:and\s+also|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|plus|along\s+with|paired\s+with|alongside|coexist(?:s|ed)?\s+with|coexisting\s+with|coexist(?:s|ed)?|accompan(?:y|ies|ied\s+by)|(?:concurrently|simultaneously)\s+with|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|on\s+top\s+of|besides|culminat(?:e|ed|ing)\s+in|ending\s+in|induc(?:e|ed|ing)|associated\s+with|while(?=\s+(?:i|my|we|he|she|they|the\s+room|room|everything|[^.!?;]{1,45}\b(?:remain|is|are|stay)\w*\s+(?:absent|gone|missing|denied|not\s+present))\b))\b\s+|(?:\s+occurring)?\s+\bin\s+(?=(?:a\s+|an\s+)?(?:active|daily|everyday|heavy|pack[\s-]a[\s-]day|chronic|lifelong)\s+(?:[a-z-]+\s+){0,4}(?:smoker|tobacco|drinker))|(?<=\bsmoker)\s+(?:experiencing|having|with)\s+)/i;
+const SUB_CLAUSE_SPLIT_RE = /(?:\s*[.;!?]+\s*|\s*,\s+(?:and\s+|but\s+|however\s+|though\s+|although\s+|nor\s+|plus\s+|along\s+with|paired\s+with|alongside|accompan(?:y|ies|ied\s+by)|(?:concurrently|simultaneously)\s+with|together\s+with|combined\s+with|in\s+addition\s+to|with\s+|as\s+well\s+as\s+)?|\s+\b(?:and\s+also|and|(?<!\bnothing\s+)but|however|(?<!\beven\s+)though|although|nor|plus|along\s+with|paired\s+with|alongside|coexist(?:s|ed)?\s+with|coexisting\s+with|coexist(?:s|ed)?|accompan(?:y|ies|ied\s+by)|(?:concurrently|simultaneously)\s+with|together\s+with|combined\s+with|in\s+addition\s+to|as\s+well\s+as|on\s+top\s+of|besides|culminat(?:e|ed|ing)\s+in|ending\s+in|induc(?:e|ed|ing)|associated\s+with|while(?=\s+(?:i|my|we|he|she|they|the\s+room|room|everything|[^.!?;]{1,45}\b(?:remain|is|are|stay)\w*\s+(?:absent|gone|missing|denied|not\s+present))\b))\b\s+|(?:\s+occurring)?\s+\bin\s+(?=(?:a\s+|an\s+)?(?:active|daily|everyday|heavy|pack[\s-]a[\s-]day|chronic|lifelong)\s+(?:[a-z-]+\s+){0,4}(?:smoker|tobacco|drinker))|(?<=\bsmoker)\s+(?:experiencing|having|with)\s+)/i;
 
 const MUTUALLY_EXCLUSIVE_PAIRS = new Set([
   'E_16|E_81', 'E_23|E_186', 'E_63|E_168', 'E_112|E_202', 'E_162|E_174',
@@ -798,12 +829,18 @@ const isMutuallyExclusivePair = (a: string, b: string) => {
 };
 
 const SPECIFIC_PAIN_IDS = new Set([
-  'E_14', 'E_38', 'E_54', 'E_55', 'E_127', 'E_173', 'E_205', 'E_215', 'E_216', 'E_217', 'E_218', 'E_220', 'E_221',
+  'E_14', 'E_38', 'E_54', 'E_55', 'E_127', 'E_144', 'E_173', 'E_205', 'E_215', 'E_216', 'E_217', 'E_218', 'E_220', 'E_221',
 ]);
 
+const MODIFIER_EVIDENCE_IDS = new Set(['E_215', 'E_216', 'E_217', 'E_218', 'E_219', 'E_220', 'E_221']);
+const AGGRAVATING_MOD_SPLIT_RE = /^(.+?)\s+((?:(?:that|which)\s+)?(?:get(?:s|ting)?\s+(?:[a-z]+\s+){0,2}worse|flar(?:e|es|ing)\s+(?:up\s+)?(?:[a-z]+\s+){0,2}(?:rougher|worse|stronger)|worsen(?:s|ed|ing)?|exacerbat(?:es?|ed|ing)|intensif(?:y|ies|ied|ying)|worse(?:\s+(?:when|after|following|during|at|late|lying|on|in\s+the\s+supine)))\b.+)$/i;
+function normalizeAggravatingTail(modPart: string): string {
+  return 'symptoms ' + modPart.replace(/^(?:(?:that|which)\s+)?(?:get(?:s|ting)?\s+(?:[a-z]+\s+){0,2}worse|flar(?:e|es|ing)\s+(?:up\s+)?(?:[a-z]+\s+){0,2}(?:rougher|worse|stronger)|worsen(?:s|ed|ing)?|exacerbat(?:es?|ed|ing)|intensif(?:y|ies|ied|ying)|worse)/i, 'worse');
+}
+
 const CARRIER_AND_WRAPPER_STRIP_RE = [
-  /^(?:currently|presently|lately|recently|honestly|over the past \w+ (?:hours?|days?|weeks?|months?)|over the last (?:several|few|\d+) (?:hours?|days?|weeks?)|across the course of today|since (?:yesterday|this morning|morning)|all (?:morning|afternoon|evening|day)|at the present time|intermittently throughout today|for approximately [a-z0-9-]+ hours|with gradual progression since onset|as part of my current presentation|without obvious prior relief|currently presenting with|currently reporting|hey im dealing with|i am experiencing|experiencing|i feel|i have|ive had|i've had|i had|i got|got|noting|patient notes|monitoring|recent onset|symptom profile includes|i definitely do not have|definitely do not have|i definitely dont have|definitely dont have|i never had|never had|completely free of|negative for|i experience zero|i experience|there is zero|i do not have|do not have|denying any|i am unsure if|uncertain whether i have|not certain whether|unclear whether|hard to tell if|i doubt or cannot confirm|unsure about|i think maybe|i think|not sure if|not really sure|perhaps|possibly|maybe|zero|no|not|never|neither|nor|without any|without|(?:i\s+)?cannot\s+(?:honestly\s+|truly\s+|really\s+)?(?:claim|say|pretend|assert)(?:\s+that(?:\s+the)?)?|far\s+from\s+(?:being\s+)?(?:free\s+of|over|resolved|gone))\b[,:\s]*/i,
-  /[,:\s]*(?:\b(?:kicking in now and then|persisting over recent hours|over recent hours|keeps hanging around|during evaluation|going on since morning|for two days now|bothering me (?:off and on|yesterday)|at all|not really sure|is actually present|applies|is occurring|(?:is|are|remains?)\s+(?:present|documented|active|absent|denied)|present today|presently|right now|yesterday|today|on and off|yet|simultaneously|at the same time)|(?:developed|appeared|occurred)\s+(?:together|simultaneously)(?:\s+today)?|(?:still\s+)?(?:has|have|hasn['’]?t|haven['’]?t)\s+(?:not\s+)?(?:yet\s+)?(?:abated|improved|lessened|subsided|resolved|cleared|stopped|gone(?:\s+away)?)(?:\s+(?:yet|today|over recent hours))?|has\s+not\s+(?:appeared|subsided|abated|lessened|improved)|is\s+gone|has\s+resolved)\.?$/i,
+  /^(?:currently|presently|lately|recently|honestly|over the past \w+ (?:hours?|days?|weeks?|months?)|over the last (?:several|few|\d+) (?:hours?|days?|weeks?)|across the course of today|since (?:yesterday|this morning|morning|noon|breakfast|lunch)|all (?:morning|afternoon|evening|day)|at the present time|intermittently throughout today|for approximately [a-z0-9-]+ hours|with gradual progression since onset|as part of my current presentation|without obvious prior relief|(?:currently\s+)?presenting\s+with|currently reporting|feeling\s+bothersome|bothersome|reporting|noticed(?:\s+bothersome)?|noticing|dealing\s+with|bothered\s+by|suffering(?:\s+from)?|i\s+meant|make\s+that|hey im dealing with|i am experiencing|experiencing|i feel|i have|ive had|i've had|i had|i got|got|noting|patient notes|monitoring|recent onset|symptom profile includes|i definitely do not have|definitely do not have|i definitely dont have|definitely dont have|i never had|never had|completely free of|negative for|i experience zero|i experience|there is zero|i do not have|do not have|denying any|uncertain\s+regarding|i am unsure if|uncertain whether i have|not certain whether|unclear whether|hard to tell if|i doubt or cannot confirm|unsure about|i think maybe|i think|not sure if|not really sure|perhaps|possibly|maybe|zero|no|not|never|neither|nor|without any|without|(?:i\s+)?cannot\s+(?:honestly\s+|truly\s+|really\s+)?(?:claim|say|pretend|assert)(?:\s+that(?:\s+the)?)?|far\s+from\s+(?:being\s+)?(?:free\s+of|over|resolved|gone))\b[,:\s]*/i,
+  /[,:\s]*(?:\b(?:please|kindly|kicking in now and then|persisting over recent hours|over recent hours|keeps hanging around|during evaluation|going on since morning|for two days now|bothering me (?:off and on|yesterday)|at all|not really sure|is actually present|applies|is occurring|(?:is|are|remains?)\s+(?:present|documented|active|absent|denied)|present today|presently|right now|yesterday|today|on and off|yet|simultaneously|at the same time)|(?:(?:developed|started|began|present(?:ing)?)\s+)?(?:earlier|this\s+(?:morning|afternoon|evening)|since\s+(?:yesterday(?:\s+(?:morning|afternoon|evening))?|this\s+(?:morning|afternoon|evening)|breakfast|noon|lunch|dinner|last\s+night)|all\s+(?:morning|afternoon|evening|day))|(?:developed|appeared|occurred)\s+(?:together|simultaneously)(?:\s+today)?|(?:still\s+)?(?:has|have|hasn['’]?t|haven['’]?t)\s+(?:not\s+)?(?:yet\s+)?(?:abated|improved|lessened|subsided|resolved|cleared|stopped|gone(?:\s+away)?)(?:\s+(?:yet|today|over recent hours))?|has\s+not\s+(?:appeared|subsided|abated|lessened|improved)|is\s+gone|has\s+resolved)\.?$/i,
 ];
 
 function stripForClassifier(text: string): string {
@@ -817,7 +854,7 @@ function stripForClassifier(text: string): string {
   }
   s = s
     .replace(/\b(?:i\s+experience\s+zero|there\s+is\s+zero|negative\s+for|completely\s+free\s+of|denying\s+any)\b/gi, ' ')
-    .replace(/(?<!\S)zero(?!\s+(?:air|oxygen|appetite|hunger|strength|sensation|farts|poop|gas|flatus|stools|scents|smells|odors|veggies|vegetables|fruits)\b)/gi, ' ');
+    .replace(/(?<!\S)zero(?!\s+(?:air|oxygen|appetite|hunger|strength|sensation|farts?|poops?|gas|flatus|stools?|scents|smells|odors|veggies|vegetables|fruits)\b)/gi, ' ');
   return normalizeForMl(s || text);
 }
 
@@ -857,29 +894,44 @@ export function collectDenseTextsForInput(text: string): string[] {
 
   const clauses = reportClauses(text);
   for (let i = 0; i < clauses.length; i++) {
-    const cNorm = normalizeForMl(clauses[i].quote);
-    const cClean = stripForClassifier(clauses[i].quote);
-    if (cNorm) out.add(cNorm);
-    if (cClean) out.add(cClean);
-    for (const l1 of clauses[i].quote.split(LEVEL1_MULTI_SPLIT_RE).map(p => p.trim()).filter(Boolean)) {
-      const l1Norm = normalizeForMl(l1);
-      const l1Clean = stripForClassifier(l1);
-      if (l1Norm) out.add(l1Norm);
-      if (l1Clean) out.add(l1Clean);
-    }
-    for (const sub of splitProtectedSubClauses(clauses[i].quote)) {
-      const sNorm = normalizeForMl(sub);
-      const sClean = stripForClassifier(sub);
+    const addSpan = (rawSpan: string) => {
+      const sNorm = normalizeForMl(rawSpan);
+      const sClean = stripForClassifier(rawSpan);
       if (sNorm) out.add(sNorm);
       if (sClean) out.add(sClean);
+    };
+    addSpan(clauses[i].quote);
+    if (/\binstead\s+of\b/i.test(clauses[i].quote)) {
+      const keepPart = clauses[i].quote.split(/\binstead\s+of\b/i)[0]
+        .replace(/^(?:(?:actually|wait|sorry|no|my mistake|please)[,\s]+)*(?:i\s+meant|make\s+that|replace\s+(?:it|that)\s+with)\s+/i, '')
+        .trim();
+      if (keepPart) addSpan(keepPart);
+    }
+    for (const l1 of clauses[i].quote.split(LEVEL1_MULTI_SPLIT_RE).map(p => p.trim()).filter(Boolean)) {
+      addSpan(l1);
+      if (/\bwith\b/i.test(l1)) {
+        for (const wp of l1.split(/\s+\bwith\b\s+/i).map(p => p.trim()).filter(Boolean)) {
+          addSpan(wp);
+        }
+      }
+      const modM = AGGRAVATING_MOD_SPLIT_RE.exec(l1);
+      if (modM) {
+        addSpan(modM[1]);
+        addSpan(normalizeAggravatingTail(modM[2]));
+      }
+    }
+    for (const sub of splitProtectedSubClauses(clauses[i].quote)) {
+      addSpan(sub);
+      const modM = AGGRAVATING_MOD_SPLIT_RE.exec(sub);
+      if (modM) {
+        addSpan(modM[1]);
+        addSpan(normalizeAggravatingTail(modM[2]));
+      }
     }
     const nxt = clauses[i + 1];
-    if (nxt && /^\s+and\s+$/i.test(text.slice(clauses[i].end, nxt.start))) {
+    if (nxt && /^\s+(?:and|accompanied\s+by)\s+$/i.test(text.slice(clauses[i].end, nxt.start))) {
       const comb = text.slice(clauses[i].start, nxt.end);
-      const combNorm = normalizeForMl(comb);
-      const combClean = stripForClassifier(comb);
-      if (combNorm) out.add(combNorm);
-      if (combClean) out.add(combClean);
+      addSpan(comb);
     }
   }
   return Array.from(out);
@@ -1140,12 +1192,14 @@ export function extractWithLocalMl(
   if (pending && pending.data_type !== 'B' && !['valid', 'not_applicable'].includes(det.compatibility.status)) {
     return { ...det, extraction_method: 'deterministic.v1' as const };
   }
-  // Keep deterministic retractions / contradictions / Telugu script directly
+  // Keep deterministic retractions / contradictions / Telugu script directly,
+  // EXCEPT explicit "X instead of Y" replacements where ML improves recognition of X.
+  const hasInsteadReplacement = /\binstead\s+of\b/i.test(text);
   if (
     /[\u0C00-\u0C7F]/.test(text) ||
     /\b(?:jwaram|daggu|tala\s+noppi|kaadu|ledu)\b/i.test(text) ||
     det.proposal.observations.some(o => o.state === 'contradiction') ||
-    det.annotations.some(a => a.context === 'explicit_correction')
+    (!hasInsteadReplacement && det.annotations.some(a => a.context === 'explicit_correction'))
   ) {
     return { ...det, extraction_method: 'deterministic.v1' as const };
   }
@@ -1249,6 +1303,9 @@ export function extractWithLocalMl(
     if (eid === 'E_67' && /\b(?:calf|gastrocnemius|leg)\s+cramps?\b/i.test(spanText) && !/\b(?:breath|chok|suffocat|air|gasp)\b/i.test(spanText)) {
       return true;
     }
+    if (eid === 'E_100' && /\b(?:metformin|insulin|diabetes|sugar\s+control|glucose|glipizide)\b/i.test(spanText) && !/\b(?:hormon|estrogen|progest|testosterone|thyroid|contracept)\b/i.test(spanText)) {
+      return true;
+    }
     if (eid === 'E_175' && /\bvague\s+sensations?\b/i.test(spanText)) {
       return true;
     }
@@ -1284,7 +1341,7 @@ export function extractWithLocalMl(
     const samePolarity = cur.negative === nxt?.negative || !hasNegationCue(nxt?.quote ?? '');
     if (
       nxt &&
-      /^\s+(?:and|accompanied\s+by)\s+$/i.test(text.slice(cur.end, nxt.start)) &&
+      /^\s+and\s+$/i.test(text.slice(cur.end, nxt.start)) &&
       cur.context === nxt.context &&
       !nxt.uncertain &&
       samePolarity &&
@@ -1294,14 +1351,17 @@ export function extractWithLocalMl(
       const sA = scoreSubSpan(cur.quote);
       const sB = scoreSubSpan(nxt.quote);
       const sM = scoreSubSpan(combinedText);
+      const winA = sA.bestRanked[0]?.evidence_id;
+      const winB = sB.bestRanked[0]?.evidence_id;
       const pA = sA.bestOos >= model.oosThreshold ? (sA.bestRanked[0]?.prob ?? 0) : 0;
       const pB = sB.bestOos >= model.oosThreshold ? (sB.bestRanked[0]?.prob ?? 0) : 0;
       const pM = sM.bestOos >= model.oosThreshold ? (sM.bestRanked[0]?.prob ?? 0) : 0;
-      const sameWinner = sA.bestRanked[0]?.evidence_id === sB.bestRanked[0]?.evidence_id;
+      const sameWinner = !!winA && winA === winB;
       const detA = det.proposal.observations.filter(o => cur.quote.includes(o.quote) || o.quote.includes(cur.quote)).map(o => o.evidence_id);
       const detB = det.proposal.observations.filter(o => nxt.quote.includes(o.quote) || o.quote.includes(nxt.quote)).map(o => o.evidence_id);
-      const distinctDetConcepts = detA.length > 0 && detB.length > 0 && detA.some(id => !detB.includes(id));
-      const distinctConfidence = (pA >= model.probThreshold && pB >= model.probThreshold && !sameWinner) || distinctDetConcepts;
+      const effA = pA >= model.probThreshold && winA ? [winA] : detA;
+      const effB = pB >= model.probThreshold && winB ? [winB] : detB;
+      const distinctConfidence = (effA.length > 0 && effB.length > 0 && effA.some(id => !effB.includes(id)));
       const shortFragment = cur.quote.trim().split(/\s+/).length <= 3 && !distinctConfidence;
       if (!distinctConfidence && pM >= model.probThreshold && (pA < model.probThreshold || pB < model.probThreshold || sameWinner || (pM >= 0.65 && pM >= Math.max(pA, pB) - 0.03) || shortFragment)) {
         mergedClauses.push({
@@ -1332,7 +1392,7 @@ export function extractWithLocalMl(
     if (/\b(?:but|however|although|though|yet)\b/i.test(boundaryBetween) || /^(?:but|however|i\s+(?:still\s+)?(?:have|feel|got))\b/i.test(clause.quote)) {
       inRetractList = false;
     }
-    const startsRetractVerb = /^(?:(?:actually|wait|sorry|my mistake|oops|correction)[,\s]+){0,3}(?:(?:i\s+)?scratch|(?:i\s+)?take\s+back|never\s+mind(?:\s+about)?|forget(?:\s+about)?|drop|remove|ignore)\b/i.test(clause.quote);
+    const startsRetractVerb = /^(?:(?:actually|wait|sorry|my mistake|oops|correction|please|kindly|(?:can|could|would)\s+you)[,\s]+){0,4}(?:(?:i\s+)?scratch|(?:i\s+)?take\s+(?:that\s+back|back)|never\s+mind(?:\s+about)?|forget(?:\s+about)?|drop|remove|ignore|cancel|omit|clear(?=\s+(?:that|all|everything|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,5}\s+symptom)\b))\b/i.test(clause.quote);
     if (startsRetractVerb) {
       inRetractList = true;
       sawRetraction = true;
@@ -1341,14 +1401,34 @@ export function extractWithLocalMl(
     if (inRetractList && (!prevC || !/[.!?;]/.test(boundaryBetween))) {
       continue;
     }
+    let clauseTextForSplit = clause.quote;
+    const insteadDroppedIds = new Set<string>();
+    if (/\binstead\s+of\b/i.test(clause.quote)) {
+      const [keepPart, ...dropParts] = clause.quote.split(/\binstead\s+of\b/i);
+      const dropStr = dropParts.join(' ');
+      for (const c of languageConcepts) {
+        if (c.pattern.test(dropStr)) insteadDroppedIds.add(c.evidence_id);
+      }
+      clauseTextForSplit = keepPart
+        .replace(/^(?:(?:actually|wait|sorry|no|my mistake|please)[,\s]+)*(?:i\s+meant|make\s+that|replace\s+(?:it|that)\s+with)\s+/i, '')
+        .trim();
+      sawRetraction = true;
+      if (!clauseTextForSplit) continue;
+    }
     if (clause.context === 'hypothetical' || clause.context === 'non_asserted' || clause.context === 'suspected_condition') {
+      continue;
+    }
+    if (
+      !clause.negative &&
+      /\b(?:either\b.+\bor\b|not\s+only\b|rather\s+than\b|(?:unclear|uncertain|not\s+(?:really\s+)?(?:sure|certain)|hard\s+to\s+(?:tell|say))\s+(?:whether|if)\b.+\bor\b)/i.test(clause.quote)
+    ) {
       continue;
     }
     // Two-level multi-symptom segmentation:
     // 1) Split on explicit multi-symptom joiners (alongside / plus / ; / .) first.
     // 2) Only split a chunk further on ", / and" if splitting produces multiple distinct high-confidence fields
     //    instead of fragmenting a single cohesive symptom description (e.g. "for acute intoxication and nausea").
-    const level1Chunks = clause.quote.split(LEVEL1_MULTI_SPLIT_RE).map(p => p.trim()).filter(Boolean);
+    const level1Chunks = clauseTextForSplit.split(LEVEL1_MULTI_SPLIT_RE).map(p => p.trim()).filter(Boolean);
     const subClauses: string[] = [];
     for (const chunk of level1Chunks) {
       let l2Parts = splitProtectedSubClauses(chunk);
@@ -1406,6 +1486,68 @@ export function extractWithLocalMl(
       }
       const { bestOos, bestRanked } = scoreSubSpan(sub);
 
+      // Handle combined "<specific symptom> <aggravating/temporal modifier>" clauses cleanly even when blended score sits below probThreshold
+      const preModMatch = AGGRAVATING_MOD_SPLIT_RE.exec(subTrim);
+      if (preModMatch && clause.context === 'current') {
+        const headText = preModMatch[1].trim();
+        const tailNorm = normalizeAggravatingTail(preModMatch[2]);
+        const hScore = scoreSubSpan(headText);
+        const tScore = scoreSubSpan(tailNorm);
+        let hPick = hScore.bestRanked[0];
+        let hStrong = Boolean(hPick && hScore.bestOos >= model.oosThreshold && hPick.prob >= Math.max(model.probThreshold - 0.04, 0.48));
+        let tPick = tScore.bestRanked[0];
+        let tStrong = Boolean(tPick && tScore.bestOos >= model.oosThreshold && tPick.prob >= Math.max(model.probThreshold - 0.04, 0.48) && MODIFIER_EVIDENCE_IDS.has(tPick.evidence_id));
+        if (!tStrong) {
+          const tailDet = applyLeadSentenceScope(det.proposal.observations, tailNorm).find(o => MODIFIER_EVIDENCE_IDS.has(o.evidence_id));
+          if (tailDet) {
+            tPick = { evidence_id: tailDet.evidence_id, prob: model.probThreshold };
+            tStrong = true;
+          }
+        }
+        if (!hStrong && /\b(?:chest\s+(?:pain|ache|discomfort))\b[^.!?;]{0,25}\b(?:rest|resting|sitting\s+still)\b/i.test(headText)) {
+          hPick = { evidence_id: 'E_14', prob: model.probThreshold };
+          hStrong = true;
+        }
+        const rawModQuote = text.includes(clause.quote) ? clause.quote : text;
+        const subNegativeMod = clauseNegative || (hasNegationCue(sub) && !uncertaintyCue.test(sub));
+        const subUncertainMod = clauseUncertain || uncertaintyCue.test(sub);
+        const blockChestAtRest = hPick?.evidence_id === 'E_14' && !/\b(?:rest|resting|sitting\s+still|lying\s+still|at\s+rest)\b/i.test(headText);
+        if (
+          hStrong && hPick && !blockChestAtRest &&
+          hPick.evidence_id !== 'E_53' &&
+          !MODIFIER_EVIDENCE_IDS.has(hPick.evidence_id) &&
+          !/^(?:symptoms?|discomfort|pain|it|everything|stomach\s+symptoms?)$/i.test(headText) &&
+          tStrong && tPick && MODIFIER_EVIDENCE_IDS.has(tPick.evidence_id) &&
+          tPick.evidence_id !== hPick.evidence_id &&
+          !isMutuallyExclusivePair(hPick.evidence_id, tPick.evidence_id) &&
+          !insteadDroppedIds.has(hPick.evidence_id) &&
+          !insteadDroppedIds.has(tPick.evidence_id) &&
+          !model.quarantined.has(hPick.evidence_id) &&
+          !model.quarantined.has(tPick.evidence_id) &&
+          !isNonSchemaToothOrInsomnia(hPick.evidence_id, sub) &&
+          !isNonSchemaToothOrInsomnia(tPick.evidence_id, sub)
+        ) {
+          if (!evidenceMap.has(hPick.evidence_id)) {
+            evidenceMap.set(hPick.evidence_id, [{
+              evidence_id: hPick.evidence_id,
+              quote: rawModQuote,
+              state: subUncertainMod ? ('unknown' as const) : ('confirmed' as const),
+              value: subUncertainMod ? null : !subNegativeMod,
+            }]);
+          }
+          if (!evidenceMap.has(tPick.evidence_id)) {
+            evidenceMap.set(tPick.evidence_id, [{
+              evidence_id: tPick.evidence_id,
+              quote: rawModQuote,
+              state: subUncertainMod ? ('unknown' as const) : ('confirmed' as const),
+              value: subUncertainMod ? null : !subNegativeMod,
+            }]);
+          }
+          mlUsed = true;
+          continue;
+        }
+      }
+
       if (bestRanked.length && bestOos >= 0.28 && bestRanked[0].prob >= 0.25 && bestRanked[0].prob < model.probThreshold) {
         mlClarifyPool.push({
           quote: sub,
@@ -1445,11 +1587,91 @@ export function extractWithLocalMl(
           pick = { evidence_id: 'E_63', prob: pick.prob };
         }
         if (
+          pick.evidence_id === 'E_193' &&
+          /\b(?:neck|cervical|torticollis|turn(?:ing)?\s+(?:my\s+)?head)\b/i.test(sub) &&
+          !/\b(?:face|facial|eyelid|cheek|jaw|mouth|arms?|legs?|limbs?|body|trunk|generalized)\b/i.test(sub) &&
+          !model.quarantined.has('E_192')
+        ) {
+          pick = { evidence_id: 'E_192', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_181' &&
+          /\b(?:purulent|mucopurulent|yellow(?:ish)?|green(?:ish)?|pus)\b/i.test(sub) &&
+          !model.quarantined.has('E_182')
+        ) {
+          pick = { evidence_id: 'E_182', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_222' &&
+          /\b(?:i\s+(?:am\s+)?smok|my\s+smoking|ongoing\s+daily\s+tobacco\s+smoking|active\s+daily\s+(?:cigarette\s+)?smoker|pack[\s-]a[\s-]day)\b/i.test(sub) &&
+          !/\b(?:roommate|housemate|partner|spouse|secondhand|passive|around\s+smokers?|household\s+member)\b/i.test(sub) &&
+          !model.quarantined.has('E_79')
+        ) {
+          pick = { evidence_id: 'E_79', prob: pick.prob };
+        }
+        if (
+          (pick.evidence_id === 'E_211' || pick.evidence_id === 'E_201') &&
+          evidenceMap.has('E_203') &&
+          (/\b(?:culminat|ending\s+in|induc|after\s+cough|post[\s-]tuss)\b/i.test(clause.quote) ||
+            (pick.evidence_id === 'E_201' && /\b(?:emesis|vomit|throw\w*\s+up|puk)\b/i.test(sub))) &&
+          !model.quarantined.has('E_166')
+        ) {
+          pick = { evidence_id: 'E_166', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_166' &&
+          !/\b(?:cough|tuss|pertussis|whoop)/i.test(text) &&
+          /\b(?:vomit|emesis|puk|threw\s+up|throw\s+up)\b/i.test(sub) &&
+          !model.quarantined.has('E_211')
+        ) {
+          pick = { evidence_id: 'E_211', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_174' &&
+          !/\b(?:appetite|hunger|eating|food|full)\b/i.test(sub) &&
+          !/\b(?:appetite|hunger)\b/i.test(clause.quote) &&
+          /\b(?:weight|pounds?|kg|slimmed)\b/i.test(sub) &&
+          !model.quarantined.has('E_162')
+        ) {
+          pick = { evidence_id: 'E_162', prob: pick.prob };
+        }
+        if (insteadDroppedIds.has(pick.evidence_id)) {
+          continue;
+        }
+        if (
           pick.evidence_id === 'E_112' &&
           /\bwhoop(?:ing)?\b/i.test(sub) &&
           !model.quarantined.has('E_202')
         ) {
           pick = { evidence_id: 'E_202', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_14' &&
+          /\b(?:worsen\w*|worse|intensif\w*|exacerbat\w*)\b[^.!?;]{0,30}\bdeep\s+breath/i.test(sub) &&
+          !/\b(?:rest|resting|sitting\s+still|lying\s+still|at\s+rest)\b/i.test(sub) &&
+          !model.quarantined.has('E_220')
+        ) {
+          pick = { evidence_id: 'E_220', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_169' &&
+          /\beyes?\b/i.test(sub) &&
+          !/\b(?:nose|nostril|throat)\b/i.test(sub) &&
+          !model.quarantined.has('E_170')
+        ) {
+          pick = { evidence_id: 'E_170', prob: pick.prob };
+        }
+        if (
+          pick.evidence_id === 'E_173' &&
+          /\bburning\s+up\b/i.test(sub) &&
+          !/\b(?:heartburn|acid|reflux|chest|stomach|esophag|substernal)\b/i.test(sub) &&
+          !model.quarantined.has('E_91')
+        ) {
+          if (/\bfe?vr\b|\bfever\b|\btemp\b/i.test(sub)) {
+            pick = { evidence_id: 'E_91', prob: pick.prob };
+          } else {
+            continue;
+          }
         }
         if (
           model.quarantined.has(pick.evidence_id) ||
@@ -1628,6 +1850,11 @@ export function extractWithLocalMl(
           /\b(?:chronic\s+anxiety|generalized\s+anxiety(?:\s+disorder)?|gad|managed\s+for\s+(?:chronic\s+)?anxiety|anxiety\s+(?:disorder|year\s+after\s+year|for\s+years)|longstanding\s+(?:chronic\s+)?anxiety)\b/i.test(text) &&
           !model.quarantined.has('E_81')
             ? 'E_81'
+            : detObs.evidence_id === 'E_193' &&
+              /\b(?:neck|cervical|torticollis|turn(?:ing)?\s+(?:my\s+)?head)\b/i.test(text) &&
+              !/\b(?:face|facial|eyelid|cheek|jaw|mouth|arms?|legs?|limbs?|body|trunk|generalized)\b/i.test(text) &&
+              !model.quarantined.has('E_192')
+            ? 'E_192'
             : detObs.evidence_id;
         if (
           model.quarantined.has(fixedId) ||

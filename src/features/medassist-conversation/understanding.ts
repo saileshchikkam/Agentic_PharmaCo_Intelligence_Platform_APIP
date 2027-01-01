@@ -424,7 +424,7 @@ export function understand(text:string,vocabulary:NaturalVocabulary,pending:Ques
       concepts = concepts.filter(c => c.evidence_id !== 'E_53' || /(?:^|[^\p{L}\p{N}])(?:tala|thala|kadupu|head|stomach|back|pain|ache|hurt|తల|కడుపు)(?=$|[^\p{L}\p{N}])/iu.test(clause.quote));
     }
     const retractsPrevious = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+(?:i\s+(?:don['’]?t|do not|don not)(?:\s+have\s+it)?|i am not sure|no)|scratch that|i take that back|take that back|never mind(?:\s+about\s+that)?|forget (?:about )?that)$/i.test(clause.quote);
-    const objectRetractMatch = /^(?:(?:actually|sorry|my mistake|wait)[,\s]+)*((?:(?:i\s+)?take\s+back|never\s+mind\s+about|scratch|forget\s+about)\s+(?:the\s+|my\s+)?[a-z].+)$/i.exec(clause.quote);
+    const objectRetractMatch = /^(?:(?:actually|sorry|my mistake|oops|correction|wait|please|kindly|(?:can|could|would)\s+you)[,\s]+)*((?:(?:i\s+)?take\s+back|never\s+mind(?:\s+about)?|scratch|forget(?:\s+about)?|drop|remove|ignore|cancel|omit)\s+(?:the\s+|my\s+)?[a-z].+)$/i.exec(clause.quote);
     const insteadOfParts = /\binstead\s+of\b/i.test(clause.quote) ? clause.quote.split(/\binstead\s+of\b/i) : null;
     const replacesPreviousUnqualified = !insteadOfParts && /\b(?:meant|make that)\b[^.!?;]+\binstead\b/i.test(clause.quote);
     if (objectRetractMatch && concepts.length && clause.context === 'current') {

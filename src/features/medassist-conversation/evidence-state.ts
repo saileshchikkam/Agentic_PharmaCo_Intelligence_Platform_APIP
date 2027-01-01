@@ -11,6 +11,7 @@ export type ContextUpdate = {
  accepted_affected:boolean; held_sources:ProposalSource[]; reconciled_by?:string[];
 };
 const CORRECTION_PHRASE_ALIASES: Array<[RegExp, string[]]> = [
+  [/\b(?:neck|cervical)(?:\s+(?:neck|musc(?:le|ular)))?\s+spasms?\b/i, ['E_192']],
   [/\b(?:runny(?:\s+clear)?\s+nose|clear\s+runny\s+nose|stuffy\s+nose|nasal\s+congestion|dripping\s+nose)\b/i, ['E_181']],
   [/\b(?:yellow|green)(?:ish)?\s+(?:nasal|nose|snot|mucus)\b|\bpurulent\s+(?:nasal|rhinorrhea)\b/i, ['E_182']],
   [/\b(?:itchy\s+eyes?|ocular\s+(?:pruritus|itching)|rubbing\s+(?:my\s+)?eyes?)\b/i, ['E_170']],
@@ -65,7 +66,9 @@ function resolveKnownTargets(
       matched.add(orderedKnown[0]);
     } else if (/\bsecond\s+(?:symptom|one)\b/i.test(slice) && orderedKnown[1]) {
       matched.add(orderedKnown[1]);
-    } else if (/\blast\s+(?:symptom|one)\b/i.test(slice) && orderedKnown.at(-1)) {
+    } else if (/\bthird\s+(?:symptom|one)\b/i.test(slice) && orderedKnown[2]) {
+      matched.add(orderedKnown[2]);
+    } else if (/\b(?:last|previous)\s+(?:symptom|one)\b/i.test(slice) && orderedKnown.at(-1)) {
       matched.add(orderedKnown.at(-1)!);
     } else if (/\bthat\s+symptom\b/i.test(slice) && orderedKnown.at(-1)) {
       matched.add(orderedKnown.at(-1)!);
@@ -94,7 +97,7 @@ export function resolveReaffirmedUpdateIds(text: string, updates: ContextUpdate[
   if (/\b(?:don'?t|do not|never|scratch|forget|take\s+back|never mind|remove|drop|resolved|gone|stopped|subsided|brother|sister|mother|father|friend|someone else|another person)\b/i.test(norm)) {
     return [];
   }
-  const hasReaffirmCue = /^(?:wait|actually|sorry|no)[,\s]+(?:i\s+(?:actually\s+|really\s+|still\s+)?(?:do\s+(?:still\s+)?)?(?:have|feel|got)|(?:both|all|that|they|it)\b).*\b(?:after all|still(?:\s+there|\s+have)?|really\s+(?:do|have)|came back|is back|are back)\b/i.test(norm);
+  const hasReaffirmCue = /^(?:(?:wait|actually|sorry|no|please|kindly)[,\s]+){1,3}(?:i\s+(?:(?:actually|really|still)\s+){0,3}(?:do\s+(?:still\s+)?)?(?:have|feel|got)|(?:both|all|that|they|it)\b).*\b(?:after all|still(?:\s+there|\s+have)?|really\s+(?:do|have)|came back|is back|are back)\b/i.test(norm);
   if (!hasReaffirmCue) return [];
   const explicit = unresolvedIds.filter(eid =>
     languageConcepts.some(c => c.evidence_id === eid && c.pattern.test(norm)) ||
@@ -113,7 +116,7 @@ function isPureBlanketAnaphor(slice: string): boolean {
     .replaceAll('\u2019', "'")
     .replace(/[^a-z0-9\s']/g, ' ')
     .replace(/\b(?:someone\s+else's|someone\s+else|another\s+person(?:'s)?|other\s+person(?:'s)?|never\s+mind|my\s+mistake|not\s+me|talking\s+about|something\s+else)\b/gi, ' ')
-    .replace(/\b(?:actually|wait|sorry|oops|correction|that|this|those|these|it|they|i|meant|was|were|is|are|talking|about|my|your|our|the|a|an|all|of|for|brother|brothers|sister|sisters|mother|mom|father|dad|sibling|cousin|aunt|uncle|friend|friends|roommate|housemate|coworker|neighbor|partner|spouse|wife|husband|son|daughter|child|person|else|scratch|take|back|never|mind|forget|drop|remove|ignore|symptom|symptoms|everything|them|both|ones?|something|just|really|didn't|don't|do|did|not|no|mean|me|him|her|his|their)\b/gi, ' ')
+    .replace(/\b(?:actually|wait|sorry|please|kindly|oops|correction|that|this|those|these|it|they|i|meant|was|were|is|are|talking|about|my|your|our|the|a|an|all|of|for|brother|brothers|sister|sisters|mother|mom|father|dad|sibling|cousin|aunt|uncle|friend|friends|roommate|housemate|coworker|neighbor|partner|spouse|wife|husband|son|daughter|child|person|else|scratch|take|back|never|mind|forget|drop|remove|ignore|cancel|clear|omit|symptom|symptoms|everything|them|both|ones?|something|just|really|didn't|don't|do|did|not|no|mean|me|him|her|his|their|earlier|now)\b/gi, ' ')
     .replace(/\s+/g, '')
     .trim();
   return cleaned.length === 0;
@@ -136,21 +139,21 @@ function isPureBlanketAnaphor(slice: string): boolean {
     || /^(?:actually|wait|sorry|my mistake|oops|correction|but|however|i\s+(?:still\s+)?(?:have|feel|got)|no\b)/i.test(clause.quote)){
    retractListScope=false;
   }
-  const standaloneLead=/^(?:actually|wait|sorry|my mistake|oops|correction)(?:\s+(?:actually|wait|sorry|no))?$/i.test(clause.quote);
+  const standaloneLead=/^(?:actually|wait|sorry|my mistake|oops|correction|please|kindly)(?:\s+(?:actually|wait|sorry|no|please|kindly))?$/i.test(clause.quote);
   if(standaloneLead){correctionLead=true;retractListScope=false;continue;}
-  const attributionCorrection = /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:that|this|those|these|it|they)\b.{0,55}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote)
-    || /^(?:actually[,\s]*)?(?:sorry[,\s]+)?(?:i\s+was\s+talking\s+about\s+(?:someone\s+else|another\s+person|my\s+\w+)|not\s+me,\s*(?:my|his|her|another))\b/i.test(clause.quote)
+  const attributionCorrection = /^(?:(?:actually|sorry|please|kindly)[,\s]+){0,3}(?:that|this|those|these|it|they)\b.{0,55}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote)
+    || /^(?:(?:actually|sorry|please|kindly)[,\s]+){0,3}(?:i\s+was\s+talking\s+about\s+(?:someone\s+else|another\s+person|my\s+\w+)|not\s+me,\s*(?:my|his|her|another))\b/i.test(clause.quote)
     || (correctionLead && /^(?:that|this|those|these|it|they|i\s+was\s+talking\s+about)\b.{0,55}\b(?:my|another|his|her|their|someone else(?:'s)?)\b/i.test(clause.quote));
-  const explicitRetract=/^(?:(?:actually|wait|sorry|my mistake|oops|correction)[,\s]+){0,3}(?:(?:i\s+)?scratch\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,4})|(?:i\s+)?take\s+(?:that\s+back|back\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,4}))|never\s+mind(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,4}))?|forget(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,4}))|(?:drop|remove|ignore)\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,4})|my mistake)\b/i.test(clause.quote)
+  const explicitRetract=/^(?:(?:actually|wait|sorry|my mistake|oops|correction|please|kindly|(?:can|could|would)\s+you)[,\s]+){0,4}(?:(?:i\s+)?scratch\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,5})|(?:i\s+)?take\s+(?:that\s+back|back\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,5}))|never\s+mind(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,5}))?|forget(?:\s+about)?(?:\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,5}))|(?:drop|remove|ignore|cancel|omit)\s+(?:that|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,5})|clear\s+(?:that|all|everything|(?:the\s+|my\s+)?[a-z0-9-]+(?:\s+[a-z0-9-]+){0,5}\s+symptom)|my mistake)\b/i.test(clause.quote)
     || /\binstead\s+of\b/i.test(clause.quote)
     || attributionCorrection
-    || /^(?:actually|wait|sorry|my mistake|oops|correction)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b)/i.test(clause.quote)
-    || (correctionLead && (clause.negative || /^(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b|scratch|i take|take\s+back|never mind|forget|drop|remove|i meant something else)/i.test(clause.quote)));
+    || /^(?:actually|wait|sorry|my mistake|oops|correction|please|kindly)[,\s]+(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b)/i.test(clause.quote)
+    || (correctionLead && (clause.negative || /^(?:no\b|i\s+(?:don['’]?t|do not|don not)\s+have\b|not\b|(?:please\s+|kindly\s+)?(?:scratch|i take|take\s+back|never mind|forget|drop|remove|ignore|cancel|clear|omit)|i meant something else)/i.test(clause.quote)));
   const groupedRetractContinuation = retractListScope
     && (!prev || !/[.!?;]/.test(boundaryBetween))
     && resolveKnownTargets(clause.quote, allowed, known, orderedKnown).length > 0;
   const retract = explicitRetract || groupedRetractContinuation;
-  if (explicitRetract && /^(?:(?:actually|sorry|wait|my mistake|oops|correction)[,\s]+){0,3}(?:(?:i\s+)?scratch|(?:i\s+)?take\s+back|never\s+mind(?:\s+about)?|forget(?:\s+about)?|drop|remove|ignore)\b/i.test(clause.quote)) {
+  if (explicitRetract && /^(?:(?:actually|sorry|wait|my mistake|oops|correction|please|kindly|(?:can|could|would)\s+you)[,\s]+){0,4}(?:(?:i\s+)?scratch|(?:i\s+)?take\s+back|never\s+mind(?:\s+about)?|forget(?:\s+about)?|drop|remove|ignore|cancel|omit|clear(?=\s+(?:that|all|everything)))\b/i.test(clause.quote)) {
    retractListScope = true;
   } else if (!groupedRetractContinuation) {
    retractListScope = false;

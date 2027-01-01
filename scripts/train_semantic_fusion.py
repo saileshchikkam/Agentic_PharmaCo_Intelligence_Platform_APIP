@@ -353,6 +353,22 @@ SYNONYM_BRIDGES = [
     (re.compile(r"\b(?:dry\s+cough\s+keeps?\s+hacking|hacking\s+non[\s-]*stop)\b", re.I), "persistent hacking dry cough spells"),
     (re.compile(r"\bthermometer\s+hit\s+(?:10\d|99)\b|\bforehead\s+feels?\s+burning\s+hot\b", re.I), "fever high body temperature"),
     (re.compile(r"\bcannot\s+smell\b[^.!?;]{0,25}\banymore\b", re.I), "completely lost sense of smell anosmia"),
+    (re.compile(r"\b(?:scleral?\s+erythema|conjunctival\s+redness)\b", re.I), "red bloodshot eyes ocular redness conjunctivitis"),
+    (re.compile(r"\b(?:itchy|itching)\s+(?:in\s+(?:my\s+|both\s+)?)?eyes?\b|\beyes?\s+(?:feel\s+)?itch(?:y|ing)\b|\bocular\s+pruritus\b", re.I), "severe itching in one or both eyes ocular pruritus itchy eyes"),
+    (re.compile(r"\b(?:nose\s+streaming|streaming\s+(?:watery|clear)\s+nose|(?:watery|clear)\s+mucus\b[^.!?;]{0,15}\bnose|dripping\s+(?:clear\s+)?nose|(?:clear|watery|serous)\s+(?:nasal\s+)?rhinorrhea)\b", re.I), "nasal congestion or clear runny nose rhinorrhea"),
+    (re.compile(r"\b(?:acute\s+|painful\s+)?pharyngitis\b", re.I), "sore throat painful swallowing pharyngitis"),
+    (re.compile(r"\b(?:marked\s+)?sialorrhea\b|\bprofuse\s+hypersalivation\b", re.I), "excessive saliva producing more saliva drooling hypersalivation"),
+    (re.compile(r"\b(?:profuse|abundant|excessive)\s+lacrimation\b", re.I), "excessive tears watery eyes tearing lacrimation"),
+    (re.compile(r"\b(?:sustained|elevated\s+febrile)\s+(?:pyrexia|temperature)\b|\bsustained\s+pyrexia\b|\bongoing\s+febrile\s+(?:illness|fever)\b|\bpyrexia\b", re.I), "high fever elevated body temperature fever"),
+    (re.compile(r"\ballergic\s+rhinitis\s+predisposition\b|\b(?:chronic|preexisting|lifelong)\s+atopic\s+(?:allergy\s+history|predisposition)\b|\ballergy\s+predisposition\b", re.I), "atopy common allergies allergic asthma eczema hayfever"),
+    (re.compile(r"\b(?:neck|cervical)(?:\s+(?:neck\s+)?musc(?:le|ular))?\s+spasms?\b", re.I), "neck muscle spasms stiff neck torticollis cannot turn head"),
+    (re.compile(r"\b(?:recurrent|repeated)\s+emesis\b|\bemesis\b", re.I), "repeated vomiting threw up several times emesis"),
+    (re.compile(r"\b(?:peripheral\s+)?pedal\s+edema\b|\bankle\s+edema\b", re.I), "swollen puffy ankles feet pedal edema fluid buildup"),
+    (re.compile(r"\bnonrestorative\s+sleep\b", re.I), "unrefreshing sleep daytime fatigue tired"),
+    (re.compile(r"\b(?:split\s+into\s+double(?:\s+twin)?\s+images?|double\s+twin\s+images?)\b", re.I), "double vision seeing two images diplopia"),
+    (re.compile(r"\bprecordial\s+(?:discomfort|pain)\b", re.I), "chest pain chest discomfort precordial"),
+    (re.compile(r"\beyelids?\s+(?:sagging|droop\w*|hanging|heavy)\b|\bsagging\s+eyelids?\b", re.I), "drooping eyelid difficulty opening eye ptosis"),
+    (re.compile(r"\b(?:productive\s+)?(?:muco)?purulent\s+expectoration\b", re.I), "cough yellow greenish colored sputum phlegm"),
 ]
 
 CYCLE2_DOMAIN_BANK = {
@@ -401,18 +417,26 @@ CYCLE2_DOMAIN_BANK = {
     "E_96": ["rapid unexpected weight gain over recent weeks without eating more", "sudden increase in body weight recently"],
     "E_148": ["nausea queasy sick feeling in stomach today", "feeling nauseous queasy wave of nausea", "stomach queasy wanting to vomit"],
     "E_156": ["mouth corner slack uneven smile facial paralysis one side", "right mouth corner drooping unable smile evenly yesterday", "unilateral facial weakness drooping lip unable smile evenly"],
-    "E_166": ["coughing spasms repeatedly followed by vomiting emesis", "no vomiting after coughing fits post-tussive emesis", "paroxysmal cough spasms inducing vomiting post-tussive emesis", "throwing up right after brutal coughing bout"],
+    "E_166": ["coughing spasms repeatedly followed by vomiting emesis", "paroxysmal cough spasms inducing vomiting post-tussive emesis", "throwing up right after brutal coughing bout"],
     "E_168": ["trouble keeping tongue pulled back inside oral cavity", "tongue protruding difficulty retracting inside mouth"],
     "E_173": ["acidic reflux discomfort heartburn sour rising throat today", "burning acid reflux chest heartburn currently"],
     "E_201": ["persistent dry barking hacking cough keeps going nonstop", "ongoing cough spells present today", "continuous coughing bouts"],
     "E_203": ["violent paroxysmal coughing spasms cough fits attacks", "repeated paroxysmal cough spasms causing choking emesis"],
     "E_211": ["vomiting throwing up emesis episodes", "multiple emesis vomiting bouts"],
     "E_51": ["loose watery diarrheal stools multiple times today", "recurrent diarrhea watery bowel movements", "diarrheal stools persisting without stopping"],
-    "E_144": ["generalized myalgia widespread muscle soreness aching all over", "muscles sore aching head to toe diffuse body myalgia"],
+    "E_144": ["generalized myalgia widespread muscle soreness aching all over", "muscles sore aching head to toe diffuse body myalgia", "generalized musculoskeletal soreness aching body"],
     "E_151": ["peripheral ankle edema puffy swollen ankles feet legs", "swelling fluid retention around ankles and eyelids"],
     "E_206": ["painful mucosal ulcerations inside oral cavity cheeks mouth", "multiple painful aphthous oral canker ulcers lesions inside mouth"],
     "E_222": ["roommate smokes cigarettes right beside me indoors daily", "ongoing passive secondhand indoor tobacco cigarette smoke"],
-    "E_193": ["painful muscle spasms twisting neck jaw face", "involuntary stiff tics spasms pulling jaw neck"],
+    "E_192": ["painful neck muscle spasms cervical spasms stiff neck", "cervical neck muscular spasms unable to turn head torticollis", "neck spasms keeping head locked sideways"],
+    "E_193": ["painful facial jaw twitching muscle spasms", "involuntary stiff tics spasms pulling jaw cheek eyelid body"],
+    "E_190": ["marked sialorrhea profuse hypersalivation excess watery saliva", "excessive drooling spitting too much saliva mouth flooding"],
+    "E_127": ["profuse lacrimation watery tearing eyes excessive tears", "eyes overflowing streaming watery tears continuously"],
+    "E_181": ["clear serous rhinorrhea streaming watery runny nose", "watery fluid dripping clear nose nasal congestion"],
+    "E_226": ["lifelong allergic rhinitis predisposition chronic atopy history", "preexisting atopic allergy hayfever eczema predisposition"],
+    "E_103": ["cannot smell odors scents anymore loss of olfaction", "lost all sense of smell anosmia unable detect scents"],
+    "E_214": ["expiratory wheezes audible whistling sound exhaling out", "wheezing whistling breath when exhaling chest"],
+    "E_79": ["smoking cigarettes every day daily active cigarette smoker", "everyday pack a day tobacco cigarette smoker currently"],
 }
 
 INFORMAL_SPELLING_MAP = [
@@ -437,12 +461,13 @@ INFORMAL_SPELLING_MAP = [
     (re.compile(r"\bacheing\b"), "aching"),
     (re.compile(r"\bbreth\b"), "breath"),
     (re.compile(r"\bbreathng\b"), "breathing"),
-    (re.compile(r"\bcoughng\b"), "coughing"),
+    (re.compile(r"\bcoughng\b|\bcouhgng\b|\bcoghng\b"), "coughing"),
     (re.compile(r"\bvomting\b"), "vomiting"),
     (re.compile(r"\btummmy\b"), "tummy"),
-    (re.compile(r"\bhedache\b"), "headache"),
-    (re.compile(r"\bfevr\b"), "fever"),
+    (re.compile(r"\bhedd?ache\b"), "headache"),
+    (re.compile(r"\bfe?vr\b"), "fever"),
     (re.compile(r"\bnausia\b"), "nausea"),
+    (re.compile(r"\bqueesy\b"), "queasy"),
     (re.compile(r"\bdiarea\b"), "diarrhea"),
     (re.compile(r"\bsweling\b"), "swelling"),
     (re.compile(r"\bdizzyness\b"), "dizziness"),
@@ -503,7 +528,7 @@ class BgeOnnxEmbedder:
         mdl_path = hf_hub_download(repo_id="Xenova/bge-small-en-v1.5", filename="onnx/model_quantized.onnx", local_dir=str(cache_dir))
         self.tok = Tokenizer.from_file(tok_path)
         self.tok.truncation = Truncation(max_length=128)
-        self.tok.padding = Padding(pad_id=0, pad_token="[PAD]")
+        self.tok.padding = None
         self.compiled = self.tok.compile()
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 4
@@ -514,7 +539,7 @@ class BgeOnnxEmbedder:
     def encode_cached(self, texts: list[str], cache_name: str, batch_size: int = 64) -> np.ndarray:
         EMB_CACHE_DIR.mkdir(parents=True, exist_ok=True)
         h = hashlib.sha256("\n".join(texts).encode("utf-8")).hexdigest()[:16]
-        cfile = EMB_CACHE_DIR / f"{cache_name}_{h}.npy"
+        cfile = EMB_CACHE_DIR / f"{cache_name}_b1_{h}.npy"
         if cfile.exists():
             arr = np.load(str(cfile))
             if arr.shape[0] == len(texts):
@@ -524,15 +549,16 @@ class BgeOnnxEmbedder:
         for i in range(0, len(texts), batch_size):
             batch = texts[i : i + batch_size]
             encs = self.compiled.encode_batch(batch)
-            ids = np.array([e.ids for e in encs], dtype=np.int64)
-            mask = np.array([e.attention_mask for e in encs], dtype=np.int64)
-            feed = {"input_ids": ids, "attention_mask": mask}
-            if "token_type_ids" in self.input_names:
-                feed["token_type_ids"] = np.zeros_like(ids, dtype=np.int64)
-            out = self.session.run(None, feed)[0]
-            emb = out[:, 0, :]
-            emb = emb / np.clip(np.linalg.norm(emb, axis=1, keepdims=True), 1e-9, None)
-            vecs.append(emb.astype(np.float32))
+            for e in encs:
+                ids = np.array([e.ids], dtype=np.int64)
+                mask = np.array([e.attention_mask], dtype=np.int64)
+                feed = {"input_ids": ids, "attention_mask": mask}
+                if "token_type_ids" in self.input_names:
+                    feed["token_type_ids"] = np.zeros_like(ids, dtype=np.int64)
+                out = self.session.run(None, feed)[0]
+                emb = out[0, 0, :]
+                emb = emb / max(float(np.linalg.norm(emb)), 1e-9)
+                vecs.append(emb.astype(np.float32))
             if (i // batch_size) % 25 == 0 and i > 0:
                 print(f"  Embedded {i}/{len(texts)}...", flush=True)
         res = np.vstack(vecs) if vecs else np.zeros((0, 384), dtype=np.float32)
@@ -549,8 +575,24 @@ def main():
     dev_raw = json.loads((CORPUS_DIR / "dev.json").read_text(encoding="utf-8"))
     val_raw = json.loads((CORPUS_DIR / "val.json").read_text(encoding="utf-8"))
 
-    # Strict held-out exclusion set: NEVER put any dev, val, or train-overlap into generated training variations
+    # Strict held-out exclusion set: NEVER put any dev, val, ind_test, or Phase 3/4/5 phrasing into training variations
     heldout_norms = {normalize_text(x["text"]) for x in (dev_raw + val_raw)}
+    for rel in [
+        "models/medassist_ai/evaluation/human-language-corpus-v1/independent_test.json",
+        "models/medassist_ai/evaluation/phase3-independent-v1/suite.json",
+        "models/medassist_ai/evaluation/phase4-independent-v1/suite.json",
+        "models/medassist_ai/evaluation/phase5-targeted-v1/suite.json",
+        "models/medassist_ai/evaluation/phase5-final-independent-v1/suite.json",
+    ]:
+        p = ROOT / rel
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            for k in ("field_coverage", "field_coverage_654", "complex_nlu", "complex_nlu_180", "oos_and_ambiguous"):
+                for item in d.get(k, []):
+                    heldout_norms.add(normalize_text(item.get("text", "")))
+            for item in d.get("state_lifecycle", []):
+                for t in item.get("turns", []):
+                    heldout_norms.add(normalize_text(t))
 
     active_fields = tax["active_fields"]
     all_218_ids = [d["evidence_id"] for d in active_fields]

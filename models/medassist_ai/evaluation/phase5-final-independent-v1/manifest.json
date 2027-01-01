@@ -1,0 +1,13 @@
+{
+  "schema_version": "medassist.phase5-final-independent-manifest.v1",
+  "sha256": "DAB233F37AA13916221A672B4546832DAAC1E65A3BC8DB69523E1E2F866538A8",
+  "total_cases": 420,
+  "counts": {
+    "field_coverage": 45,
+    "multi_symptom": 180,
+    "oos_and_ambiguous": 30,
+    "safety": 45,
+    "state_lifecycle": 120
+  },
+  "exact_normalized_overlap_vs_prior_corpora": 0
+}
